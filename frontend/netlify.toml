@@ -1,0 +1,14 @@
+# Netlify config for the PUC Cover Page (Premier University) frontend (Base directory = frontend)
+# 1) Proxy API calls to the separately hosted backend (Render).
+#    Replace YOUR-BACKEND with the real backend URL after deploying the backend,
+#    then commit this file and redeploy.
+[[redirects]]
+  from = "/api/*"
+  to = "https://puc-cover.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,406 @@
+import { useEffect, useState } from 'react';
+import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
+
+const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25';
+const btnCls = 'rounded-lg bg-ustc-green px-4 py-2 text-sm font-bold text-white hover:bg-ustc-deep disabled:opacity-50';
+const ghostCls = 'rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50';
+
+const TABS = ['Overview', 'Teachers', 'Courses', 'Departments', 'Broadcasts', 'Users', 'Requests'];
+
+export default function Admin() {
+  const [tab, setTab] = useState('Overview');
+  const [stats, setStats] = useState(null);
+  const [departments, setDepartments] = useState([]);
+  const [teachers, setTeachers] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [broadcasts, setBroadcasts] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [requests, setRequests] = useState([]);
+  const [teacherQuery, setTeacherQuery] = useState('');
+  const [teacherForm, setTeacherForm] = useState({ name: '', designation: '', department: 'CSE', email: '' });
+  const [editingTeacher, setEditingTeacher] = useState(null);
+  const [courseForm, setCourseForm] = useState({ code: '', title: '', department: 'CSE' });
+  const [courseDept, setCourseDept] = useState('CSE');
+  const [deptForm, setDeptForm] = useState({ code: '', name: '', short: '' });
+  const [broadcastForm, setBroadcastForm] = useState({ title: '', message: '', type: 'info' });
+  const [note, setNote] = useState('');
+
+  const loadAll = () => {
+    apiGet('/api/admin/stats').then(setStats).catch(() => {});
+    apiGet('/api/departments').then(setDepartments).catch(() => {});
+    apiGet('/api/teachers').then(setTeachers).catch(() => {});
+    apiGet('/api/courses').then(setCourses).catch(() => {});
+    apiGet('/api/admin/broadcasts').then(setBroadcasts).catch(() => {});
+    apiGet('/api/admin/users').then(setUsers).catch(() => {});
+    apiGet('/api/admin/requests').then(setRequests).catch(() => {});
+  };
+  useEffect(loadAll, []);
+
+  const flash = (msg) => {
+    setNote(msg);
+    setTimeout(() => setNote(''), 2600);
+  };
+
+  const saveTeacher = async () => {
+    try {
+      if (editingTeacher) await apiPut(`/api/admin/teachers/${editingTeacher}`, teacherForm);
+      else await apiPost('/api/admin/teachers', teacherForm);
+      setTeacherForm({ name: '', designation: '', department: 'CSE', email: '' });
+      setEditingTeacher(null);
+      loadAll();
+      flash('Teacher saved.');
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const saveCourse = async () => {
+    try {
+      await apiPost('/api/admin/courses', courseForm);
+      setCourseForm({ code: '', title: '', department: courseForm.department });
+      loadAll();
+      flash('Course added.');
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const saveDept = async () => {
+    try {
+      await apiPost('/api/admin/departments', deptForm);
+      setDeptForm({ code: '', name: '', short: '' });
+      loadAll();
+      flash('Department added.');
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const saveBroadcast = async () => {
+    try {
+      await apiPost('/api/admin/broadcasts', broadcastForm);
+      setBroadcastForm({ title: '', message: '', type: 'info' });
+      loadAll();
+      flash('Broadcast published.');
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const deptOptions = departments.map((d) => (
+    <option key={d.code} value={d.code}>
+      {d.name}
+    </option>
+  ));
+  const shownTeachers = teachers.filter((t) => t.name.toLowerCase().includes(teacherQuery.toLowerCase()));
+  const shownCourses = courses.filter((c) => c.department === courseDept);
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-10">
+      <h1 className="font-display text-3xl font-bold text-ustc-navy">Admin panel</h1>
+      <p className="mt-1 text-sm text-slate-600">Manage the teacher and course lists students see, publish notices, and look after accounts.</p>
+      {note && <p className="mt-4 w-fit rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-ustc-deep">{note}</p>}
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        {TABS.map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${tab === t ? 'bg-ustc-navy text-white' : 'border border-slate-300 bg-white text-slate-700 hover:border-ustc-green'}`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'Overview' && stats && (
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            ['Registered users', stats.users],
+            ['Saved covers', stats.covers],
+            ['Downloads', stats.downloads],
+            ['Teachers', stats.teachers],
+            ['Courses', stats.courses],
+            ['Active broadcasts', broadcasts.filter((b) => b.isActive).length],
+          ].map(([label, v]) => (
+            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+              <p className="text-3xl font-bold text-ustc-deep">{v}</p>
+              <p className="mt-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'Teachers' && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-[340px_1fr]">
+          <div className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-ustc-navy">{editingTeacher ? 'Edit teacher' : 'Add teacher'}</h3>
+            <div className="mt-3 space-y-3">
+              <input className={inputCls} placeholder="Full name" value={teacherForm.name} onChange={(e) => setTeacherForm({ ...teacherForm, name: e.target.value })} />
+              <input className={inputCls} placeholder="Designation (e.g. Assistant Professor)" value={teacherForm.designation} onChange={(e) => setTeacherForm({ ...teacherForm, designation: e.target.value })} />
+              <select className={inputCls} value={teacherForm.department} onChange={(e) => setTeacherForm({ ...teacherForm, department: e.target.value })}>
+                {deptOptions}
+              </select>
+              <input className={inputCls} placeholder="Email (optional)" value={teacherForm.email} onChange={(e) => setTeacherForm({ ...teacherForm, email: e.target.value })} />
+              <div className="flex gap-2">
+                <button className={btnCls} onClick={saveTeacher}>
+                  {editingTeacher ? 'Save changes' : 'Add teacher'}
+                </button>
+                {editingTeacher && (
+                  <button
+                    className={ghostCls}
+                    onClick={() => {
+                      setEditingTeacher(null);
+                      setTeacherForm({ name: '', designation: '', department: 'CSE', email: '' });
+                    }}
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <input className={inputCls} placeholder="Search teachers…" value={teacherQuery} onChange={(e) => setTeacherQuery(e.target.value)} />
+            <ul className="mt-3 max-h-[560px] divide-y divide-slate-100 overflow-auto">
+              {shownTeachers.map((t) => (
+                <li key={t.id} className="flex items-center gap-3 py-2.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-slate-800">{t.name}</p>
+                    <p className="truncate text-xs text-slate-500">
+                      {t.designation || '—'} · {t.department}
+                      {t.email ? ` · ${t.email}` : ''}
+                    </p>
+                  </div>
+                  <button
+                    className={ghostCls}
+                    onClick={() => {
+                      setEditingTeacher(t.id);
+                      setTeacherForm({ name: t.name, designation: t.designation || '', department: t.department, email: t.email || '' });
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    onClick={async () => {
+                      await apiDelete(`/api/admin/teachers/${t.id}`);
+                      loadAll();
+                    }}
+                  >
+                    Delete
+                  </button>
+                </li>
+              ))}
+              {shownTeachers.length === 0 && <li className="py-6 text-center text-sm text-slate-500">No teachers match.</li>}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {tab === 'Courses' && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-[340px_1fr]">
+          <div className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-ustc-navy">Add course</h3>
+            <div className="mt-3 space-y-3">
+              <input className={inputCls} placeholder="Course code (e.g. CSE 116)" value={courseForm.code} onChange={(e) => setCourseForm({ ...courseForm, code: e.target.value })} />
+              <input className={inputCls} placeholder="Course title" value={courseForm.title} onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })} />
+              <select className={inputCls} value={courseForm.department} onChange={(e) => setCourseForm({ ...courseForm, department: e.target.value })}>
+                {deptOptions}
+              </select>
+              <button className={btnCls} onClick={saveCourse}>
+                Add course
+              </button>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <select className={inputCls} value={courseDept} onChange={(e) => setCourseDept(e.target.value)}>
+              {deptOptions}
+            </select>
+            <ul className="mt-3 max-h-[560px] divide-y divide-slate-100 overflow-auto">
+              {shownCourses.map((c) => (
+                <li key={c.id} className="flex items-center gap-3 py-2">
+                  <p className="flex-1 text-sm">
+                    <strong className="text-ustc-deep">{c.code}</strong> — {c.title}
+                  </p>
+                  <button
+                    className="rounded-lg border border-red-200 px-3 py-1 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    onClick={async () => {
+                      await apiDelete(`/api/admin/courses/${c.id}`);
+                      loadAll();
+                    }}
+                  >
+                    Delete
+                  </button>
+                </li>
+              ))}
+              {shownCourses.length === 0 && <li className="py-6 text-center text-sm text-slate-500">No courses seeded for this department yet.</li>}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {tab === 'Departments' && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-[340px_1fr]">
+          <div className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-ustc-navy">Add department</h3>
+            <div className="mt-3 space-y-3">
+              <input className={inputCls} placeholder="Code (e.g. CSE)" value={deptForm.code} onChange={(e) => setDeptForm({ ...deptForm, code: e.target.value })} />
+              <input className={inputCls} placeholder="Full name" value={deptForm.name} onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })} />
+              <input className={inputCls} placeholder="Short form (e.g. Dept. of CSE)" value={deptForm.short} onChange={(e) => setDeptForm({ ...deptForm, short: e.target.value })} />
+              <button className={btnCls} onClick={saveDept}>
+                Add department
+              </button>
+            </div>
+          </div>
+          <ul className="h-fit divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white px-5 shadow-sm">
+            {departments.map((d) => (
+              <li key={d.code} className="py-3">
+                <p className="text-sm font-semibold text-slate-800">
+                  {d.name} <span className="ml-1 rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-bold text-ustc-deep">{d.code}</span>
+                </p>
+                <p className="text-xs text-slate-500">{d.short}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {tab === 'Broadcasts' && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-[340px_1fr]">
+          <div className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-ustc-navy">New broadcast</h3>
+            <p className="mt-1 text-xs text-slate-500">Active broadcasts appear as a banner on the home page for every visitor.</p>
+            <div className="mt-3 space-y-3">
+              <input className={inputCls} placeholder="Title" value={broadcastForm.title} onChange={(e) => setBroadcastForm({ ...broadcastForm, title: e.target.value })} />
+              <textarea className={inputCls} rows={3} placeholder="Message" value={broadcastForm.message} onChange={(e) => setBroadcastForm({ ...broadcastForm, message: e.target.value })} />
+              <select className={inputCls} value={broadcastForm.type} onChange={(e) => setBroadcastForm({ ...broadcastForm, type: e.target.value })}>
+                <option value="info">Info (blue)</option>
+                <option value="success">Success (green)</option>
+                <option value="warning">Warning (amber)</option>
+              </select>
+              <button className={btnCls} onClick={saveBroadcast}>
+                Publish broadcast
+              </button>
+            </div>
+          </div>
+          <ul className="h-fit space-y-3">
+            {broadcasts.map((b) => (
+              <li key={b.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-semibold text-slate-800">{b.title}</p>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${b.isActive ? 'bg-emerald-50 text-ustc-deep' : 'bg-slate-100 text-slate-500'}`}>
+                    {b.isActive ? 'Active' : 'Inactive'}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-slate-600">{b.message}</p>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    className={ghostCls}
+                    onClick={async () => {
+                      await apiPut(`/api/admin/broadcasts/${b.id}`, { isActive: !b.isActive });
+                      loadAll();
+                    }}
+                  >
+                    {b.isActive ? 'Deactivate' : 'Activate'}
+                  </button>
+                  <button
+                    className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    onClick={async () => {
+                      await apiDelete(`/api/admin/broadcasts/${b.id}`);
+                      loadAll();
+                    }}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </li>
+            ))}
+            {broadcasts.length === 0 && <li className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">No broadcasts yet.</li>}
+          </ul>
+        </div>
+      )}
+
+      {tab === 'Users' && (
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
+              <tr>
+                <th className="px-4 py-3">Name</th>
+                <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Department</th>
+                <th className="px-4 py-3">ID / Roll</th>
+                <th className="px-4 py-3">Role</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {users.map((u) => (
+                <tr key={u.id}>
+                  <td className="px-4 py-2.5 font-medium">{u.name}</td>
+                  <td className="px-4 py-2.5 text-slate-600">{u.email}</td>
+                  <td className="px-4 py-2.5 text-slate-600">{u.department || '—'}</td>
+                  <td className="px-4 py-2.5 text-slate-600">
+                    {u.studentId || '—'} / {u.contactNo || '—'}
+                  </td>
+                  <td className="px-4 py-2.5">
+                    <select
+                      className="rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold"
+                      value={u.role}
+                      onChange={async (e) => {
+                        await apiPut(`/api/admin/users/${u.id}/role`, { role: e.target.value });
+                        loadAll();
+                        flash('Role updated.');
+                      }}
+                    >
+                      <option value="student">student</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </td>
+                </tr>
+              ))}
+              {users.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
+                    No registered students yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === 'Requests' && (
+        <ul className="mt-6 space-y-3">
+          {requests.map((request) => (
+            <li key={request.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-ustc-deep">
+                    {request.type === 'update' ? 'Update request' : 'Suggestion'}
+                  </span>
+                  <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                    {request.status}
+                  </span>
+                </div>
+                <time className="text-xs text-slate-500" dateTime={request.createdAt}>
+                  {new Date(request.createdAt).toLocaleString()}
+                </time>
+              </div>
+              <h3 className="mt-3 font-semibold text-slate-800">{request.title}</h3>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-600">{request.details}</p>
+              <p className="mt-3 text-xs text-slate-500">
+                Submitted by <span className="font-semibold text-slate-700">{request.userName}</span> ({request.userEmail})
+              </p>
+            </li>
+          ))}
+          {requests.length === 0 && (
+            <li className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+              No suggestions or update requests yet.
+            </li>
+          )}
+        </ul>
+      )}
+    </main>
+  );
+}

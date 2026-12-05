@@ -1,0 +1,57 @@
+[
+ {
+  "code": "CSE",
+  "name": "Computer Science and Engineering",
+  "short": "Dept. of CSE"
+ },
+ {
+  "code": "EEE",
+  "name": "Electrical and Electronic Engineering",
+  "short": "Dept. of EEE"
+ },
+ {
+  "code": "ARCH",
+  "name": "Architecture",
+  "short": "Dept. of Architecture"
+ },
+ {
+  "code": "BBA",
+  "name": "Business Administration",
+  "short": "Dept. of Business Administration"
+ },
+ {
+  "code": "LAW",
+  "name": "Law",
+  "short": "Dept. of Law"
+ },
+ {
+  "code": "DELL",
+  "name": "English Language and Literature",
+  "short": "Dept. of English"
+ },
+ {
+  "code": "FDT",
+  "name": "Fashion Design and Technology",
+  "short": "Dept. of Fashion Design and Technology"
+ },
+ {
+  "code": "MATH",
+  "name": "Mathematics",
+  "short": "Dept. of Mathematics"
+ },
+ {
+  "code": "PH",
+  "name": "Public Health",
+  "short": "Dept. of Public Health"
+ },
+ {
+  "code": "ECO",
+  "name": "Economics",
+  "short": "Dept. of Economics"
+ },
+ {
+  "code": "SSD",
+  "name": "Sociology and Sustainable Development",
+  "short": "Dept. of Sociology and Sustainable Development"
+ }
+]

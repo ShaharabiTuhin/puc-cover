@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ustc-green: #2f7fd0;
+  --color-ustc-deep: #1e3a8a;
+  --color-ustc-dark: #16296b;
+  --color-ustc-navy: #0d1b3e;
+  --color-ustc-navy-2: #16295c;
+  --color-ustc-cream: #eef4fb;
+  --font-display: "Georgia", "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f2f5fa;
+  color: #1a2233;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- A4 cover sheet ---------- */
+.cover-sheet {
+  font-family: "Times New Roman", Times, serif;
+  color: #111;
+  background: #fff;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(10, 25, 60, 0.18);
+}
+
+.cover-frame-outer {
+  position: absolute;
+  inset: 7mm;
+  border: 3px solid #1e3a8a;
+  pointer-events: none;
+}
+.cover-frame-inner {
+  position: absolute;
+  inset: 9.5mm;
+  border: 1px solid #1e3a8a;
+  pointer-events: none;
+}
+.cover-frame-single {
+  position: absolute;
+  inset: 8mm;
+  border: 2px solid #0d1b3e;
+  pointer-events: none;
+}
+
+.cover-watermark {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 52mm;
+  transform: translate(-50%, -50%);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* dotted blank line for empty cover fields, as on the approved sample */
+.cover-blank {
+  display: inline-block;
+  width: 55mm;
+  height: 0.85em;
+  border-bottom: 2px dotted #666;
+  vertical-align: baseline;
+}
+
+.cover-body {
+  position: relative;
+  padding: 17mm 16mm 14mm 16mm;
+  line-height: 1.55;
+}
+
+/* live preview frame — the sheet itself is scaled by the ScaledSheet
+   component in Create.jsx to fit any screen, so no scrolling is needed */
+.preview-scroll {
+  overflow: hidden;
+  padding: 18px 6px 26px;
+}
