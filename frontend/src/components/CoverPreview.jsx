@@ -98,66 +98,81 @@ function DatesRow({ items }) {
 // centred at the top, the four marks criteria in divided cells, then a
 // divided empty row with room for marks and the teacher's signature. It
 // keeps its natural height — it does not stretch to match the SUBMITTED
-// BY table, exactly as on the official covers.
+// BY table, exactly as on the official covers. It is built as a real
+// <table> with fixed layout on purpose: the site's PDF export renders
+// the page with html2canvas, which cannot lay out CSS grid — a grid
+// version of this box exported with its cells collapsed and the text
+// spilling outside them, while tables export exactly as they look.
 function RemarksBox() {
   const crit = {
+    border: '1pt solid #111',
     textAlign: 'center',
-    fontSize: '10.5pt',
+    fontSize: '10pt',
     fontWeight: 'bold',
     padding: '2.4mm 0.5mm',
     lineHeight: 1.3,
   };
-  const cols = '0.95fr 1fr 1.1fr 0.95fr';
+  const empty = { border: '1pt solid #111' };
   return (
-    <div style={{ border: '1.5pt solid #111', marginTop: '7mm' }}>
-      <div style={{ textAlign: 'center', padding: '1.8mm 0 2.8mm' }}>
-        <span
-          style={{
-            fontWeight: 'bold',
-            fontSize: '15pt',
-            letterSpacing: '1pt',
-            textDecoration: 'underline',
-            textUnderlineOffset: '3pt',
-          }}
-        >
-          REMARKS
-        </span>
-        {/* Two further "Remarks" lines in white, as requested — present in
-            the document but invisible against the white page. They sit
-            outside the underlined span so no underline shows through them. */}
-        <div style={{ color: '#ffffff', fontSize: '11pt', lineHeight: 1.2, marginTop: '0.5mm' }}>
-          Remarks
-          <br />
-          Remarks
-        </div>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: cols, borderTop: '1pt solid #111' }}>
-        <div style={crit}>
-          Writing
-          <br />
-          Skills (5)
-        </div>
-        <div style={{ ...crit, borderLeft: '1pt solid #111' }}>
-          Result
-          <br />
-          Analysis(5)
-        </div>
-        <div style={{ ...crit, borderLeft: '1pt solid #111' }}>
-          Content &amp;
-          <br />
-          Quality (5)
-        </div>
-        <div style={{ ...crit, borderLeft: '1pt solid #111', whiteSpace: 'nowrap' }}>
-          <u>Total-15</u>
-        </div>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: cols, borderTop: '1pt solid #111', height: '15mm' }}>
-        <div />
-        <div style={{ borderLeft: '1pt solid #111' }} />
-        <div style={{ borderLeft: '1pt solid #111' }} />
-        <div style={{ borderLeft: '1pt solid #111' }} />
-      </div>
-    </div>
+    <table style={{ borderCollapse: 'collapse', width: '100%', tableLayout: 'fixed', marginTop: '7mm', border: '1.5pt solid #111' }}>
+      <colgroup>
+        <col style={{ width: '23%' }} />
+        <col style={{ width: '26%' }} />
+        <col style={{ width: '28%' }} />
+        <col style={{ width: '23%' }} />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td colSpan={4} style={{ borderBottom: '1pt solid #111', textAlign: 'center', padding: '1.8mm 0 2.8mm' }}>
+            <span
+              style={{
+                fontWeight: 'bold',
+                fontSize: '15pt',
+                letterSpacing: '1pt',
+                textDecoration: 'underline',
+                textUnderlineOffset: '3pt',
+              }}
+            >
+              REMARKS
+            </span>
+            {/* Two further "Remarks" lines in white, as requested — present
+                in the document but invisible against the white page. They
+                sit outside the underlined span so no underline shows. */}
+            <div style={{ color: '#ffffff', fontSize: '11pt', lineHeight: 1.2, marginTop: '0.5mm' }}>
+              Remarks
+              <br />
+              Remarks
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style={crit}>
+            Writing
+            <br />
+            Skills (5)
+          </td>
+          <td style={crit}>
+            Result
+            <br />
+            Analysis(5)
+          </td>
+          <td style={crit}>
+            Content &amp;
+            <br />
+            Quality (5)
+          </td>
+          <td style={{ ...crit, whiteSpace: 'nowrap', fontSize: '9.5pt' }}>
+            <u>Total-15</u>
+          </td>
+        </tr>
+        <tr style={{ height: '15mm' }}>
+          <td style={empty} />
+          <td style={empty} />
+          <td style={empty} />
+          <td style={empty} />
+        </tr>
+      </tbody>
+    </table>
   );
 }
 
@@ -306,6 +321,23 @@ export default function CoverPreview({ data, deptName, deptShort }) {
       <div className="cover-frame-outer" />
       <div className="cover-frame-inner" />
       <img className="cover-watermark" src="/puc-logo.png" alt="" />
+      {/* Faint credit line in the page footer, below the frame — printed
+          covers carry the site's name without disturbing the format. */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '2.2mm',
+          left: 0,
+          right: 0,
+          textAlign: 'center',
+          fontSize: '7.5pt',
+          letterSpacing: '0.4px',
+          color: NAVY,
+          opacity: 0.45,
+        }}
+      >
+        generated by: puc-cover.netlify.app
+      </div>
 
       <div className="cover-body">
         <div style={{ height: fit.height ?? undefined }}>
@@ -315,8 +347,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               transform: fit.scale < 1 ? `scale(${fit.scale})` : 'none',
               transformOrigin: 'top left',
               width: fit.scale < 1 ? `${100 / fit.scale}%` : '100%',
-              display: 'flex',
-              flexDirection: 'column',
+              position: 'relative',
               minHeight: '1005px',
             }}
           >
@@ -428,19 +459,26 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               </>
             )}
 
-            {/* Bottom section: Submitted To + Remarks (left) and Submitted By
-                (right), anchored to the bottom of the page with both boxes
-                ending on the same line. */}
-            {isStd && <div style={{ height: '10mm' }} />}
+            {/* Bottom section: Submitted To + Remarks (left) and Submitted
+                By (right). On Assignment / Lab Report covers it is pinned
+                to the bottom of the page with absolute positioning — the
+                earlier flex column + margin-top:auto version looked right
+                in the browser but the PDF export (html2canvas) laid the
+                auto margin out differently and pushed the remarks box
+                through the frame. Absolute positioning renders the same
+                in both. On Lab Index / Group Project covers the section
+                simply follows the table in the normal flow. */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '10mm',
-                marginTop: isStd ? 'auto' : isIndex ? '8mm' : '13mm',
+                ...(isStd
+                  ? { position: 'absolute', left: 0, right: 0, bottom: 0 }
+                  : { marginTop: isIndex ? '8mm' : '13mm' }),
               }}
             >
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
                 {submittedTo}
                 <RemarksBox />
               </div>
