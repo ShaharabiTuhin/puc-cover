@@ -310,7 +310,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
   const submittedTo = (
     <div>
       <p style={{ fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', margin: '0 0 3.4mm', letterSpacing: '1.5pt', fontSize: '14pt' }}>SUBMITTED TO</p>
-      <p style={{ margin: 0, fontSize: '14pt', lineHeight: 1.4 }}>{data.teacherName || ''}</p>
+      <p style={{ margin: 0, fontSize: '14pt', lineHeight: 1.4, fontWeight: 'bold' }}>{data.teacherName || ''}</p>
       {data.teacherDesignation && <p style={{ margin: '0.8mm 0 0', fontSize: '13pt', lineHeight: 1 }}>{data.teacherDesignation}</p>}
       <p style={{ margin: '1.2mm 0 0', fontSize: '13pt', lineHeight: 1.4 }}>{deptOf ? `${deptOf}, Premier University` : 'Premier University'}</p>
     </div>
