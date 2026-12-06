@@ -114,21 +114,37 @@ const out = (doc) => {
   return { id: _id, ...rest };
 };
 
-// ---------- seed (first run only) ----------
+// ---------- seed + sync ----------
+// Teachers and courses are synced from data/*.json on every boot: entries
+// that are new in the JSON files are inserted, and nothing already in the
+// database is ever removed or overwritten — so data updates deploy with a
+// plain restart, while teachers/courses added through the admin panel
+// survive redeploys. Departments are only seeded on first run.
 async function seedIfEmpty() {
-  if ((await Teacher.countDocuments()) === 0) {
-    await Teacher.insertMany(readJson('teachers.json'));
-    console.log('Seeded teachers from data/teachers.json');
+  const teacherRows = readJson('teachers.json');
+  const existingTeachers = await Teacher.find({}, 'department name').lean();
+  const teacherKey = (t) => `${t.department}|${(t.name || '').trim().toLowerCase()}`;
+  const knownTeachers = new Set(existingTeachers.map(teacherKey));
+  const newTeachers = teacherRows.filter((t) => !knownTeachers.has(teacherKey(t)));
+  if (newTeachers.length) {
+    await Teacher.insertMany(newTeachers);
+    console.log(`Added ${newTeachers.length} teachers from data/teachers.json`);
   }
-  if ((await Course.countDocuments()) === 0) {
-    const byDept = readJson('courses.json');
-    const rows = [];
-    for (const [department, list] of Object.entries(byDept)) {
-      for (const c of list) rows.push({ department, code: c.code, title: c.title });
-    }
-    await Course.insertMany(rows);
-    console.log('Seeded courses from data/courses.json');
+
+  const byDept = readJson('courses.json');
+  const rows = [];
+  for (const [department, list] of Object.entries(byDept)) {
+    for (const c of list) rows.push({ department, code: c.code, title: c.title });
   }
+  const existingCourses = await Course.find({}, 'department code').lean();
+  const courseKey = (c) => `${c.department}|${(c.code || '').trim().toUpperCase()}`;
+  const knownCourses = new Set(existingCourses.map(courseKey));
+  const newCourses = rows.filter((c) => !knownCourses.has(courseKey(c)));
+  if (newCourses.length) {
+    await Course.insertMany(newCourses);
+    console.log(`Added ${newCourses.length} courses from data/courses.json`);
+  }
+
   if ((await Department.countDocuments()) === 0) {
     await Department.insertMany(readJson('departments.json'));
     console.log('Seeded departments from data/departments.json');

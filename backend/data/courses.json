@@ -1,20 +1,16 @@
 {
  "CSE": [
   {
-   "code": "CSE 111",
+   "code": "CSE 101",
    "title": "Computer Fundamentals"
   },
   {
-   "code": "CSE 112",
+   "code": "CSE 102",
    "title": "Computer Fundamentals Lab"
   },
   {
-   "code": "CSE 113",
+   "code": "CSE 103",
    "title": "Discrete Mathematics"
-  },
-  {
-   "code": "CSE 114",
-   "title": "Discrete Mathematics Lab"
   },
   {
    "code": "CSE 115",
@@ -33,12 +29,12 @@
    "title": "Engineering Drawing & AutoCAD Lab"
   },
   {
-   "code": "CSE 121",
-   "title": "Structured Programming Language"
+   "code": "CSE 111",
+   "title": "Structured Programming"
   },
   {
-   "code": "CSE 122",
-   "title": "Structured Programming Lab"
+   "code": "CSE 112",
+   "title": "Structured Programming Laboratory"
   },
   {
    "code": "CSE 123",
@@ -51,10 +47,6 @@
   {
    "code": "CSE 125",
    "title": "Mathematics-I"
-  },
-  {
-   "code": "CSE 126",
-   "title": "Mathematics-I Lab"
   },
   {
    "code": "CSE 127",
@@ -73,76 +65,44 @@
    "title": "Object Oriented Programming Lab"
   },
   {
-   "code": "CSE 213",
-   "title": "Electronic Devices & Circuits"
-  },
-  {
-   "code": "CSE 214",
-   "title": "Electronic Devices Lab"
-  },
-  {
    "code": "CSE 215",
    "title": "Mathematics-II"
   },
   {
-   "code": "CSE 216",
-   "title": "Mathematics-II Lab"
-  },
-  {
-   "code": "CSE 217",
+   "code": "CSE 221",
    "title": "Data Structures"
   },
   {
-   "code": "CSE 218",
-   "title": "Data Structures Lab"
-  },
-  {
-   "code": "CSE 221",
-   "title": "Algorithms"
-  },
-  {
    "code": "CSE 222",
-   "title": "Algorithms Lab"
+   "title": "Data Structures Laboratory"
   },
   {
-   "code": "CSE 223",
-   "title": "Digital Logic Design"
+   "code": "CSE 225",
+   "title": "Algorithm Design and Analysis"
   },
   {
-   "code": "CSE 224",
-   "title": "Digital Logic Lab"
+   "code": "CSE 226",
+   "title": "Algorithm Design and Analysis Laboratory"
   },
   {
    "code": "CSE 225",
    "title": "Mathematics-III"
   },
   {
-   "code": "CSE 226",
-   "title": "Mathematics-III Lab"
-  },
-  {
    "code": "CSE 227",
    "title": "Statistics & Probability"
   },
   {
-   "code": "CSE 228",
-   "title": "Statistics Lab"
+   "code": "CSE 237",
+   "title": "Database Management System"
   },
   {
-   "code": "CSE 311",
-   "title": "Database Management"
+   "code": "CSE 238",
+   "title": "Database Management System Laboratory"
   },
   {
-   "code": "CSE 312",
-   "title": "Database Lab"
-  },
-  {
-   "code": "CSE 313",
-   "title": "Theory of Computing"
-  },
-  {
-   "code": "CSE 314",
-   "title": "Theory of Computing Lab"
+   "code": "CSE 309",
+   "title": "Theory of Computation"
   },
   {
    "code": "CSE 315",
@@ -153,14 +113,6 @@
    "title": "Numerical Methods Lab"
   },
   {
-   "code": "CSE 317",
-   "title": "Microprocessor & Interfacing"
-  },
-  {
-   "code": "CSE 318",
-   "title": "Microprocessor Lab"
-  },
-  {
    "code": "CSE 321",
    "title": "Software Engineering"
   },
@@ -169,88 +121,52 @@
    "title": "Software Engineering Lab"
   },
   {
-   "code": "CSE 323",
-   "title": "Computer Architecture & Organization"
+   "code": "CSE 337",
+   "title": "Computer Organization & Architecture"
   },
   {
-   "code": "CSE 324",
-   "title": "Computer Architecture Lab"
-  },
-  {
-   "code": "CSE 325",
+   "code": "CSE 333",
    "title": "Operating Systems"
   },
   {
-   "code": "CSE 326",
-   "title": "Operating Systems Lab"
+   "code": "CSE 334",
+   "title": "Operating Systems Laboratory"
   },
   {
-   "code": "CSE 327",
+   "code": "CSE 317",
    "title": "Artificial Intelligence"
   },
   {
-   "code": "CSE 328",
-   "title": "Artificial Intelligence Lab"
+   "code": "CSE 318",
+   "title": "Artificial Intelligence Laboratory"
   },
   {
-   "code": "CSE 411",
+   "code": "CSE 367",
    "title": "Computer Networks"
   },
   {
-   "code": "CSE 412",
-   "title": "Computer Networks Lab"
+   "code": "CSE 368",
+   "title": "Computer Networks Laboratory"
   },
   {
-   "code": "CSE 413",
+   "code": "CSE 4411",
    "title": "Compiler Design"
   },
   {
-   "code": "CSE 414",
-   "title": "Compiler Design Lab"
+   "code": "CSE 4412",
+   "title": "Compiler Design Laboratory"
   },
   {
-   "code": "CSE 415",
+   "code": "CSE 4311",
    "title": "Machine Learning"
   },
   {
-   "code": "CSE 416",
-   "title": "Machine Learning Lab"
-  },
-  {
-   "code": "CSE 417",
-   "title": "Elective-I"
-  },
-  {
-   "code": "CSE 418",
-   "title": "Elective-I Lab"
+   "code": "CSE 4312",
+   "title": "Machine Learning Laboratory"
   },
   {
    "code": "CSE 419",
    "title": "Industrial Attachment/Internship"
-  },
-  {
-   "code": "CSE 421",
-   "title": "Elective-II"
-  },
-  {
-   "code": "CSE 422",
-   "title": "Elective-II Lab"
-  },
-  {
-   "code": "CSE 423",
-   "title": "Elective-III"
-  },
-  {
-   "code": "CSE 424",
-   "title": "Elective-III Lab"
-  },
-  {
-   "code": "CSE 425",
-   "title": "Elective-IV"
-  },
-  {
-   "code": "CSE 426",
-   "title": "Elective-IV Lab"
   },
   {
    "code": "CSE 427",
@@ -259,80 +175,280 @@
   {
    "code": "CSE 428",
    "title": "Capstone Project II"
+  },
+  {
+   "code": "CSE 4293",
+   "title": "Software Testing and Quality Assurance"
+  },
+  {
+   "code": "CSE 4294",
+   "title": "Software Testing and Assurance Quality Laboratory"
+  },
+  {
+   "code": "CSE 4283",
+   "title": "Game Design and Development"
+  },
+  {
+   "code": "CSE 4284",
+   "title": "Game Design and Development Laboratory"
+  },
+  {
+   "code": "CSE 4215",
+   "title": "Object Oriented Design"
+  },
+  {
+   "code": "CSE 4216",
+   "title": "Object Oriented Design Laboratory"
+  },
+  {
+   "code": "CSE 4223",
+   "title": "Advanced Database System"
+  },
+  {
+   "code": "CSE 4224",
+   "title": "Advanced Database Systems Laboratory"
+  },
+  {
+   "code": "CSE 4251",
+   "title": "Human Computer Interaction"
+  },
+  {
+   "code": "CSE 4291",
+   "title": "Software Architecture"
+  },
+  {
+   "code": "CSE 4297",
+   "title": "Software Requirements Specification and Analysis"
+  },
+  {
+   "code": "CSE 4371",
+   "title": "Digital Image Processing"
+  },
+  {
+   "code": "CSE 4372",
+   "title": "Digital Image Processing Laboratory"
+  },
+  {
+   "code": "CSE 4345",
+   "title": "Big Data Analytics"
+  },
+  {
+   "code": "CSE 4346",
+   "title": "Big Data Analytics Laboratory"
+  },
+  {
+   "code": "CSE 4791",
+   "title": "Digital Signal Processing"
+  },
+  {
+   "code": "CSE 4792",
+   "title": "Digital Signal Processing Laboratory"
+  },
+  {
+   "code": "CSE 4367",
+   "title": "Internet of Things"
+  },
+  {
+   "code": "CSE 4368",
+   "title": "Internet of Things Laboratory"
+  },
+  {
+   "code": "CSE 4333",
+   "title": "Data Mining"
+  },
+  {
+   "code": "CSE 4321",
+   "title": "Introduction to Bioinformatics"
+  },
+  {
+   "code": "CSE 4373",
+   "title": "Artificial Neural Network and Fuzzy Systems"
+  },
+  {
+   "code": "CSE 4483",
+   "title": "Distributed System and Algorithms"
+  },
+  {
+   "code": "CSE 4484",
+   "title": "Distributed System and Algorithm Laboratory"
+  },
+  {
+   "code": "CSE 4473",
+   "title": "Computer Graphics"
+  },
+  {
+   "code": "CSE 4474",
+   "title": "Computer Graphics Laboratory"
+  },
+  {
+   "code": "CSE 4491",
+   "title": "Combinatorial Optimization"
+  },
+  {
+   "code": "CSE 4413",
+   "title": "Computational Geometry"
+  },
+  {
+   "code": "CSE 4401",
+   "title": "Computer Arithmetic"
+  },
+  {
+   "code": "CSE 4463",
+   "title": "Graph Theory"
+  },
+  {
+   "code": "CSE 4511",
+   "title": "Communication Engineering"
+  },
+  {
+   "code": "CSE 4512",
+   "title": "Communication Engineering Laboratory"
+  },
+  {
+   "code": "CSE 4523",
+   "title": "Cloud Computing"
+  },
+  {
+   "code": "CSE 4524",
+   "title": "Cloud Computing Laboratory"
+  },
+  {
+   "code": "CSE 4591",
+   "title": "Network Security"
+  },
+  {
+   "code": "CSE 4592",
+   "title": "Network Security Laboratory"
+  },
+  {
+   "code": "CSE 4517",
+   "title": "Wireless Communication"
+  },
+  {
+   "code": "CSE 4593",
+   "title": "Web Application Security"
+  },
+  {
+   "code": "CSE 4825",
+   "title": "Digital System Design"
+  },
+  {
+   "code": "CSE 4826",
+   "title": "Digital System Design Laboratory"
+  },
+  {
+   "code": "CSE 4833",
+   "title": "Introduction to Robotics Engineering"
+  },
+  {
+   "code": "CSE 4834",
+   "title": "Introduction to Robotics Engineering Laboratory"
+  },
+  {
+   "code": "CSE 4815",
+   "title": "Computer Interfacing"
+  },
+  {
+   "code": "CSE 4816",
+   "title": "Computer Interfacing Laboratory"
+  },
+  {
+   "code": "CSE 4817",
+   "title": "Embedded System Design"
+  },
+  {
+   "code": "CSE 4818",
+   "title": "Embedded System Design Laboratory"
+  },
+  {
+   "code": "CSE 4843",
+   "title": "Control Systems"
+  },
+  {
+   "code": "CSE 4844",
+   "title": "Control Systems Laboratory"
+  },
+  {
+   "code": "CSE 4253",
+   "title": "UI: Concepts and Design"
+  },
+  {
+   "code": "CSE 4254",
+   "title": "UI: Concepts and Design Laboratory"
+  },
+  {
+   "code": "CSE 4573",
+   "title": "Green Computing"
+  },
+  {
+   "code": "CSE 4574",
+   "title": "Green Computing Laboratory"
+  },
+  {
+   "code": "CSE 4743",
+   "title": "Multimedia Technology"
+  },
+  {
+   "code": "CSE 4744",
+   "title": "Multimedia Technology Laboratory"
+  },
+  {
+   "code": "CSE 4295",
+   "title": "Enterprise Systems: Concept and Practice"
+  },
+  {
+   "code": "CSE 4299",
+   "title": "IT Audit: Concepts and Practice"
+  },
+  {
+   "code": "CSE 4731",
+   "title": "Simulation and Modeling"
+  },
+  {
+   "code": "CSE 4732",
+   "title": "Simulation and Modeling Laboratory"
+  },
+  {
+   "code": "CSE 4735",
+   "title": "Visualizing Complex Information"
+  },
+  {
+   "code": "CSE 4736",
+   "title": "Visualizing Complex Information Laboratory"
   }
  ],
  "EEE": [
   {
-   "code": "EEE 1101",
+   "code": "EEE 101",
    "title": "Electrical Circuits I"
   },
   {
-   "code": "EEE 1102",
-   "title": "Electrical Circuits I Lab"
+   "code": "EEE 102",
+   "title": "Electrical Circuits I Laboratory"
   },
   {
-   "code": "EEE 1103",
+   "code": "EEE 103",
    "title": "Electrical Circuits II"
   },
   {
-   "code": "EEE 1104",
-   "title": "Electrical Circuits II Lab"
+   "code": "EEE 104",
+   "title": "Electrical Circuits II Laboratory"
   },
   {
-   "code": "EEE 1105",
+   "code": "MAT 103",
    "title": "Mathematics I"
-  },
-  {
-   "code": "EEE 1106",
-   "title": "Mathematics I Lab"
   },
   {
    "code": "EEE 1107",
    "title": "Physics"
   },
   {
-   "code": "EEE 1108",
-   "title": "Physics Lab"
-  },
-  {
-   "code": "EEE 1201",
-   "title": "Electronic Devices & Circuits I"
-  },
-  {
-   "code": "EEE 1202",
-   "title": "Electronic Devices & Circuits I Lab"
-  },
-  {
-   "code": "EEE 1203",
-   "title": "Electronic Devices & Circuits II"
-  },
-  {
-   "code": "EEE 1204",
-   "title": "Electronic Devices & Circuits II Lab"
-  },
-  {
-   "code": "EEE 1205",
-   "title": "Mathematics II"
-  },
-  {
-   "code": "EEE 1206",
-   "title": "Mathematics II Lab"
-  },
-  {
-   "code": "EEE 1207",
+   "code": "CHE 101",
    "title": "Chemistry"
   },
   {
-   "code": "EEE 1208",
-   "title": "Chemistry Lab"
-  },
-  {
-   "code": "EEE 2101",
-   "title": "Digital Logic Design"
-  },
-  {
-   "code": "EEE 2102",
-   "title": "Digital Logic Design Lab"
+   "code": "CHE 102",
+   "title": "Chemistry Laboratory"
   },
   {
    "code": "EEE 2103",
@@ -343,43 +459,27 @@
    "title": "Signals & Linear Systems Lab"
   },
   {
-   "code": "EEE 2105",
-   "title": "Mathematics III"
-  },
-  {
-   "code": "EEE 2106",
-   "title": "Mathematics III Lab"
-  },
-  {
-   "code": "EEE 2107",
-   "title": "Data Structure & Algorithms"
-  },
-  {
-   "code": "EEE 2108",
-   "title": "Data Structure & Algorithms Lab"
-  },
-  {
-   "code": "EEE 2201",
+   "code": "EEE 221",
    "title": "Electrical Machines I"
   },
   {
-   "code": "EEE 2202",
-   "title": "Electrical Machines I Lab"
+   "code": "EEE 222",
+   "title": "Electrical Machines I Laboratory"
   },
   {
-   "code": "EEE 2203",
+   "code": "EEE 223",
    "title": "Electrical Machines II"
   },
   {
-   "code": "EEE 2204",
-   "title": "Electrical Machines II Lab"
+   "code": "EEE 224",
+   "title": "Electrical Machines II Laboratory"
   },
   {
-   "code": "EEE 2205",
+   "code": "EEE 405",
    "title": "Microprocessor & Interfacing"
   },
   {
-   "code": "EEE 2206",
+   "code": "EEE 406",
    "title": "Microprocessor & Interfacing Lab"
   },
   {
@@ -387,16 +487,12 @@
    "title": "Mathematics IV"
   },
   {
-   "code": "EEE 2208",
-   "title": "Mathematics IV Lab"
-  },
-  {
-   "code": "EEE 3101",
+   "code": "EEE 315",
    "title": "Power System Analysis"
   },
   {
-   "code": "EEE 3102",
-   "title": "Power System Analysis Lab"
+   "code": "EEE 316",
+   "title": "Power System Analysis Laboratory"
   },
   {
    "code": "EEE 3103",
@@ -415,103 +511,51 @@
    "title": "Communication Theory Lab"
   },
   {
-   "code": "EEE 3107",
+   "code": "EEE 373",
    "title": "Control Systems"
   },
   {
-   "code": "EEE 3108",
-   "title": "Control Systems Lab"
+   "code": "EEE 374",
+   "title": "Control Systems Laboratory"
   },
   {
-   "code": "EEE 3201",
+   "code": "EEE 477",
    "title": "Digital Signal Processing"
   },
   {
-   "code": "EEE 3202",
-   "title": "Digital Signal Processing Lab"
+   "code": "EEE 478",
+   "title": "Digital Signal Processing Laboratory"
   },
   {
-   "code": "EEE 3203",
-   "title": "Electromagnetic Fields & Waves"
+   "code": "EEE 241",
+   "title": "Electromagnetic Fields and Waves"
   },
   {
-   "code": "EEE 3204",
-   "title": "Electromagnetic Fields & Waves Lab"
+   "code": "EEE 313",
+   "title": "Measurement and Instrumentation"
   },
   {
-   "code": "EEE 3205",
-   "title": "Measurement & Instrumentation"
+   "code": "EEE 314",
+   "title": "Measurement and Instrumentation Laboratory"
   },
   {
-   "code": "EEE 3206",
-   "title": "Measurement & Instrumentation Lab"
-  },
-  {
-   "code": "EEE 3207",
-   "title": "Engineering Management"
-  },
-  {
-   "code": "EEE 3208",
-   "title": "Engineering Management Lab"
-  },
-  {
-   "code": "EEE 4101",
-   "title": "Electrical & Electronic Technology"
-  },
-  {
-   "code": "EEE 4102",
-   "title": "Electrical & Electronic Technology Lab"
-  },
-  {
-   "code": "EEE 4103",
+   "code": "EEE 451",
    "title": "Power Plant Engineering"
   },
   {
-   "code": "EEE 4104",
-   "title": "Power Plant Engineering Lab"
-  },
-  {
-   "code": "EEE 4105",
+   "code": "EEE 471",
    "title": "Renewable Energy"
   },
   {
-   "code": "EEE 4106",
-   "title": "Renewable Energy Lab"
-  },
-  {
-   "code": "EEE 4107",
+   "code": "EEE 443",
    "title": "VLSI Design"
   },
   {
-   "code": "EEE 4108",
-   "title": "VLSI Design Lab"
+   "code": "EEE 444",
+   "title": "VLSI Design Laboratory"
   },
   {
-   "code": "EEE 4201",
-   "title": "Elective-I"
-  },
-  {
-   "code": "EEE 4202",
-   "title": "Elective-I Lab"
-  },
-  {
-   "code": "EEE 4203",
-   "title": "Elective-II"
-  },
-  {
-   "code": "EEE 4204",
-   "title": "Elective-II Lab"
-  },
-  {
-   "code": "EEE 4205",
-   "title": "Elective-III"
-  },
-  {
-   "code": "EEE 4206",
-   "title": "Elective-III Lab"
-  },
-  {
-   "code": "EEE 4207",
+   "code": "EEE 4900",
    "title": "Capstone Project"
   },
   {
@@ -519,48 +563,268 @@
    "title": "Internship"
   },
   {
-   "code": "EEE 4301",
-   "title": "Power System Protection"
-  },
-  {
-   "code": "EEE 4302",
-   "title": "Power System Protection Lab"
-  },
-  {
-   "code": "EEE 4303",
+   "code": "EEE 461",
    "title": "High Voltage Engineering"
   },
   {
-   "code": "EEE 4311",
+   "code": "EEE 465",
    "title": "Digital Communication"
   },
   {
-   "code": "EEE 4313",
-   "title": "Microwave Engineering"
-  },
-  {
-   "code": "EEE 4321",
-   "title": "Embedded Systems"
-  },
-  {
-   "code": "EEE 4331",
-   "title": "Robotics"
-  },
-  {
-   "code": "EEE 4341",
+   "code": "EEE 409",
    "title": "Biomedical Engineering"
   },
   {
-   "code": "EEE 4351",
-   "title": "Artificial Intelligence"
+   "code": "CSE 110",
+   "title": "Introduction to Computer Systems (Laboratory)"
   },
   {
-   "code": "EEE 4361",
-   "title": "Internet of Things"
+   "code": "MAT 105",
+   "title": "Engineering Mathematics I"
   },
   {
-   "code": "EEE 4371",
-   "title": "Electric Vehicles"
+   "code": "PHY 101",
+   "title": "Engineering Physics I"
+  },
+  {
+   "code": "ME 102",
+   "title": "Mechanical Engineering Drawing & CAD (Laboratory)"
+  },
+  {
+   "code": "ENG 101",
+   "title": "General English"
+  },
+  {
+   "code": "EEE 106",
+   "title": "Electrical Circuit Simulation Laboratory"
+  },
+  {
+   "code": "PHY 103",
+   "title": "Engineering Physics II"
+  },
+  {
+   "code": "PHY 104",
+   "title": "Engineering Physics II Laboratory"
+  },
+  {
+   "code": "ACC 101",
+   "title": "Basic Accounting"
+  },
+  {
+   "code": "MAT 107",
+   "title": "Engineering Mathematics II"
+  },
+  {
+   "code": "ME 201",
+   "title": "Basic Mechanical Engineering"
+  },
+  {
+   "code": "ENG 103",
+   "title": "Developing English Skills"
+  },
+  {
+   "code": "EEE 211",
+   "title": "Electronics I"
+  },
+  {
+   "code": "EEE 212",
+   "title": "Electronics I Laboratory"
+  },
+  {
+   "code": "EEE 201",
+   "title": "Signals & Systems"
+  },
+  {
+   "code": "EEE 202",
+   "title": "Signals & Systems Laboratory"
+  },
+  {
+   "code": "CE 102",
+   "title": "Civil Engineering Drawing Laboratory"
+  },
+  {
+   "code": "MAT 201",
+   "title": "Engineering Mathematics III"
+  },
+  {
+   "code": "ECO 201",
+   "title": "Basic Economics"
+  },
+  {
+   "code": "EEE 213",
+   "title": "Electronics II"
+  },
+  {
+   "code": "EEE 214",
+   "title": "Electronics II Laboratory"
+  },
+  {
+   "code": "MAT 203",
+   "title": "Engineering Mathematics IV"
+  },
+  {
+   "code": "CSE 301",
+   "title": "Computational Methods for Engineering Problems"
+  },
+  {
+   "code": "CSE 302",
+   "title": "Computational Methods for Engineering Problems Laboratory"
+  },
+  {
+   "code": "EEE 302",
+   "title": "Electronic Appliances Laboratory"
+  },
+  {
+   "code": "EEE 351",
+   "title": "Transmission & Distribution of Electric Power"
+  },
+  {
+   "code": "EEE 311",
+   "title": "Digital Electronics"
+  },
+  {
+   "code": "EEE 312",
+   "title": "Digital Electronics Laboratory"
+  },
+  {
+   "code": "EEE 309",
+   "title": "Communications Engineering"
+  },
+  {
+   "code": "EEE 310",
+   "title": "Communications Engineering Laboratory"
+  },
+  {
+   "code": "EEE 322",
+   "title": "Electrical Machine Design Laboratory"
+  },
+  {
+   "code": "MGT 203",
+   "title": "Industrial and Business Management"
+  },
+  {
+   "code": "MGT 251",
+   "title": "Organizational Behavior"
+  },
+  {
+   "code": "EEE 371",
+   "title": "Microprocessor & Microcontroller"
+  },
+  {
+   "code": "EEE 372",
+   "title": "Microprocessor & Microcontroller Laboratory"
+  },
+  {
+   "code": "EEE 333",
+   "title": "Switchgear and Protection"
+  },
+  {
+   "code": "EEE 334",
+   "title": "Switchgear and Protection Laboratory"
+  },
+  {
+   "code": "EEE 356",
+   "title": "Electrical and Electronic Engineering Services"
+  },
+  {
+   "code": "EEE 411",
+   "title": "Semiconductor Physics & Devices"
+  },
+  {
+   "code": "ENG 401",
+   "title": "Technical Writing & Presentation"
+  },
+  {
+   "code": "EEE 400",
+   "title": "Project/Thesis"
+  },
+  {
+   "code": "EEE 431",
+   "title": "Computer Aided Power System Analysis"
+  },
+  {
+   "code": "EEE 432",
+   "title": "Computer Aided Power System Analysis Laboratory"
+  },
+  {
+   "code": "EEE 441",
+   "title": "Industrial Power Electronics"
+  },
+  {
+   "code": "EEE 442",
+   "title": "Industrial Power Electronics Laboratory"
+  },
+  {
+   "code": "EEE 462",
+   "title": "High Voltage Engineering Laboratory"
+  },
+  {
+   "code": "EEE 481",
+   "title": "Power System Operation and Control"
+  },
+  {
+   "code": "EEE 433",
+   "title": "Processing and Fabrication Technology"
+  },
+  {
+   "code": "EEE 403",
+   "title": "Microwave and Antenna Engineering"
+  },
+  {
+   "code": "EEE 453",
+   "title": "Biomedical Instrumentation"
+  },
+  {
+   "code": "EEE 485",
+   "title": "Analog Integrated Circuit Design"
+  },
+  {
+   "code": "EEE 463",
+   "title": "VHDL"
+  },
+  {
+   "code": "EEE 464",
+   "title": "VHDL Laboratory"
+  },
+  {
+   "code": "EEE 473",
+   "title": "Optoelectronics and Optical Fiber Communication"
+  },
+  {
+   "code": "EEE 474",
+   "title": "Optoelectronics and Optical Fiber Communication Laboratory"
+  },
+  {
+   "code": "EEE 483",
+   "title": "Microwave Devices, Amplifiers and Sources"
+  },
+  {
+   "code": "EEE 467",
+   "title": "Radio Electronics"
+  },
+  {
+   "code": "EEE 435",
+   "title": "Cellular Mobile Communication"
+  },
+  {
+   "code": "EEE 466",
+   "title": "Digital Communication Laboratory"
+  },
+  {
+   "code": "EEE 419",
+   "title": "Random Process for communication"
+  },
+  {
+   "code": "EEE 420",
+   "title": "Random Process for communication Laboratory"
+  },
+  {
+   "code": "EEE 468",
+   "title": "Radio Electronics Laboratory"
+  },
+  {
+   "code": "EEE 455",
+   "title": "Satellite Communication"
   }
  ],
  "ECO": [
@@ -569,56 +833,40 @@
    "title": "Microeconomics I"
   },
   {
-   "code": "ECO 112",
-   "title": "Macroeconomics I"
-  },
-  {
-   "code": "ECO 113",
-   "title": "Mathematics for Economics I"
-  },
-  {
-   "code": "ECO 114",
-   "title": "Statistics for Economics I"
-  },
-  {
-   "code": "ECO 115",
-   "title": "Introduction to Sociology"
-  },
-  {
-   "code": "ECO 116",
-   "title": "English Language I"
-  },
-  {
    "code": "ECO 121",
-   "title": "Microeconomics II"
+   "title": "Principles of Macroeconomics-I"
+  },
+  {
+   "code": "ECO 131",
+   "title": "Mathematics for Economists – I"
+  },
+  {
+   "code": "STA 101",
+   "title": "Statistics for Economists – I"
+  },
+  {
+   "code": "ECO 112",
+   "title": "Principles of Microeconomics-II"
   },
   {
    "code": "ECO 122",
    "title": "Macroeconomics II"
   },
   {
-   "code": "ECO 123",
-   "title": "Mathematics for Economics II"
+   "code": "ECO 132",
+   "title": "Mathematics for Economists – II"
   },
   {
-   "code": "ECO 124",
-   "title": "Statistics for Economics II"
-  },
-  {
-   "code": "ECO 125",
-   "title": "Introduction to Political Science"
-  },
-  {
-   "code": "ECO 126",
-   "title": "English Language II"
+   "code": "STA 102",
+   "title": "Statistics for Economists – II"
   },
   {
    "code": "ECO 211",
    "title": "Intermediate Microeconomics"
   },
   {
-   "code": "ECO 212",
-   "title": "Intermediate Macroeconomics"
+   "code": "ECO 221",
+   "title": "Macroeconomic Theory-I"
   },
   {
    "code": "ECO 213",
@@ -629,23 +877,19 @@
    "title": "Econometrics I"
   },
   {
-   "code": "ECO 215",
+   "code": "ECO 4711",
    "title": "Development Economics"
   },
   {
-   "code": "ECO 216",
+   "code": "ECO 441",
    "title": "History of Economic Thought"
   },
   {
-   "code": "ECO 221",
+   "code": "ECO 372",
    "title": "Public Finance"
   },
   {
-   "code": "ECO 222",
-   "title": "Monetary Economics"
-  },
-  {
-   "code": "ECO 223",
+   "code": "ECO 351",
    "title": "International Trade"
   },
   {
@@ -653,11 +897,11 @@
    "title": "Econometrics II"
   },
   {
-   "code": "ECO 225",
+   "code": "ECO 414",
    "title": "Environmental Economics"
   },
   {
-   "code": "ECO 226",
+   "code": "ECO 361",
    "title": "Research Methodology"
   },
   {
@@ -665,117 +909,101 @@
    "title": "Advanced Microeconomics"
   },
   {
-   "code": "ECO 312",
-   "title": "Advanced Macroeconomics"
+   "code": "ECO 321",
+   "title": "Macroeconomic Theory-III"
   },
   {
    "code": "ECO 313",
    "title": "Industrial Economics"
   },
   {
-   "code": "ECO 314",
+   "code": "ECO 473",
    "title": "Agricultural Economics"
   },
   {
-   "code": "ECO 315",
+   "code": "ECO 412",
    "title": "Health Economics"
   },
   {
-   "code": "ECO 316",
-   "title": "Labour Economics"
-  },
-  {
-   "code": "ECO 321",
-   "title": "Economic Growth & Development"
-  },
-  {
-   "code": "ECO 322",
-   "title": "International Finance"
-  },
-  {
-   "code": "ECO 323",
-   "title": "Urban Economics"
-  },
-  {
-   "code": "ECO 324",
-   "title": "Energy Economics"
-  },
-  {
-   "code": "ECO 325",
-   "title": "Gender Economics"
-  },
-  {
-   "code": "ECO 326",
-   "title": "Elective I"
-  },
-  {
-   "code": "ECO 411",
-   "title": "Elective II"
-  },
-  {
-   "code": "ECO 412",
-   "title": "Elective III"
-  },
-  {
-   "code": "ECO 413",
-   "title": "Elective IV"
-  },
-  {
-   "code": "ECO 414",
-   "title": "Elective V"
-  },
-  {
-   "code": "ECO 415",
-   "title": "Elective VI"
+   "code": "ECO 3812",
+   "title": "Labor Economics"
   },
   {
    "code": "ECO 416",
    "title": "Research Project/Thesis"
   },
   {
-   "code": "ECO 421",
-   "title": "Elective VII"
-  },
-  {
-   "code": "ECO 422",
-   "title": "Elective VIII"
-  },
-  {
-   "code": "ECO 423",
-   "title": "Elective IX"
-  },
-  {
-   "code": "ECO 424",
-   "title": "Elective X"
-  },
-  {
-   "code": "ECO 425",
-   "title": "Elective XI"
-  },
-  {
    "code": "ECO 426",
    "title": "Internship/Fieldwork"
+  },
+  {
+   "code": "ENG 101",
+   "title": "General English"
+  },
+  {
+   "code": "ECO 141",
+   "title": "Economic History of Bangladesh"
+  },
+  {
+   "code": "ECO 231",
+   "title": "Mathematics for Economists – III"
+  },
+  {
+   "code": "STA 201",
+   "title": "Statistics for Economists – III"
+  },
+  {
+   "code": "ACC 101",
+   "title": "Principles of Accounting"
+  },
+  {
+   "code": "ECO 235",
+   "title": "Basic Econometrics"
+  },
+  {
+   "code": "ECO 241",
+   "title": "Bangladesh Economy"
+  },
+  {
+   "code": "MGT 101",
+   "title": "Principles of Management"
+  },
+  {
+   "code": "CSE 101",
+   "title": "Computer Fundamentals"
+  },
+  {
+   "code": "ECO 371",
+   "title": "Project Analysis"
+  },
+  {
+   "code": "CSE 201",
+   "title": "Computer Operations"
+  },
+  {
+   "code": "ECO 474",
+   "title": "Banking and Finance"
+  },
+  {
+   "code": "ECO 475",
+   "title": "Economics of Development"
+  },
+  {
+   "code": "ECO 476",
+   "title": "Security and Portfolio Analysis"
+  },
+  {
+   "code": "ECO 442",
+   "title": "Political Economy of Underdevelopment"
   }
  ],
  "BBA": [
   {
-   "code": "1A01",
+   "code": "HRM 251",
    "title": "Human Resource Management"
   },
   {
-   "code": "1A02",
-   "title": "Human Resource Development"
-  },
-  {
-   "code": "1A03",
-   "title": "Strategic Human Resource Management"
-  },
-  {
-   "code": "1A04",
-   "title": "Employee Relations"
-  },
-  {
-   "code": "1A05",
+   "code": "HRM 473",
    "title": "Compensation Management"
   },
   {
@@ -787,127 +1015,55 @@
    "title": "Training and Development"
   },
   {
-   "code": "1A08",
-   "title": "Performance Management"
-  },
-  {
-   "code": "1A09",
-   "title": "Leadership and Team Management"
-  },
-  {
    "code": "1A10",
    "title": "Change Management"
   },
   {
-   "code": "1A11",
-   "title": "Human Resource Information System"
-  },
-  {
-   "code": "1A12",
+   "code": "HRM 453",
    "title": "Industrial Relations"
   },
   {
-   "code": "1A13",
-   "title": "Negotiation Skills"
-  },
-  {
-   "code": "1A14",
-   "title": "HR Analytics"
-  },
-  {
-   "code": "1A15",
-   "title": "Human Resource Planning"
-  },
-  {
-   "code": "1A16",
-   "title": "Talent Management"
-  },
-  {
-   "code": "1A17",
-   "title": "Diversity Management"
-  },
-  {
-   "code": "1A18",
-   "title": "Cross-Cultural Management"
-  },
-  {
-   "code": "1A19",
-   "title": "HRM in Public Sector"
-  },
-  {
-   "code": "1A20",
-   "title": "International HRM"
-  },
-  {
-   "code": "1A21",
-   "title": "Ethical Issues in HRM"
-  },
-  {
-   "code": "1A22",
+   "code": "BUS 351",
    "title": "Entrepreneurship"
   },
   {
-   "code": "1A23",
+   "code": "MGT 454",
    "title": "Small Business Management"
-  },
-  {
-   "code": "1A24",
-   "title": "Business Plan Development"
   },
   {
    "code": "1A25",
    "title": "Innovation Management"
   },
   {
-   "code": "1A26",
+   "code": "BUS 421",
    "title": "Project Management"
   },
   {
-   "code": "1A27",
+   "code": "MGT 499",
    "title": "Strategic Management"
   },
   {
-   "code": "1A28",
-   "title": "Corporate Governance"
-  },
-  {
-   "code": "1A29",
-   "title": "Business Ethics"
-  },
-  {
-   "code": "1A30",
+   "code": "LAW 251",
    "title": "Business Law"
   },
   {
-   "code": "1A31",
-   "title": "E-Commerce"
-  },
-  {
-   "code": "1A32",
-   "title": "Supply Chain Management"
-  },
-  {
-   "code": "1A33",
+   "code": "MGT 450",
    "title": "Operations Management"
   },
   {
-   "code": "1A34",
-   "title": "Quality Management"
-  },
-  {
-   "code": "1A35",
+   "code": "BUS 361",
    "title": "Business Research Methods"
   },
   {
-   "code": "1A36",
+   "code": "BUS 201",
    "title": "Business Communication"
   },
   {
-   "code": "1A37",
+   "code": "MTH 151",
    "title": "Business Mathematics"
   },
   {
-   "code": "1A38",
+   "code": "STA 151",
    "title": "Business Statistics"
   },
   {
@@ -915,15 +1071,15 @@
    "title": "Financial Accounting"
   },
   {
-   "code": "1A40",
+   "code": "ACC 415",
    "title": "Managerial Accounting"
   },
   {
-   "code": "1A41",
+   "code": "ACC 451",
    "title": "Cost Accounting"
   },
   {
-   "code": "1A42",
+   "code": "ACC 462",
    "title": "Auditing"
   },
   {
@@ -931,44 +1087,28 @@
    "title": "Taxation"
   },
   {
-   "code": "1A44",
+   "code": "FIN 301",
    "title": "Financial Management"
-  },
-  {
-   "code": "1A45",
-   "title": "Investment Management"
-  },
-  {
-   "code": "1A46",
-   "title": "Banking and Financial Institutions"
   },
   {
    "code": "1A47",
    "title": "International Finance"
   },
   {
-   "code": "1A48",
+   "code": "FIN 466",
    "title": "Corporate Finance"
   },
   {
-   "code": "1A49",
+   "code": "MKT 301",
    "title": "Marketing Management"
   },
   {
-   "code": "1A50",
-   "title": "Consumer Behaviour"
+   "code": "MKT 455",
+   "title": "Consumer Behavior"
   },
   {
-   "code": "1A51",
-   "title": "Marketing Research"
-  },
-  {
-   "code": "1A52",
+   "code": "MKT 483",
    "title": "International Marketing"
-  },
-  {
-   "code": "1A53",
-   "title": "Digital Marketing"
   },
   {
    "code": "1A54",
@@ -979,24 +1119,646 @@
    "title": "Sales Management"
   },
   {
-   "code": "1A56",
-   "title": "Advertising"
-  },
-  {
-   "code": "1A57",
-   "title": "Retail Management"
-  },
-  {
-   "code": "1A58",
+   "code": "MKT 465",
    "title": "Service Marketing"
   },
   {
-   "code": "1A59",
-   "title": "Product Management"
+   "code": "ACC 102",
+   "title": "Principles of Accounting"
   },
   {
-   "code": "1A60",
-   "title": "Strategic Marketing"
+   "code": "BUS 101",
+   "title": "Introduction to Business"
+  },
+  {
+   "code": "ENG 101",
+   "title": "General English"
+  },
+  {
+   "code": "HUM 101",
+   "title": "Basics in Humanities"
+  },
+  {
+   "code": "STA 101",
+   "title": "Basic Statistics"
+  },
+  {
+   "code": "ENG 201",
+   "title": "English Composition"
+  },
+  {
+   "code": "MGT 201",
+   "title": "Principles of Management"
+  },
+  {
+   "code": "PSY 151",
+   "title": "Introduction to Psychology"
+  },
+  {
+   "code": "ECO 105",
+   "title": "Microeconomics"
+  },
+  {
+   "code": "FIN 105",
+   "title": "Business Finance"
+  },
+  {
+   "code": "MKT 105",
+   "title": "Principles of Marketing"
+  },
+  {
+   "code": "ACC 152",
+   "title": "Intermediate Accounting"
+  },
+  {
+   "code": "ECO 155",
+   "title": "Macroeconomics"
+  },
+  {
+   "code": "ACC 251",
+   "title": "Taxation: Theory & Practice"
+  },
+  {
+   "code": "CIS 201",
+   "title": "Computer Application in Business"
+  },
+  {
+   "code": "CIS 351",
+   "title": "Management Information System"
+  },
+  {
+   "code": "MTH 361",
+   "title": "Operations Research"
+  },
+  {
+   "code": "MGT 351",
+   "title": "Organizational Behavior"
+  },
+  {
+   "code": "BUS 305",
+   "title": "Macro Environment Analysis"
+  },
+  {
+   "code": "BUS 411",
+   "title": "International Business"
+  },
+  {
+   "code": "ACC 454",
+   "title": "Tax Accounting"
+  },
+  {
+   "code": "ACC 485",
+   "title": "Advanced Financial Accounting"
+  },
+  {
+   "code": "ACC 455",
+   "title": "Advanced Cost Accounting"
+  },
+  {
+   "code": "ACC 475",
+   "title": "Accounting for Management Control"
+  },
+  {
+   "code": "ACC 460",
+   "title": "Accounting Information System"
+  },
+  {
+   "code": "ACC 481",
+   "title": "Financial Reporting"
+  },
+  {
+   "code": "MGT 452",
+   "title": "Management Science"
+  },
+  {
+   "code": "ECO 452",
+   "title": "Managerial Economics"
+  },
+  {
+   "code": "MGT 462",
+   "title": "International Management"
+  },
+  {
+   "code": "MGT 471",
+   "title": "Organization Development & Change"
+  },
+  {
+   "code": "MGT 464",
+   "title": "Managing Innovation"
+  },
+  {
+   "code": "MGT 472",
+   "title": "Organization Structure & Design"
+  },
+  {
+   "code": "HRM 461",
+   "title": "Strategic Staffing"
+  },
+  {
+   "code": "HRM 464",
+   "title": "Employee Training & Development"
+  },
+  {
+   "code": "HRM 450",
+   "title": "Labor Law"
+  },
+  {
+   "code": "HRM 466",
+   "title": "Organization Development & Change"
+  },
+  {
+   "code": "HRM 467",
+   "title": "Organization Structure & Design"
+  },
+  {
+   "code": "HRM 474",
+   "title": "Labor Economics"
+  },
+  {
+   "code": "MKT 458",
+   "title": "Integrated Marketing Communication"
+  },
+  {
+   "code": "MKT 473",
+   "title": "Marketing Channels"
+  },
+  {
+   "code": "MKT 480",
+   "title": "Strategic Brand Management"
+  },
+  {
+   "code": "MKT 485",
+   "title": "Pricing"
+  },
+  {
+   "code": "MKT 468",
+   "title": "Personal Selling & Sales Management"
+  },
+  {
+   "code": "FIN 454",
+   "title": "Principles & Practice of Banking"
+  },
+  {
+   "code": "FIN 455",
+   "title": "Security Analysis & Portfolio Management"
+  },
+  {
+   "code": "FIN 456",
+   "title": "Financial Statements Analysis & Valuation"
+  },
+  {
+   "code": "FIN 457",
+   "title": "Insurance & Risk Management"
+  },
+  {
+   "code": "FIN 462",
+   "title": "Working Capital Management"
+  },
+  {
+   "code": "FIN 461",
+   "title": "Financial Markets & Institutions"
+  },
+  {
+   "code": "FIN 464",
+   "title": "International Financial Management"
+  }
+ ],
+ "LAW": [
+  {
+   "code": "STA 1101",
+   "title": "Data Analysis and Interpretation"
+  },
+  {
+   "code": "LAW 6111",
+   "title": "Laws of Alternative Dispute Resolution"
+  },
+  {
+   "code": "LAW 6113",
+   "title": "Admiralty and Maritime Law"
+  },
+  {
+   "code": "LAW 6115",
+   "title": "Child Law and Juvenile Justice"
+  },
+  {
+   "code": "LAW 6117",
+   "title": "Research Methodology"
+  },
+  {
+   "code": "LAW 6319",
+   "title": "Comparative Legal System"
+  },
+  {
+   "code": "LAW 6321",
+   "title": "Judiciary in Comparative Perspective"
+  },
+  {
+   "code": "LAW 6323",
+   "title": "Law of the Sea and International River Law"
+  },
+  {
+   "code": "LAW 6325",
+   "title": "Air and Space Law"
+  },
+  {
+   "code": "LAW 6327",
+   "title": "Introduction to International Courts and Tribunals"
+  },
+  {
+   "code": "LAW 6329",
+   "title": "International Criminal Law"
+  },
+  {
+   "code": "LAW 6331",
+   "title": "Private International Law"
+  },
+  {
+   "code": "LAW 6333",
+   "title": "Law of International and Regional Organizations"
+  },
+  {
+   "code": "LAW 6535",
+   "title": "Laws of Intellectual Property"
+  },
+  {
+   "code": "LAW 6537",
+   "title": "Corporate Governance"
+  },
+  {
+   "code": "LAW 6539",
+   "title": "International Commercial Arbitration"
+  },
+  {
+   "code": "LAW 6541",
+   "title": "Corporate Taxation"
+  },
+  {
+   "code": "LAW 6543",
+   "title": "International Labour Law"
+  },
+  {
+   "code": "6545",
+   "title": "International Trade Law"
+  },
+  {
+   "code": "LAW 6747",
+   "title": "International Human Rights Law"
+  },
+  {
+   "code": "LAW 6749",
+   "title": "Refugee Law and International Humanitarian Law"
+  },
+  {
+   "code": "LAW 6751",
+   "title": "International Migration Law"
+  },
+  {
+   "code": "LAW 6753",
+   "title": "Gender Studies"
+  },
+  {
+   "code": "LAW 6856",
+   "title": "Research Monograph"
+  },
+  {
+   "code": "LAW 6858",
+   "title": "Thesis"
+  }
+ ],
+ "DELL": [
+  {
+   "code": "ENG 111",
+   "title": "Advanced English Grammar"
+  },
+  {
+   "code": "ENG 112",
+   "title": "Phonology and Phonetics"
+  },
+  {
+   "code": "ENG 113",
+   "title": "Composition, Comprehension and Verbal Skills"
+  },
+  {
+   "code": "ENG 114",
+   "title": "English Composition-I"
+  },
+  {
+   "code": "ENG 215",
+   "title": "English Composition-II"
+  },
+  {
+   "code": "ENG 116",
+   "title": "Foreign Language (French)"
+  },
+  {
+   "code": "ENG 321",
+   "title": "Fundamentals of Linguistics"
+  },
+  {
+   "code": "ENG 422",
+   "title": "Second Language Acquisition"
+  },
+  {
+   "code": "ENG 131",
+   "title": "History of English Literature"
+  },
+  {
+   "code": "ENG 132",
+   "title": "English History: From the Norman Conquest to the Commonwealth Period (Social and Political)"
+  },
+  {
+   "code": "ENG 233",
+   "title": "English History: From the Glorious Revolution to the Second World War (Social and Political)"
+  },
+  {
+   "code": "ENG 141",
+   "title": "Study of Poetry"
+  },
+  {
+   "code": "ENG 242",
+   "title": "The Romantic Poets"
+  },
+  {
+   "code": "ENG 243",
+   "title": "English Poetry: From Anglo-Saxon Period to Chaucer"
+  },
+  {
+   "code": "ENG 344",
+   "title": "Victorian Poetry"
+  },
+  {
+   "code": "ENG 345",
+   "title": "English Poetry: 16th and 17th Centuries"
+  },
+  {
+   "code": "ENG 346",
+   "title": "English Poetry and Drama: 18th Century"
+  },
+  {
+   "code": "ENG 447",
+   "title": "English Poetry: 20th Century (From 1901 to 1950)"
+  },
+  {
+   "code": "ENG 251",
+   "title": "Study of Drama and Novel"
+  },
+  {
+   "code": "ENG 252",
+   "title": "Shakespeare: Tragedies and Histories"
+  },
+  {
+   "code": "ENG 253",
+   "title": "Ancient Greek and Roman Classics in English Translation"
+  },
+  {
+   "code": "ENG 354",
+   "title": "Shakespeare: Comedies and Sonnets"
+  },
+  {
+   "code": "ENG 355",
+   "title": "English Drama: 16th and 17th Centuries (excluding Shakespeare)"
+  },
+  {
+   "code": "ENG 456",
+   "title": "A History of the Theatre"
+  },
+  {
+   "code": "ENG 161",
+   "title": "English Literary Reading"
+  },
+  {
+   "code": "ENG 362",
+   "title": "Short Fiction"
+  },
+  {
+   "code": "ENG 363",
+   "title": "English Fiction: 18th Century"
+  },
+  {
+   "code": "ENG 364",
+   "title": "English Fiction: 19th Century"
+  },
+  {
+   "code": "ENG 365",
+   "title": "Post-Colonial Literature"
+  },
+  {
+   "code": "ENG 466",
+   "title": "American Literature: 19th Century"
+  },
+  {
+   "code": "ENG 467",
+   "title": "English Fiction: 20th Century"
+  },
+  {
+   "code": "ENG 468",
+   "title": "American Literature: 20th Century"
+  },
+  {
+   "code": "ENG 271",
+   "title": "Early American Literature"
+  },
+  {
+   "code": "ENG 472",
+   "title": "Non-Fictional English Prose"
+  },
+  {
+   "code": "ENG 281",
+   "title": "Practical Criticism"
+  },
+  {
+   "code": "ENG 282",
+   "title": "History of Western Ideas"
+  },
+  {
+   "code": "ENG 483",
+   "title": "English Critical Theory (From Sydney to T. S. Eliot)"
+  },
+  {
+   "code": "ENG 484",
+   "title": "Literary Criticism, Theory, and After"
+  },
+  {
+   "code": "ENG 485",
+   "title": "Research Writing"
+  },
+  {
+   "code": "BNG 191",
+   "title": "Bangla Literature (Poetry, Drama and Novel)"
+  }
+ ],
+ "SSD": [
+  {
+   "code": "ENG 101",
+   "title": "Functional English (1)"
+  },
+  {
+   "code": "SOC 101",
+   "title": "Introduction to Sociology"
+  },
+  {
+   "code": "SOC 102",
+   "title": "Social History"
+  },
+  {
+   "code": "SOC 150",
+   "title": "Introduction to Anthropology (I)"
+  },
+  {
+   "code": "ENG 102",
+   "title": "Functional English (2)"
+  },
+  {
+   "code": "SOC 103",
+   "title": "Classical Sociological Theories"
+  },
+  {
+   "code": "SOC 104",
+   "title": "Research Methodology (I)"
+  },
+  {
+   "code": "SOC 151",
+   "title": "Introductions to Anthropology (II)"
+  },
+  {
+   "code": "SOC 201",
+   "title": "Social Structure of Bangladesh"
+  },
+  {
+   "code": "SOC 202",
+   "title": "Research Methodology (II)"
+  },
+  {
+   "code": "SOC 203",
+   "title": "Social Statistics (I)"
+  },
+  {
+   "code": "SOC 250",
+   "title": "Social Psychology (I)"
+  },
+  {
+   "code": "SOC 251",
+   "title": "Sociology of Capitalism and Socialism (I)"
+  },
+  {
+   "code": "SOC 252",
+   "title": "Principles of Politics & Government"
+  },
+  {
+   "code": "SOC 204",
+   "title": "Sociology of Development"
+  },
+  {
+   "code": "SOC 205",
+   "title": "Rural Sociology (I)"
+  },
+  {
+   "code": "SOC 206",
+   "title": "Social Statistics (II)"
+  },
+  {
+   "code": "SOC 253",
+   "title": "Social Psychology (II)"
+  },
+  {
+   "code": "SOC 254",
+   "title": "Sociology of Capitalism and Socialism (II)"
+  },
+  {
+   "code": "SOC 255",
+   "title": "Migration and Development (I)"
+  },
+  {
+   "code": "SOC 301",
+   "title": "Genders and Development"
+  },
+  {
+   "code": "SOC 302",
+   "title": "Rural Sociology (II)"
+  },
+  {
+   "code": "SOC 303",
+   "title": "Social Statistics (III)"
+  },
+  {
+   "code": "SOC 350",
+   "title": "Sociology of Human Development"
+  },
+  {
+   "code": "SOC 351",
+   "title": "Sociology of Capitalism and Socialism (III)"
+  },
+  {
+   "code": "SOC 352",
+   "title": "Migration and Development (II)"
+  },
+  {
+   "code": "SOC 304",
+   "title": "Sociology of Communication Information Technology"
+  },
+  {
+   "code": "SOC 305",
+   "title": "Economy and Society"
+  },
+  {
+   "code": "SOC 306",
+   "title": "Social Forestry"
+  },
+  {
+   "code": "SOC 353",
+   "title": "Industrial Sociology"
+  },
+  {
+   "code": "SOC 354",
+   "title": "Sociology of Education (I)"
+  },
+  {
+   "code": "SOC 355",
+   "title": "Urban Sociology"
+  },
+  {
+   "code": "SOC 401",
+   "title": "Environmental Management and Sustainability"
+  },
+  {
+   "code": "SOC 402",
+   "title": "Sociology of Poverty"
+  },
+  {
+   "code": "SOC 403",
+   "title": "Disaster Management and Sustainable Development"
+  },
+  {
+   "code": "SOC 450",
+   "title": "Sociology of Law (I)"
+  },
+  {
+   "code": "SOC 451",
+   "title": "Principles of Public Administration"
+  },
+  {
+   "code": "SOC 452",
+   "title": "Social Organization (I)"
+  },
+  {
+   "code": "SOC 404",
+   "title": "Social Demography"
+  },
+  {
+   "code": "SOC 405",
+   "title": "Criminology"
+  },
+  {
+   "code": "SOC 453",
+   "title": "Sociology of Law (II)"
+  },
+  {
+   "code": "SOC 454",
+   "title": "Social Organization (II)"
+  },
+  {
+   "code": "SOC 455",
+   "title": "Sociology of Education (II)"
   }
  ]
 }

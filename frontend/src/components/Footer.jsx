@@ -1,5 +1,18 @@
 import { Link } from 'react-router-dom';
+import { FaFacebookF, FaGithub, FaGlobe, FaLinkedinIn } from 'react-icons/fa';
+import { SiGooglescholar, SiOrcid, SiResearchgate } from 'react-icons/si';
 import LogoLockup from './LogoLockup';
+
+// The developer's profiles — small icon buttons beside his name.
+const PROFILES = [
+  { label: 'Portfolio', href: 'https://www.stuhin.tech/', Icon: FaGlobe },
+  { label: 'GitHub', href: 'https://github.com/ShaharabiTuhin', Icon: FaGithub },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shaharabi/', Icon: FaLinkedinIn },
+  { label: 'Facebook', href: 'https://www.facebook.com/Shaharabi.Tuhin.official', Icon: FaFacebookF },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=u1M6FsgAAAAJ', Icon: SiGooglescholar },
+  { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Gazi-Shaharabi-Anwar-Tuhin', Icon: SiResearchgate },
+  { label: 'ORCID', href: 'https://orcid.org/0009-0000-7030-9482', Icon: SiOrcid },
+];
 
 export default function Footer() {
   return (
@@ -37,10 +50,20 @@ export default function Footer() {
           <h4 className="mb-2 font-semibold text-white">Developer</h4>
           <p className="font-semibold text-white">Gazi Shaharabi Anwar Tuhin</p>
           <p className="mt-1 text-xs">Full-Stack Developer &amp; AI Researcher</p>
-          <div className="mt-3 flex flex-wrap gap-x-3 text-xs">
-            <a className="hover:text-white" href="https://www.stuhin.tech/" target="_blank" rel="noreferrer">Portfolio</a>
-            <a className="hover:text-white" href="https://github.com/ShaharabiTuhin" target="_blank" rel="noreferrer">GitHub</a>
-            <a className="hover:text-white" href="https://www.linkedin.com/in/shaharabi/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {PROFILES.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                title={label}
+                aria-label={`${label} profile of the developer`}
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[13px] text-sky-50/85 transition hover:bg-white/25 hover:text-white"
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
         </div>
       </div>

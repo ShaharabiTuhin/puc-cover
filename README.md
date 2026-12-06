@@ -26,9 +26,8 @@ cd ../frontend && npm install && npm run dev
   `ADMIN_PASSWORD`.
 - **Frontend (Netlify):** Base directory `frontend`, Build `npm run build`,
   Publish `dist`. `frontend/netlify.toml` already proxies `/api` to
-  `https://puccover.onrender.com` — name the Render service `puccover`, or
-  update that URL to your backend's.
+  `https://puc-cover.onrender.com` — the Render service must be named
+  `puc-cover`, or update that URL to your backend's.
 
 _Student project — not officially affiliated with Premier University.
 Developed by Gazi Shaharabi Anwar Tuhin._
-# puc-cover

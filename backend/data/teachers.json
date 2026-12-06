@@ -1,852 +1,892 @@
 [
- {
-  "department": "ARCH",
-  "name": "Asif Rahman",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Md. Nazmul Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Md. Shafayat Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Md. Shahabuddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Mohammad Mahmud Alam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Mohammad Sujan Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Mohammed Akhter Uddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Sadia Afrin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Tanjina Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Tanvir Muntasir",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ARCH",
-  "name": "Tasnia Tabassum",
-  "designation": "Lecturer"
- },
- {
-  "department": "BBA",
-  "name": "Babul Chanda Barua",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Israt Jahan",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Kazi Md. Shamim Ahmed",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Abdur Rauf",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Alauddin",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Atique Uddin",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Golam Kibria",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Kamrul Hossain",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Masum Iqbal",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Mohiuddin",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Mostafa Kamal",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Saifur Rahman",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Md. Shohel Rana",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Mohammad Rashed Hasan",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Mohammad Ziaul Haque",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Mohsin Uddin",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Rashed Mohammad",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. S. M. Nazrul Islam",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Sadia Alam",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Shafayet Hossain",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Shah Md. Safiul Hoque",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Shaila Akter",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Sujan Chandra Paul",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Dr. Tofayel Ahmed",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Farhana Hoque",
-  "designation": "Lecturer"
- },
- {
-  "department": "BBA",
-  "name": "Farzana Ahmed",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Mahamuda Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Mahmuda Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Md. Abu Saleh",
-  "designation": "Lecturer"
- },
- {
-  "department": "BBA",
-  "name": "Md. Arif Chowdhury",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Md. Jamshed Haider",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Md. Mahmudul Hassan",
-  "designation": "Associate Professor"
- },
- {
-  "department": "BBA",
-  "name": "Md. Mehedi Hasan",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Md. Nurul Absar",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Mohammad Masud Rana",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Mohammad Rafiqul Islam",
-  "designation": "Professor"
- },
- {
-  "department": "BBA",
-  "name": "Mohammed Ashraful Hoque",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Saad Bin Zia",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Sabrina Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Tahmida Begum",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Tahsin Shahrin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "BBA",
-  "name": "Tanvir Ahmed",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Arzuman Ara",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Dr. Farhana Naz",
-  "designation": "Professor"
- },
- {
-  "department": "CSE",
-  "name": "Dr. Kingshuk Chakraborty",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Dr. Md. Arif Sobhan",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Dr. Md. Ariful Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Dr. Shahid Md. Asif Iqbal",
-  "designation": "Professor"
- },
- {
-  "department": "CSE",
-  "name": "Dr. Shaikh Muhammad Maksud",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Farhana Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Israt Jahan",
-  "designation": "Lecturer"
- },
- {
-  "department": "CSE",
-  "name": "Md. Abdur Rahman",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Abu Bakar Siddik",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Abul Kalam Azad",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Anisur Rahman",
-  "designation": "Lecturer"
- },
- {
-  "department": "CSE",
-  "name": "Md. Atiqul Islam",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Imran Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Mahmudul Hasan",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Masum",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Mehedi Hasan",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Mehedi Hasan",
-  "designation": "Lecturer"
- },
- {
-  "department": "CSE",
-  "name": "Md. Monowar Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Mynul Haque",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Naimul Islam",
-  "designation": "Lecturer"
- },
- {
-  "department": "CSE",
-  "name": "Md. Nazmul Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Rakibul Hasan",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Rakibul Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Shahriar Kabir",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Shariar Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Tanvir Ahamad",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Md. Tanvir Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Mohammad Abu Shamim",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Mohammad Alauddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Mohammad Nazmul Haque",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Mohammad Rokon Uddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Mohammad Shamsul Arifin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Mst. Sharmin Akter",
-  "designation": "Associate Professor"
- },
- {
-  "department": "CSE",
-  "name": "N. U. M. Akbar",
-  "designation": "Professor"
- },
- {
-  "department": "CSE",
-  "name": "Tahsina Tabassum",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "CSE",
-  "name": "Zaki Bin Azad",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "DELL",
-  "name": "A. K. M. Rashedul Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "DELL",
-  "name": "Arafat Hossain",
-  "designation": "Lecturer"
- },
- {
-  "department": "DELL",
-  "name": "Kazi Md. Enamul Haque",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "DELL",
-  "name": "Mahdi Hasan",
-  "designation": "Lecturer"
- },
- {
-  "department": "DELL",
-  "name": "Md. Abdus Samad",
-  "designation": "Lecturer"
- },
- {
-  "department": "DELL",
-  "name": "Md. Abul Kalam Azad",
-  "designation": "Associate Professor"
- },
- {
-  "department": "DELL",
-  "name": "Md. Asaduzzaman",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "DELL",
-  "name": "Md. Emdadul Hoque",
-  "designation": "Associate Professor"
- },
- {
-  "department": "DELL",
-  "name": "Md. Mehedi Hasan",
-  "designation": "Associate Professor"
- },
- {
-  "department": "DELL",
-  "name": "Md. Mohit Ul Alam",
-  "designation": "Professor"
- },
- {
-  "department": "DELL",
-  "name": "Md. Monjurul Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "DELL",
-  "name": "Md. Rakibul Islam",
-  "designation": "Professor"
- },
- {
-  "department": "DELL",
-  "name": "Mohammad Rakib Uddin",
-  "designation": "Lecturer"
- },
- {
-  "department": "DELL",
-  "name": "Mst. Jubeda Khatun",
-  "designation": "Lecturer"
- },
- {
-  "department": "DELL",
-  "name": "Nabila Tabassum",
-  "designation": "Lecturer"
- },
- {
-  "department": "DELL",
-  "name": "S. M. Atiqul Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "DELL",
-  "name": "Syed Jasim Uddin",
-  "designation": "Associate Professor"
- },
- {
-  "department": "ECO",
-  "name": "Asim Kumar Das",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ECO",
-  "name": "Md. Firoz Hossain",
-  "designation": "Associate Professor"
- },
- {
-  "department": "ECO",
-  "name": "Md. Golam Kibria",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ECO",
-  "name": "Md. Jubair Ahmed",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ECO",
-  "name": "Md. Mostafizur Rahman",
-  "designation": "Associate Professor"
- },
- {
-  "department": "ECO",
-  "name": "Md. Rakibul Hasan",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ECO",
-  "name": "Md. Saifullah",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "ECO",
-  "name": "Sanjida Akter",
-  "designation": "Lecturer"
- },
- {
-  "department": "EEE",
-  "name": "A. K. M. Badrul Alam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Fahad Bin Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Mahmuda Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Hasib Uddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Iftekhar Uddin Chowdhury",
-  "designation": "Associate Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Imran Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Jaber",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Rakibul Hasan",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Rifat Sarwar",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Shaon Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Shariful Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Md. Tanjil Sarker",
-  "designation": "Associate Professor"
- },
- {
-  "department": "EEE",
-  "name": "Mst. Jannatul Ferdous",
-  "designation": "Associate Professor"
- },
- {
-  "department": "EEE",
-  "name": "S. M. Mazharul Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "EEE",
-  "name": "Tuton Chandra Mallick",
-  "designation": "Associate Professor"
- },
- {
-  "department": "FDT",
-  "name": "Md. Abu Bakar Siddik",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "FDT",
-  "name": "Md. Kamruzzaman",
-  "designation": "Lecturer"
- },
- {
-  "department": "FDT",
-  "name": "Md. Mamunur Rashid",
-  "designation": "Lecturer"
- },
- {
-  "department": "FDT",
-  "name": "Md. Monowar Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "A. B. M. Ashraf Uddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "A. S. M. Tariq Aziz",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Abhijit Dey",
-  "designation": "Associate Professor"
- },
- {
-  "department": "LAW",
-  "name": "Ananya Saha",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Anup Kumar Biswas",
-  "designation": "Associate Professor"
- },
- {
-  "department": "LAW",
-  "name": "Jannatun Nahar Chowdhury",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Kazi Md. Shakhawat Hossain",
-  "designation": "Associate Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Abdur Rahman",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Abu Bakar Siddik",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Alauddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Farhad Uddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Mohiuddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Morshed",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Mostafa Kamal",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Md. Shamsuddin",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Nabila Tabassum",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "LAW",
-  "name": "Sadia Islam",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "MATH",
-  "name": "Jannatul Ferdous",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "MATH",
-  "name": "Md. Abdul Mannan",
-  "designation": "Associate Professor"
- },
- {
-  "department": "MATH",
-  "name": "Md. Monir Uddin",
-  "designation": "Associate Professor"
- },
- {
-  "department": "MATH",
-  "name": "Md. Nazrul Islam",
-  "designation": "Associate Professor"
- },
- {
-  "department": "MATH",
-  "name": "Md. Nurul Islam",
-  "designation": "Lecturer"
- },
- {
-  "department": "MATH",
-  "name": "Md. Shiful Islam",
-  "designation": "Lecturer"
- },
- {
-  "department": "MATH",
-  "name": "Mst. Sumaiya Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "PH",
-  "name": "Abu Md. Saif Uddin",
-  "designation": "Associate Professor"
- },
- {
-  "department": "PH",
-  "name": "Dr. Md. Jahedul Islam",
-  "designation": "Associate Professor"
- },
- {
-  "department": "PH",
-  "name": "Mohammad Nurul Islam",
-  "designation": "Professor"
- },
- {
-  "department": "PH",
-  "name": "Most. Juiara Khatun",
-  "designation": "Lecturer"
- },
- {
-  "department": "SSD",
-  "name": "Farzana Akter",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "SSD",
-  "name": "Jannatul Ferdous",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "SSD",
-  "name": "Md. Naim Uddin",
-  "designation": "Lecturer"
- },
- {
-  "department": "SSD",
-  "name": "Md. Rifat Hossain",
-  "designation": "Assistant Professor"
- },
- {
-  "department": "SSD",
-  "name": "Md. Shazid Hasan",
-  "designation": "Lecturer"
- },
- {
-  "department": "SSD",
-  "name": "Most. Marzina Khatun",
-  "designation": "Lecturer"
- },
- {
-  "department": "SSD",
-  "name": "Nasreen Akter",
-  "designation": "Assistant Professor"
- }
+  {
+    "department": "ARCH",
+    "name": "Mr. Sohail M. Sakur",
+    "designation": "Professor"
+  },
+  {
+    "department": "ARCH",
+    "name": "Ar. Hossan murad",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ARCH",
+    "name": "Kuheli Chowdhury",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ARCH",
+    "name": "Imran Bin Hussain",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ARCH",
+    "name": "Ali Akbar Razon",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ARCH",
+    "name": "Mr. Abu Yousuf Sawpan",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ARCH",
+    "name": "Shaikh Mahfuz Aalam",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "Ar. Md. Mainul Hassan Tuheen",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "R. N. Niva",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "Tanzil Hasan",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "Kamrun Bhuiyan",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "Mrs. Abbasi Khanam",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "Obidul Haque",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ARCH",
+    "name": "Nobel Mallick",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "BBA",
+    "name": "Professor Amal Bhusan Nag",
+    "designation": "Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Mohammad Moinul Haque",
+    "designation": "Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Sujan Kanti Biswas",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Tasnim Sultana",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Julia Parveen",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Sultana Razia Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Abeda Sultana",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Dr. Rajib Datta",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Tanbina Tabassum",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Dr. Mohammad Ahsan Uddin",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Dr. Tasnim Uddin Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Mohammad Rokibul Hossain",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Dr. Sadia Akhter",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Joly Paul",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Md. Tariqul Alam",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Afsana Yesmin",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Steve Oscar D Rozario",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Tahmina Reza",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Rahima Begum",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Nilufar Sultana",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Tasmia Tahlil",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Farah Israt Tania",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Shafaitun Nahar",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Adiba Nazia",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Zeenat Shahana",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Afroza Sultana",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Popy Podder",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "A.K.M. Nashim Uddin",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Md. Saiful Azam",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Md. Touhidul Islam Chowdhury",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Syed Moinur Rashid",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Nusrat Jahan",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Anindita Chakraborty",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Rifat Habiba",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Ela Saha",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Sumana Podder",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "BBA",
+    "name": "Fatema Afreen",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "BBA",
+    "name": "Fahmida Saima",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "BBA",
+    "name": "Jafrin Sabrina",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "BBA",
+    "name": "Adnin Rifat",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "BBA",
+    "name": "Kainatun Nur",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "BBA",
+    "name": "Naima Nazneen Chowdhury",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Dr. Md. Ariful Islam",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Dr. Shahid Md. Asif Iqbal",
+    "designation": "Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Md. Mahmudul Hasan",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Ms. Farhana Shirin Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "N.U.M Akramul Kabir Khan",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Kingshuk Dhar",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Md. Ataur Rahman",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Ms. Tanni Dhoom",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Ms. Asma Joshita Trisha",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Anik Sen",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Faisal Ahmed",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Nazma Akther",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Ms. Nusrat Jahan Shirin",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Dhrubajyoti Das",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Ms. Sabrina Tarannum",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Noortaz Rezoana",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "CSE",
+    "name": "Shreyashi Paul",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Kazi Md. Abrar Yeaser",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Adnan Hossain Khan",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Adiba Ibnat Hossain",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Avisheak Das",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Mohammed Rezaur Rahman Chowdhury",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Md. Hasan",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "MD Tamim Hossain",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Jannat Tohfa Chowdhury",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Asif Mohammed Saad",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Nadim Bin Hossain",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Ms. Tashin Hossain",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Md Toukir Shah",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Rowshon Akter",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Chowdhury Fariha Kamrul",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Md. Raisul Islam",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Mohammd Fahim Foisal",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Tanvir Hassan Ananta",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Tahiat Mahabub Chowdhury",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Yakinur Rahman",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Kafayet Monoar Nahin",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Rashed Miah",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "CSE",
+    "name": "Afsar Uddin",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "DELL",
+    "name": "Md. Mohit Ul Alam",
+    "designation": "Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Syed Jasim Uddin",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Sadat Zaman Khan",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "SHAHNAZ PARVIN",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Rumana Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Ghazi Shahadat Hossain",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Dr. Abdur Rahim",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Kohinoor Akther",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Md Rafiqul Islam",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Mohammed Solaiman Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Shantanu Das",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "SUMIT CHOWDHURY",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Sarah Ishita",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Shahidul Alam Chowdhury",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Syeda Salma Akter",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "A.K.M. Faujul Kabir",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "DELL",
+    "name": "Duhita Chowdhury",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "DELL",
+    "name": "Jagaron Dey Milton",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "DELL",
+    "name": "Md. Mahadi Rahman",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "ECO",
+    "name": "Farzana Yesmin Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Bidduth Kanti Nath",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Badrul Hasan Awal",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Dr. Arpita Datta",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Umme Salma",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Faria Hosain Borsha",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Sudip Dey",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "ECO",
+    "name": "Iftekar Mia",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "EEE",
+    "name": "Tuton Chandra Mallick",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Dr. Mihir Kumar Roy",
+    "designation": "Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Mohammed Saifuddin Munna",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Samina Alam",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Akramul Haque",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "MUHAMMAD HELAL UDDIN",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Rahul Chowdhury",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Sharith Dhar",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Asif Mohammed Siddiqee",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "EEE",
+    "name": "Somen Dutta",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "EEE",
+    "name": "Monisha Dey",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "EEE",
+    "name": "Abir Dhar",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "EEE",
+    "name": "Joynob Binte Ahmed",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "EEE",
+    "name": "Mehrin Islam",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "EEE",
+    "name": "Rizma Samanja Niloy",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "FDT",
+    "name": "Sanjoy Kumar Das",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "FDT",
+    "name": "AFROZA RAHMAN",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "FDT",
+    "name": "Mr. S.M. Tausif",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "FDT",
+    "name": "Ms. Arpita Devi",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "LAW",
+    "name": "Anup Kumar Biswas",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Prof. Morshed Mahmud Khan",
+    "designation": "Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Tanzina Alam Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Hillol Saha",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Ahmad Rajib Chowdhury",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Homaira Nowshin Urmi",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Sanjoy Biswas",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Meher Nigar",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Farid Uddin Ahmed",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Fhameda Qudder",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Yasmin Farjana",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Mahbuba Sultana",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Takmina Kamal",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Surina Tarzid",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Tahmina Sanzida Shahid",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Salma Morium",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Jabed Arafath",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Nour Mohammad",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "LAW",
+    "name": "Meherunnesa Begum",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "MATH",
+    "name": "Jannatul Ferdous",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "MATH",
+    "name": "Mohammad Iftekhar Monir",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "MATH",
+    "name": "Dr. Haradhan Kumar Mohajan",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "MATH",
+    "name": "Tania Noor",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "MATH",
+    "name": "Kollol Dey",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "MATH",
+    "name": "MAMUN-OR-RASHID",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "MATH",
+    "name": "Sumaya Yasmin",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "PH",
+    "name": "Dr. Md. Jahedul Islam",
+    "designation": "Associate Professor"
+  },
+  {
+    "department": "PH",
+    "name": "Dr. Syeda Munira Dilshad",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "PH",
+    "name": "Dr. Jasmine Musa",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "PH",
+    "name": "Md. Faisal Ahamed Talukder",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "SSD",
+    "name": "Dr. Sadika Sultana Chowdhury",
+    "designation": "Assistant Professor"
+  },
+  {
+    "department": "SSD",
+    "name": "Arpa Paul",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "SSD",
+    "name": "Md. Abdullah Al Mozahid",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "SSD",
+    "name": "Nushrat Jahan Tani",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "SSD",
+    "name": "Muhammad Tanzilur Rahman",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "SSD",
+    "name": "Sayeeda Zaman",
+    "designation": "Lecturer"
+  },
+  {
+    "department": "SSD",
+    "name": "Sifatul Islam",
+    "designation": "Lecturer"
+  }
 ]
