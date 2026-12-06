@@ -1,4 +1,5 @@
 import html2canvas from 'html2canvas';
+import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { PDFDocument, PDFName, PDFString } from 'pdf-lib';
 
@@ -32,8 +33,74 @@ function addPdfLibFooterLink(doc) {
   }
 }
 
+// The on-screen preview sits inside a CSS transform: scale() wrapper that
+// shrinks the A4 sheet to fit the screen — small on phones, near 1 on a PC.
+// Capturing that live element made the download depend on the device:
+// html2canvas garbled the layout under the scaled ancestor on mobile, and
+// its own text metrics drifted lines downward on PC. So the export renders
+// a clone of the sheet at its natural, unscaled A4 size in an off-screen
+// holder, using the browser's own layout engine (html-to-image), which
+// makes the download match the preview exactly on every device. If that
+// path ever yields a blank image (some Safari versions), it falls back to
+// html2canvas on the same unscaled clone.
+function canvasLooksBlank(canvas) {
+  try {
+    const ctx = canvas.getContext('2d');
+    const step = 24;
+    let nonWhite = 0;
+    let total = 0;
+    for (let y = 0; y < canvas.height; y += step) {
+      const row = ctx.getImageData(0, y, canvas.width, 1).data;
+      for (let x = 0; x < canvas.width; x += step) {
+        const i = x * 4;
+        total += 1;
+        if (row[i] < 245 || row[i + 1] < 245 || row[i + 2] < 245) nonWhite += 1;
+      }
+    }
+    return total === 0 || nonWhite / total < 0.002;
+  } catch {
+    return false;
+  }
+}
+
 async function renderCanvas(element) {
-  return html2canvas(element, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+  const holder = document.createElement('div');
+  holder.style.cssText =
+    'position:fixed;left:-10000px;top:0;width:794px;height:1123px;overflow:hidden;background:#ffffff;';
+  const clone = element.cloneNode(true);
+  clone.style.margin = '0';
+  holder.appendChild(clone);
+  document.body.appendChild(holder);
+  try {
+    await document.fonts.ready;
+    const imgs = [...clone.querySelectorAll('img')];
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? null
+          : new Promise((res) => {
+              img.onload = res;
+              img.onerror = res;
+            }),
+      ),
+    );
+    let canvas = null;
+    try {
+      canvas = await htmlToImage.toCanvas(clone, {
+        pixelRatio: 3,
+        backgroundColor: '#ffffff',
+      });
+      if (!canvas || canvas.width === 0 || canvasLooksBlank(canvas)) canvas = null;
+    } catch {
+      canvas = null;
+    }
+    if (!canvas) {
+      canvas = await html2canvas(clone, { scale: 3, useCORS: true, backgroundColor: '#ffffff' });
+    }
+    return canvas;
+  } finally {
+    holder.remove();
+  }
 }
 
 function pdfFromCanvas(canvas) {
