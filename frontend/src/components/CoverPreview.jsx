@@ -114,7 +114,7 @@ function RemarksBox() {
   };
   const empty = { border: '1pt solid #111' };
   return (
-    <table style={{ borderCollapse: 'collapse', width: '100%', tableLayout: 'fixed', marginTop: '7mm', border: '1.5pt solid #111' }}>
+    <table style={{ borderCollapse: 'collapse', width: '100%', tableLayout: 'fixed', marginTop: '5mm', border: '1.5pt solid #111' }}>
       <colgroup>
         <col style={{ width: '23%' }} />
         <col style={{ width: '26%' }} />
@@ -165,7 +165,7 @@ function RemarksBox() {
             <u>Total-15</u>
           </td>
         </tr>
-        <tr style={{ height: '15mm' }}>
+        <tr style={{ height: '10mm' }}>
           <td style={empty} />
           <td style={empty} />
           <td style={empty} />
