@@ -107,7 +107,7 @@ function RemarksBox() {
   const crit = {
     border: '1pt solid #111',
     textAlign: 'center',
-    fontSize: '10pt',
+    fontSize: '8pt',
     fontWeight: 'bold',
     padding: '2.4mm 0.5mm',
     lineHeight: 1.3,
