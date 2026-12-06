@@ -43,6 +43,64 @@ function addPdfLibFooterLink(doc) {
 // makes the download match the preview exactly on every device. If that
 // path ever yields a blank image (some Safari versions), it falls back to
 // html2canvas on the same unscaled clone.
+// Some browsers (notably mobile Safari) drop <img> elements on the first
+// html-to-image render, leaving a perfect-looking cover with no crest.
+// Guard: the crest is colourful, so its corner of the canvas must contain
+// saturated pixels; if it doesn't, the images didn't make it.
+function canvasHasCrest(canvas) {
+  try {
+    const ctx = canvas.getContext('2d');
+    const x0 = Math.floor(canvas.width * 0.11);
+    const x1 = Math.floor(canvas.width * 0.28);
+    const y0 = Math.floor(canvas.height * 0.05);
+    const y1 = Math.floor(canvas.height * 0.16);
+    const data = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+    let saturated = 0;
+    for (let i = 0; i < data.length; i += 16) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      if (Math.max(r, g, b) - Math.min(r, g, b) > 40) saturated += 1;
+    }
+    return saturated > 30;
+  } catch {
+    return true;
+  }
+}
+
+// Fetch each image in the sheet once and inline it as a data URL, so the
+// export renderer never has to fetch/inline it itself (the step that
+// fails intermittently on mobile browsers).
+const dataUrlCache = new Map();
+async function inlineImages(root) {
+  const imgs = [...root.querySelectorAll('img')];
+  await Promise.all(
+    imgs.map(async (img) => {
+      try {
+        const src = img.getAttribute('src');
+        if (!src || src.startsWith('data:')) return;
+        const url = new URL(src, window.location.href).href;
+        if (!dataUrlCache.has(url)) {
+          const blob = await (await fetch(url)).blob();
+          const durl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          dataUrlCache.set(url, durl);
+        }
+        img.src = dataUrlCache.get(url);
+      } catch {
+        /* keep the original src; the renderers can still try it */
+      }
+    }),
+  );
+  await Promise.all(
+    imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : null)),
+  );
+}
+
 function canvasLooksBlank(canvas) {
   try {
     const ctx = canvas.getContext('2d');
@@ -73,24 +131,23 @@ async function renderCanvas(element) {
   document.body.appendChild(holder);
   try {
     await document.fonts.ready;
-    const imgs = [...clone.querySelectorAll('img')];
-    await Promise.all(
-      imgs.map((img) =>
-        img.complete
-          ? null
-          : new Promise((res) => {
-              img.onload = res;
-              img.onerror = res;
-            }),
-      ),
-    );
+    await inlineImages(clone);
     let canvas = null;
     try {
+      // Warm-up render at low resolution: mobile Safari drops images on
+      // the first foreignObject render but paints them on the second.
+      try {
+        await htmlToImage.toCanvas(clone, { pixelRatio: 1, backgroundColor: '#ffffff' });
+      } catch {
+        /* warm-up is best-effort */
+      }
       canvas = await htmlToImage.toCanvas(clone, {
         pixelRatio: 3,
         backgroundColor: '#ffffff',
       });
-      if (!canvas || canvas.width === 0 || canvasLooksBlank(canvas)) canvas = null;
+      if (!canvas || canvas.width === 0 || canvasLooksBlank(canvas) || !canvasHasCrest(canvas)) {
+        canvas = null;
+      }
     } catch {
       canvas = null;
     }
