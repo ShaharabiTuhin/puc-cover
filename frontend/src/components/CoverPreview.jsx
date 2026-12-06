@@ -102,26 +102,34 @@ function DatesRow({ items }) {
 function RemarksBox() {
   const crit = {
     textAlign: 'center',
-    fontSize: '11.5pt',
+    fontSize: '10.5pt',
     fontWeight: 'bold',
-    padding: '2.6mm 1mm',
+    padding: '2.4mm 0.5mm',
     lineHeight: 1.3,
   };
   const cols = '0.95fr 1fr 1.1fr 0.95fr';
   return (
     <div style={{ border: '1.5pt solid #111', marginTop: '7mm' }}>
-      <div
-        style={{
-          textAlign: 'center',
-          fontWeight: 'bold',
-          fontSize: '15pt',
-          letterSpacing: '1pt',
-          textDecoration: 'underline',
-          textUnderlineOffset: '3pt',
-          padding: '3.6mm 0',
-        }}
-      >
-        REMARKS
+      <div style={{ textAlign: 'center', padding: '1.8mm 0 2.8mm' }}>
+        <span
+          style={{
+            fontWeight: 'bold',
+            fontSize: '15pt',
+            letterSpacing: '1pt',
+            textDecoration: 'underline',
+            textUnderlineOffset: '3pt',
+          }}
+        >
+          REMARKS
+        </span>
+        {/* Two further "Remarks" lines in white, as requested — present in
+            the document but invisible against the white page. They sit
+            outside the underlined span so no underline shows through them. */}
+        <div style={{ color: '#ffffff', fontSize: '11pt', lineHeight: 1.2, marginTop: '0.5mm' }}>
+          Remarks
+          <br />
+          Remarks
+        </div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: cols, borderTop: '1pt solid #111' }}>
         <div style={crit}>

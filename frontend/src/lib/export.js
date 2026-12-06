@@ -36,12 +36,25 @@ export async function downloadMergedPDF(element, filename, assignmentFile) {
   const coverBytes = coverPdf.output('arraybuffer');
 
   const merged = await PDFDocument.create();
-  const coverDoc = await PDFDocument.load(coverBytes);
+  const coverDoc = await PDFDocument.load(coverBytes, { ignoreEncryption: true });
   const [coverPage] = await merged.copyPages(coverDoc, [0]);
   merged.addPage(coverPage);
 
   const assignmentBytes = await assignmentFile.arrayBuffer();
-  const assignmentDoc = await PDFDocument.load(assignmentBytes);
+  let assignmentDoc;
+  try {
+    // ignoreEncryption matters: PDFs exported by scanner apps (CamScanner
+    // and friends) are often flagged as encrypted even with no password,
+    // and pdf-lib refuses to open those by default — the merge then just
+    // "does not work" for exactly the files students attach most.
+    assignmentDoc = await PDFDocument.load(assignmentBytes, { ignoreEncryption: true });
+  } catch {
+    throw new Error(
+      'Could not read this assignment PDF — the file may be damaged or protected. ' +
+        'Please open it, print/export it as a new PDF, and attach that copy instead.'
+    );
+  }
+  if (assignmentDoc.getPageCount() === 0) throw new Error('This assignment PDF has no pages');
   const pages = await merged.copyPages(assignmentDoc, assignmentDoc.getPageIndices());
   pages.forEach((p) => merged.addPage(p));
 
