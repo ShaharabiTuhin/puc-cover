@@ -127,7 +127,7 @@ function RemarksBox() {
             <span
               style={{
                 fontWeight: 'bold',
-                fontSize: '15pt',
+                fontSize: '13pt',
                 letterSpacing: '1pt',
                 textDecoration: 'underline',
                 textUnderlineOffset: '3pt',
