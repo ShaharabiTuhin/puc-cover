@@ -32,7 +32,7 @@ export default function Login() {
   return (
     <main className="mx-auto flex max-w-md flex-col px-4 py-14">
       <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-        <img src="/puc-logo.png" alt="Premier University" className="mx-auto h-20 w-auto" />
+        <img src="/puc-logo.png" alt="Premier University" className="mx-auto h-28 w-auto" />
         <h1 className="mt-4 text-center font-display text-2xl font-bold text-ustc-navy">Welcome back</h1>
         <p className="mt-1 text-center text-sm text-slate-600">Sign in to access your saved covers and profile.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">

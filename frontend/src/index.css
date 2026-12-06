@@ -54,11 +54,11 @@ body {
 
 .cover-watermark {
   position: absolute;
-  top: 43%;
+  top: 54%;
   left: 50%;
-  width: 52mm;
+  width: 105mm;
   transform: translate(-50%, -50%);
-  opacity: 0.05;
+  opacity: 0.15;
   pointer-events: none;
 }
 
@@ -73,7 +73,9 @@ body {
 
 .cover-body {
   position: relative;
-  padding: 17mm 16mm 14mm 16mm;
+  /* extra space on the left: covers are stapled on that side, so the
+     content keeps clear of the staple pins */
+  padding: 17mm 14mm 14mm 24mm;
   line-height: 1.55;
 }
 

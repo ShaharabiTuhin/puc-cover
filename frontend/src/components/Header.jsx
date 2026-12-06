@@ -15,8 +15,8 @@ export default function Header() {
     <header className="sticky top-0 z-40 bg-ustc-navy/90 shadow-lg shadow-black/20 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2.5">
         <Link to="/" className="flex items-center gap-3">
-          <span className="rounded-md bg-white px-2.5 py-1.5">
-            <LogoLockup crestClass="h-8 sm:h-10" />
+          <span className="rounded-md bg-white px-2 py-1">
+            <LogoLockup crestClass="h-12 sm:h-14" textClass="text-base" />
           </span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 md:flex">

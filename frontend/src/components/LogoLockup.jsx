@@ -1,6 +1,6 @@
 // Site logo: the real Premier University crest next to the university name
 // set as text in a bold serif — crisper than a baked-in wordmark image.
-export default function LogoLockup({ crestClass = 'h-10', textClass = 'text-sm' }) {
+export default function LogoLockup({ crestClass = 'h-12', textClass = 'text-sm' }) {
   return (
     <span className="flex items-center gap-2.5">
       <img src="/puc-logo.png" alt="Premier University crest" className={`${crestClass} w-auto shrink-0`} />

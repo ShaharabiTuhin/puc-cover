@@ -79,8 +79,8 @@ export default function Landing() {
             )}
           </div>
           <div className="hidden justify-center lg:flex">
-            <div className={`${glass} rotate-2 p-4`}>
-              <img src="/puc-logo.png" alt="Premier University crest" className="h-64 w-auto rounded-2xl bg-white p-4" />
+            <div className={`${glass} rotate-2 p-3`}>
+              <img src="/puc-logo.png" alt="Premier University crest" className="h-72 w-auto rounded-2xl bg-white p-2" />
               <p className="mt-3 pb-1 text-center font-display text-sm font-bold tracking-wide text-white uppercase">
                 Premier University
               </p>
@@ -103,7 +103,7 @@ export default function Landing() {
                 className="group rounded-3xl border border-white/20 bg-white/10 p-5 shadow-lg backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/15 hover:shadow-2xl"
               >
                 <div className="mb-3 flex h-24 items-start justify-between rounded-2xl border border-white/15 bg-white/10 p-3">
-                  <img src="/puc-logo.png" alt="" className="h-14 w-auto rounded-lg bg-white/90 p-1" />
+                  <img src="/puc-logo.png" alt="" className="h-16 w-auto rounded-lg bg-white/90 p-0.5" />
                   <span className="font-display text-xs font-bold tracking-widest text-sky-200 uppercase">{d.type.replace('-', ' ')}</span>
                 </div>
                 <h3 className="font-display text-lg font-bold text-white">{d.title}</h3>

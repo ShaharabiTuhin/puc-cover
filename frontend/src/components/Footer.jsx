@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <span className="inline-block rounded-md bg-white px-2.5 py-1.5">
-            <LogoLockup crestClass="h-9" textClass="text-xs" />
+            <LogoLockup crestClass="h-12" textClass="text-sm" />
           </span>
           <p className="mt-3 text-sm leading-relaxed">
             A cover page generator for the students of Premier University, Chattogram —

@@ -1,14 +1,26 @@
 // Renders the A4 cover sheet exactly as it will be exported, following the
 // real Premier University cover format (from a student's actual lab report
-// and assignment covers): crest at the left of a serif "Premier University"
-// header with the "Center of Excellence for Quality Learning" tagline, an
-// underlined DEPARTMENT OF line, a big underlined centred document title,
-// course block on the left and Performance / Due / Submission dates on the
-// right, a SUBMITTED TO block (added on the left under the course block, as
-// the original format has none), a REMARKS marks table at bottom-left and a
-// bordered SUBMITTED BY table at bottom-right, all inside a navy double
-// frame. Lab Index and Group Project follow the same Premier styling with
-// the structure used by the USTC/IIUC generators.
+// and assignment covers), in the layout approved by the project owner on
+// 6 Dec 2026: a large crest beside the serif "Premier University" header
+// with the "Center of Excellence for Quality Learning" tagline, the
+// DEPARTMENT OF line CENTRED and underlined, a big underlined centred
+// document title, the course block on FULL-WIDTH lines (labels in a fixed
+// column, values running the whole page width — never squeezed into a
+// half-page column), the Performance / Due / Submission dates in one clean
+// three-column row, a SUBMITTED TO block (added, as the original format has
+// none) on the left ABOVE the remarks box, and a bordered SUBMITTED BY
+// table on the right. The whole bottom section follows the university's
+// own template exactly: Times New Roman throughout (every fixed heading
+// and label bold, the student's own entries regular), slightly larger
+// text, and a
+// REMARKS box in the official proportions (tall header cell with REMARKS
+// centred at the top, the four divided marks cells, then a divided empty
+// row with room for the teacher's marks/signature) at its natural height
+// beside the taller SUBMITTED BY table. The content keeps an extra-wide
+// left margin because covers are stapled on that side, and a large faint
+// crest watermark sits behind everything, inside the navy double frame.
+// Lab Index and Group Project follow the same Premier styling with the
+// structure used by the USTC/IIUC generators.
 import { useLayoutEffect, useRef, useState } from 'react';
 
 export function formatDateBD(iso) {
@@ -20,6 +32,12 @@ export function formatDateBD(iso) {
 
 const NAVY = '#0d1b3e';
 const BLUE = '#1e3a8a';
+const MAROON = '#7b2d26';
+
+// "Department Of Electrical And Electronic Engineering" — the first
+// character of every word capitalised, the rest small, as requested.
+const titleCase = (str) =>
+  (str || '').replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 const TINT = '#eef4fb';
 
 const TITLES = {
@@ -29,55 +47,126 @@ const TITLES = {
   'group-project': 'GROUP PROJECT',
 };
 
-// One "LABEL : value" line, as typed on the real covers.
+// One full-width "LABEL : value" line, as typed on the real covers. The
+// label column is fixed; the value takes the rest of the page width.
 function Line({ label, value, width }) {
   return (
-    <p style={{ margin: '2.2mm 0', display: 'flex', alignItems: 'baseline' }}>
-      <span style={{ fontWeight: 'bold', letterSpacing: '0.4px', width: width || '47mm', flexShrink: 0 }}>{label}</span>
+    <p style={{ margin: '0 0 4.4mm', display: 'flex', alignItems: 'baseline', lineHeight: 1.35 }}>
+      <span style={{ fontWeight: 'bold', fontSize: '13pt', letterSpacing: '0.4px', width: width || '49mm', flexShrink: 0 }}>{label}</span>
       <span style={{ fontWeight: 'bold', width: '5mm', flexShrink: 0 }}>:</span>
       <span>{value || ''}</span>
     </p>
   );
 }
 
-function MarksTable({ width }) {
-  const th = { border: '1px solid #333', padding: '1.6mm 1mm', textAlign: 'center', fontSize: '9.5pt', lineHeight: 1.3 };
+// Performance / Due / Submission dates in one organised row (approved
+// layout): small bold label above each value, hairline rules above and
+// below, thin dividers between. With a single item (group projects) it
+// renders one centred cell.
+function DatesRow({ items }) {
+  const visible = items.filter((it) => it);
+  if (!visible.length) return null;
   return (
-    <table style={{ borderCollapse: 'collapse', width: width || '82mm' }}>
-      <tbody>
-        <tr>
-          <td colSpan={4} style={{ border: '1px solid #333', padding: '1.8mm', textAlign: 'center', fontWeight: 'bold', letterSpacing: '1.5px', fontSize: '11pt' }}>
-            REMARKS
-          </td>
-        </tr>
-        <tr>
-          <td style={th}>Writing Skills (5)</td>
-          <td style={th}>Result Analysis (5)</td>
-          <td style={th}>Content &amp; Quality (5)</td>
-          <td style={{ ...th, fontWeight: 'bold' }}>Total-15</td>
-        </tr>
-        <tr>
-          <td style={{ border: '1px solid #333', height: '9mm' }} />
-          <td style={{ border: '1px solid #333' }} />
-          <td style={{ border: '1px solid #333' }} />
-          <td style={{ border: '1px solid #333' }} />
-        </tr>
-      </tbody>
-    </table>
+    <div
+      style={{
+        display: 'flex',
+        marginTop: '9mm',
+        borderTop: '0.8pt solid #999',
+        borderBottom: '0.8pt solid #999',
+        padding: '3.4mm 0',
+      }}
+    >
+      {visible.map((it, i) => (
+        <div
+          key={it.label}
+          style={{
+            flex: 1,
+            textAlign: 'center',
+            borderLeft: i > 0 ? '0.8pt solid #bbb' : 'none',
+          }}
+        >
+          <div style={{ fontSize: '10.5pt', fontWeight: 'bold', letterSpacing: '0.8pt', color: '#333' }}>{it.label}</div>
+          <div style={{ fontSize: '14pt', marginTop: '1.2mm' }}>{it.value || ''}</div>
+        </div>
+      ))}
+    </div>
   );
 }
 
-// The bordered SUBMITTED BY table from the real covers.
-function SubmittedByTable({ data, deptShort }) {
-  const lab = { border: '1px solid #333', padding: '1.7mm 2.5mm', fontWeight: 'bold', background: TINT, whiteSpace: 'nowrap', fontSize: '11pt' };
-  const val = { border: '1px solid #333', padding: '1.7mm 2.5mm', fontSize: '11.5pt' };
+// The REMARKS box in the exact official structure and proportions (from
+// the university's own cover template): a tall header cell with "REMARKS"
+// centred at the top, the four marks criteria in divided cells, then a
+// divided empty row with room for marks and the teacher's signature. It
+// keeps its natural height — it does not stretch to match the SUBMITTED
+// BY table, exactly as on the official covers.
+function RemarksBox() {
+  const crit = {
+    textAlign: 'center',
+    fontSize: '11.5pt',
+    fontWeight: 'bold',
+    padding: '2.6mm 1mm',
+    lineHeight: 1.3,
+  };
+  const cols = '0.95fr 1fr 1.1fr 0.95fr';
+  return (
+    <div style={{ border: '1.5pt solid #111', marginTop: '7mm' }}>
+      <div
+        style={{
+          textAlign: 'center',
+          fontWeight: 'bold',
+          fontSize: '15pt',
+          letterSpacing: '1pt',
+          textDecoration: 'underline',
+          textUnderlineOffset: '3pt',
+          padding: '3.6mm 0',
+        }}
+      >
+        REMARKS
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: cols, borderTop: '1pt solid #111' }}>
+        <div style={crit}>
+          Writing
+          <br />
+          Skills (5)
+        </div>
+        <div style={{ ...crit, borderLeft: '1pt solid #111' }}>
+          Result
+          <br />
+          Analysis(5)
+        </div>
+        <div style={{ ...crit, borderLeft: '1pt solid #111' }}>
+          Content &amp;
+          <br />
+          Quality (5)
+        </div>
+        <div style={{ ...crit, borderLeft: '1pt solid #111', whiteSpace: 'nowrap' }}>
+          <u>Total-15</u>
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: cols, borderTop: '1pt solid #111', height: '15mm' }}>
+        <div />
+        <div style={{ borderLeft: '1pt solid #111' }} />
+        <div style={{ borderLeft: '1pt solid #111' }} />
+        <div style={{ borderLeft: '1pt solid #111' }} />
+      </div>
+    </div>
+  );
+}
+
+// The bordered SUBMITTED BY table from the real covers. The whole cover —
+// this table included — is set in Times New Roman, with every fixed
+// heading/label in bold and only the student's own entries in regular.
+function SubmittedByTable({ data }) {
+  const lab = { border: '1px solid #333', padding: '2.3mm 3mm', fontWeight: 'bold', whiteSpace: 'nowrap', fontSize: '13pt' };
+  const val = { border: '1px solid #333', padding: '2.3mm 3mm', fontSize: '13pt' };
+  const ctr = { ...val, textAlign: 'center' };
   const session = data.sessionTerm && data.sessionYear ? `${data.sessionTerm}-${data.sessionYear}` : '';
   return (
-    <table style={{ borderCollapse: 'collapse', width: '94mm' }}>
+    <table style={{ borderCollapse: 'collapse', width: '94mm', fontSize: '13pt' }}>
       <tbody>
         <tr>
-          <td colSpan={4} style={{ border: '1px solid #333', padding: '1.8mm 2.5mm' }}>
-            <span style={{ fontWeight: 'bold', textDecoration: 'underline', letterSpacing: '0.5px' }}>SUBMITTED BY</span>
+          <td colSpan={4} style={{ border: '1px solid #333', padding: '2.3mm 3mm' }}>
+            <span style={{ fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', letterSpacing: '0.5px' }}>SUBMITTED BY</span>
             <div style={{ marginTop: '1.5mm', lineHeight: 1.5 }}>
               NAME : <span style={{ fontWeight: 'bold' }}>{data.studentName || ''}</span>
               <br />
@@ -94,19 +183,19 @@ function SubmittedByTable({ data, deptShort }) {
         </tr>
         <tr>
           <td style={lab}>SEMESTER</td>
-          <td style={val}>{data.semesterOrd || ''}</td>
+          <td style={ctr}>{data.semesterOrd || ''}</td>
           <td style={lab}>BATCH</td>
-          <td style={val}>{data.batch || ''}</td>
+          <td style={ctr}>{data.batch || ''}</td>
         </tr>
         <tr>
           <td style={lab}>SESSION</td>
-          <td style={val} colSpan={3}>{session}</td>
+          <td style={ctr} colSpan={3}>{session}</td>
         </tr>
         <tr>
           <td style={lab}>SECTION</td>
-          <td style={val}>{data.section || ''}</td>
+          <td style={ctr}>{data.section || ''}</td>
           <td style={lab}>GROUP</td>
-          <td style={val}>{data.group || ''}</td>
+          <td style={ctr}>{data.group || ''}</td>
         </tr>
         <tr>
           <td style={lab}>TOTAL PAGE</td>
@@ -128,18 +217,42 @@ export default function CoverPreview({ data, deptName, deptShort }) {
     const el = fitRef.current;
     if (!el) return;
     const AVAILABLE = 1005; // 297mm minus .cover-body padding, px @96dpi
-    const h = el.scrollHeight;
-    const scale = h > AVAILABLE ? Math.max(0.5, AVAILABLE / h) : 1;
-    const height = Math.round(h * scale);
-    setFit((prev) => (prev.scale === scale && prev.height === height ? prev : { scale, height }));
-  });
+    const measure = () => {
+      // Iterate to a fixed point: applying a scale widens the content
+      // (width compensation), which can change its height, so measure,
+      // apply, and re-measure until the scale settles — otherwise tall
+      // covers end up either overflowing or shrunk more than needed.
+      let scale = 1;
+      let h = el.scrollHeight;
+      for (let i = 0; i < 5; i++) {
+        const next = h > AVAILABLE ? Math.max(0.5, AVAILABLE / h) : 1;
+        if (Math.abs(next - scale) < 0.005) {
+          scale = Math.min(scale, next);
+          break;
+        }
+        scale = next;
+        el.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+        el.style.width = scale < 1 ? `${100 / scale}%` : '100%';
+        h = el.scrollHeight;
+      }
+      const height = Math.round(h * scale);
+      setFit((prev) => (prev.scale === scale && prev.height === height ? prev : { scale, height }));
+    };
+    measure();
+    // Re-measure once everything (including the crest image) has loaded,
+    // so tall covers can never spill past the frame.
+    window.addEventListener('load', measure);
+    return () => window.removeEventListener('load', measure);
+  }, [data]);
 
   const title = TITLES[data.type] || 'ASSIGNMENT';
   const isReport = data.type === 'lab-report';
+  const isStd = data.type === 'assignment' || data.type === 'lab-report';
   const deptOf = deptName ? `Dept. of ${deptName}` : '';
 
+  const isIndex = data.type === 'lab-index';
   const rowCount = (data.experiments || []).length;
-  const cellPad = rowCount > 20 ? '0.8mm 1.6mm' : rowCount > 12 ? '1.1mm 1.8mm' : '1.6mm 2mm';
+  const cellPad = rowCount > 20 ? '0.7mm 1.4mm' : rowCount > 12 ? '0.9mm 1.6mm' : '1.3mm 1.8mm';
   const tableFont = rowCount > 20 ? '9.5pt' : rowCount > 12 ? '10.5pt' : '11.5pt';
   const memberCount = (data.members || []).length;
 
@@ -172,11 +285,11 @@ export default function CoverPreview({ data, deptName, deptShort }) {
   );
 
   const submittedTo = (
-    <div style={{ fontSize: '12.5pt' }}>
-      <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '0 0 2.5mm', letterSpacing: '0.5px' }}>SUBMITTED TO</p>
-      <p style={{ fontWeight: 'bold', margin: 0, fontSize: '13pt' }}>{data.teacherName || ''}</p>
-      {data.teacherDesignation && <p style={{ margin: 0 }}>{data.teacherDesignation}</p>}
-      <p style={{ margin: 0 }}>{deptOf ? `${deptOf}, Premier University` : 'Premier University'}</p>
+    <div>
+      <p style={{ fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', margin: '0 0 3.4mm', letterSpacing: '1.5pt', fontSize: '14pt' }}>SUBMITTED TO</p>
+      <p style={{ margin: 0, fontSize: '14pt', lineHeight: 1.4 }}>{data.teacherName || ''}</p>
+      {data.teacherDesignation && <p style={{ margin: '1.2mm 0 0', fontSize: '13pt', lineHeight: 1.4 }}>{data.teacherDesignation}</p>}
+      <p style={{ margin: '1.2mm 0 0', fontSize: '13pt', lineHeight: 1.4 }}>{deptOf ? `${deptOf}, Premier University` : 'Premier University'}</p>
     </div>
   );
 
@@ -194,35 +307,38 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               transform: fit.scale < 1 ? `scale(${fit.scale})` : 'none',
               transformOrigin: 'top left',
               width: fit.scale < 1 ? `${100 / fit.scale}%` : '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              minHeight: '1005px',
             }}
           >
-            {/* Header — crest left, name + tagline beside it, as on the real covers */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6mm' }}>
-              <img src="/puc-logo.png" alt="Premier University logo" style={{ height: '24mm', width: 'auto' }} />
+            {/* Header — large crest left, name + tagline beside it, as on the real covers */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7mm' }}>
+              <img src="/puc-logo.png" alt="Premier University logo" style={{ width: isIndex ? '30mm' : '34mm', height: isIndex ? '24.1mm' : '27.3mm' }} />
               <div>
-                <h1 style={{ fontSize: '27pt', fontWeight: 'bold', lineHeight: 1.1, margin: 0, color: NAVY, fontFamily: 'Georgia, "Times New Roman", serif' }}>
+                <h1 style={{ fontSize: '31pt', fontWeight: 'bold', lineHeight: 1.05, margin: 0, color: NAVY, fontFamily: 'Georgia, "Times New Roman", serif' }}>
                   Premier University
                 </h1>
-                <p style={{ fontStyle: 'italic', fontSize: '10.5pt', margin: '1mm 0 0', color: '#444' }}>
+                <p style={{ fontStyle: 'italic', fontSize: '12.5pt', margin: '1.6mm 0 0', color: MAROON }}>
                   Center of Excellence for Quality Learning
                 </p>
               </div>
             </div>
-            <div style={{ borderTop: `2.5px solid ${BLUE}`, marginTop: '4mm' }} />
+            <div style={{ borderTop: `2.2pt solid ${BLUE}`, marginTop: '4mm' }} />
 
-            {/* Department line */}
-            <p style={{ fontWeight: 'bold', textDecoration: 'underline', fontSize: '13.5pt', letterSpacing: '0.5px', margin: '5mm 0 0', textTransform: 'uppercase' }}>
-              Department of {deptName || ''}
+            {/* Department line — centred, as required */}
+            <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', fontSize: '16pt', letterSpacing: '0.3pt', margin: isIndex ? '5mm 0 0' : '6mm 0 0' }}>
+              {titleCase(`Department of ${deptName || ''}`)}
             </p>
 
             {/* Document title */}
-            <h2 style={{ textAlign: 'center', fontSize: '25pt', fontWeight: 'bold', textDecoration: 'underline', margin: '7mm 0 8mm', letterSpacing: '1px' }}>
+            <h2 style={{ textAlign: 'center', fontSize: isIndex ? '24pt' : '27pt', fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '5pt', margin: isIndex ? '6mm 0 6mm' : '8mm 0 7mm', letterSpacing: '0.5pt' }}>
               {title}
             </h2>
 
             {data.type === 'lab-index' ? (
               <>
-                <div style={{ fontSize: '12.5pt' }}>{courseLines}</div>
+                <div style={{ fontSize: '13pt' }}>{courseLines}</div>
                 <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '6mm', fontSize: tableFont }}>
                   <thead>
                     <tr>
@@ -253,21 +369,15 @@ export default function CoverPreview({ data, deptName, deptShort }) {
                     )}
                   </tbody>
                 </table>
-                <div style={{ marginTop: '8mm' }}>{submittedTo}</div>
               </>
             ) : data.type === 'group-project' ? (
               <>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8mm' }}>
-                  <div style={{ fontSize: '12.5pt', flex: 1 }}>{courseLines}</div>
-                  <div style={{ fontSize: '12pt', width: '62mm', flexShrink: 0 }}>
-                    <Line label="SUBMISSION DATE" value={formatDateBD(data.submissionDate)} width="44mm" />
-                  </div>
-                </div>
-                <div style={{ marginTop: '7mm' }}>{submittedTo}</div>
-                <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '8mm 0 3mm', fontSize: '12.5pt', letterSpacing: '0.5px' }}>
+                <div style={{ fontSize: '14pt' }}>{courseLines}</div>
+                <DatesRow items={[{ label: 'SUBMISSION DATE', value: formatDateBD(data.submissionDate) }]} />
+                <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '9mm 0 3mm', fontSize: '13pt', letterSpacing: '0.5px' }}>
                   GROUP MEMBERS
                 </p>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11.5pt' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12pt' }}>
                   <thead>
                     <tr>
                       {['SL', 'Name', 'ID', 'Section'].map((h) => (
@@ -298,23 +408,37 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               </>
             ) : (
               <>
-                {/* Assignment / Lab Report: course block left, dates right */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8mm' }}>
-                  <div style={{ fontSize: '12.5pt', flex: 1 }}>{courseLines}</div>
-                  <div style={{ fontSize: '11.5pt', width: '72mm', flexShrink: 0 }}>
-                    <Line label="PERFORMANCE DATE" value={formatDateBD(data.performanceDate)} width="44mm" />
-                    <Line label="DUE DATE" value={formatDateBD(data.dueDate)} width="44mm" />
-                    <Line label="SUBMISSION DATE" value={formatDateBD(data.submissionDate)} width="44mm" />
-                  </div>
-                </div>
-                <div style={{ marginTop: '10mm' }}>{submittedTo}</div>
+                {/* Assignment / Lab Report: full-width course lines, then the dates row */}
+                <div style={{ fontSize: '14pt' }}>{courseLines}</div>
+                <DatesRow
+                  items={[
+                    { label: 'PERFORMANCE DATE', value: formatDateBD(data.performanceDate) },
+                    { label: 'DUE DATE', value: formatDateBD(data.dueDate) },
+                    { label: 'SUBMISSION DATE', value: formatDateBD(data.submissionDate) },
+                  ]}
+                />
               </>
             )}
 
-            {/* Bottom row: remarks marks table left, submitted-by table right */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '6mm', marginTop: '13mm' }}>
-              <MarksTable />
-              <SubmittedByTable data={data} deptShort={deptShort} />
+            {/* Bottom section: Submitted To + Remarks (left) and Submitted By
+                (right), anchored to the bottom of the page with both boxes
+                ending on the same line. */}
+            {isStd && <div style={{ height: '10mm' }} />}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '10mm',
+                marginTop: isStd ? 'auto' : isIndex ? '8mm' : '13mm',
+              }}
+            >
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                {submittedTo}
+                <RemarksBox />
+              </div>
+              <div style={{ flexShrink: 0 }}>
+                <SubmittedByTable data={data} />
+              </div>
             </div>
           </div>
         </div>
