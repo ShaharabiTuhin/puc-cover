@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import localDepartments from '../data/departments.json';
 import { apiGet, apiPost } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import PasswordInput from '../components/PasswordInput';
 
 const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25';
 const labelCls = 'mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase';
@@ -43,7 +44,7 @@ export default function Register() {
       <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
         <h1 className="text-center font-display text-2xl font-bold text-ustc-navy">Create your account</h1>
         <p className="mt-1 text-center text-sm text-slate-600">
-          Both work — your university email or a personal Gmail. Your details below are saved to your
+          University email is recommended (not mandatory) — a personal Gmail works too. We will email you a verification link; your account works right away either way. Your details below are saved to your
           profile and filled into every cover automatically.
         </p>
         <form onSubmit={submit} className="mt-6 grid grid-cols-2 gap-4">
@@ -57,7 +58,7 @@ export default function Register() {
           </div>
           <div>
             <label className={labelCls}>Password (min 6 characters)</label>
-            <input type="password" required minLength={6} className={inputCls} value={form.password} onChange={(e) => set('password', e.target.value)} />
+            <PasswordInput required minLength={6} className={inputCls} value={form.password} onChange={(e) => set('password', e.target.value)} />
           </div>
           <div>
             <label className={labelCls}>Student ID</label>
@@ -104,7 +105,7 @@ export default function Register() {
                 ))}
               </select>
               <select className={inputCls} value={form.sessionYear} onChange={(e) => set('sessionYear', e.target.value)}>
-                {['2025', '2026', '2027', '2028'].map((s) => (
+                {Array.from({ length: 12 }, (_, i) => String(new Date().getFullYear() - 3 + i)).map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>

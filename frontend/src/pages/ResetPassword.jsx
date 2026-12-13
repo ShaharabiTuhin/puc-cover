@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { apiPost } from '../lib/api';
+import PasswordInput from '../components/PasswordInput';
 
 const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25';
 const labelCls = 'mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase';
 
 export default function ResetPassword() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const token = params.get('token') || '';
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -24,7 +26,8 @@ export default function ResetPassword() {
     setBusy(true);
     try {
       const res = await apiPost('/api/auth/reset-password', { token, password });
-      setMessage(res.message);
+      setMessage(`${res.message} Taking you to sign in…`);
+      setTimeout(() => navigate('/login'), 1500);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -45,11 +48,11 @@ export default function ResetPassword() {
         <form onSubmit={submit} className="mt-6 space-y-4">
           <div>
             <label className={labelCls}>New password</label>
-            <input type="password" required minLength={6} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" />
+            <PasswordInput required minLength={6} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" />
           </div>
           <div>
             <label className={labelCls}>Confirm new password</label>
-            <input type="password" required minLength={6} className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" />
+            <PasswordInput required minLength={6} className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" />
           </div>
           {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
           {message && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-ustc-deep">{message}</p>}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import localDepartments from '../data/departments.json';
-import { apiGet, apiPut } from '../lib/api';
+import { apiGet, apiPost, apiPut } from '../lib/api';
 import { useAuth } from '../lib/auth';
 
 const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25';
@@ -40,6 +40,15 @@ export default function Profile() {
     }
   };
 
+  const resendVerification = async () => {
+    try {
+      const res = await apiPost('/api/auth/resend-verification', {});
+      setNote(res.message);
+    } catch (err) {
+      setNote(err.message);
+    }
+  };
+
   return (
     <main className="mx-auto max-w-lg px-4 py-12">
       <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
@@ -47,6 +56,16 @@ export default function Profile() {
         <p className="mt-1 text-sm text-slate-600">
           Signed in as <strong>{user.email}</strong> ({user.role}). These details auto-fill the cover builder.
         </p>
+        {user.emailVerified ? (
+          <p className="mt-2 w-fit rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-ustc-deep">Email verified ✓</p>
+        ) : (
+          <p className="mt-2 text-xs text-slate-500">
+            Email not verified yet.{' '}
+            <button type="button" onClick={resendVerification} className="font-semibold text-ustc-deep underline">
+              Resend verification email
+            </button>
+          </p>
+        )}
         <form onSubmit={submit} className="mt-6 grid grid-cols-2 gap-4">
           <div className="col-span-2">
             <label className={labelCls}>Full name</label>
@@ -97,7 +116,7 @@ export default function Profile() {
                 ))}
               </select>
               <select className={inputCls} value={form.sessionYear} onChange={(e) => set('sessionYear', e.target.value)}>
-                {['2025', '2026', '2027', '2028'].map((s) => (
+                {Array.from({ length: 12 }, (_, i) => String(new Date().getFullYear() - 3 + i)).map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>

@@ -54,7 +54,9 @@ const SHARED_KEYS = ['department', 'courseCode', 'courseTitle', 'teacherName', '
 
 const SEMESTER_ORDS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
 const SESSION_TERMS = ['Spring', 'Fall'];
-const SESSION_YEARS = ['2025', '2026', '2027', '2028', '2029'];
+// Session years are generated around the current year, so the form keeps
+// working in any future year without a code change.
+const SESSION_YEARS = Array.from({ length: 12 }, (_, i) => String(new Date().getFullYear() - 3 + i));
 
 const today = () => {
   const d = new Date();
@@ -657,11 +659,11 @@ export default function Create() {
             {(data.type === 'lab-report' || data.type === 'assignment') && (
               <>
                 <div>
-                  <label className={labelCls}>{data.type === 'lab-report' ? 'Report no' : 'Assignment no'}</label>
+                  <label className={labelCls}>{data.type === 'lab-report' ? 'Experiment no' : 'Assignment no'}</label>
                   <input className={inputCls} value={data.number} onChange={(e) => set('number', e.target.value)} placeholder="04" />
                 </div>
                 <div>
-                  <label className={labelCls}>{data.type === 'lab-report' ? 'Report title' : 'Assignment title'}</label>
+                  <label className={labelCls}>{data.type === 'lab-report' ? 'Experiment name' : 'Assignment title'}</label>
                   <input className={inputCls} value={data.title} onChange={(e) => set('title', e.target.value)} />
                 </div>
                 {data.type === 'lab-report' && (

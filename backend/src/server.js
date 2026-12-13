@@ -48,6 +48,9 @@ const User = mongoose.model('User', new mongoose.Schema({
   passwordHash: { type: String, required: true },
   resetTokenHash: { type: String, default: '' },
   resetTokenExpiry: { type: Date, default: null },
+  emailVerified: { type: Boolean, default: false },
+  verifyTokenHash: { type: String, default: '' },
+  verifyTokenExpiry: { type: Date, default: null },
   role: { type: String, default: 'student' },
   studentId: { type: String, default: '' },
   contactNo: { type: String, default: '' },
@@ -170,7 +173,7 @@ app.use(express.json({ limit: '1mb' }));
 
 // ---------- helpers ----------
 const publicUser = (u) => ({
-  id: u.id || u._id, name: u.name, email: u.email, role: u.role,
+  id: u.id || u._id, name: u.name, email: u.email, role: u.role, emailVerified: !!u.emailVerified,
   studentId: u.studentId || '', contactNo: u.contactNo || '', department: u.department || '',
   semester: u.semester || '', section: u.section || '', batch: u.batch || '',
   group: u.group || '', sessionTerm: u.sessionTerm || '', sessionYear: u.sessionYear || '',
@@ -398,6 +401,7 @@ app.post('/api/auth/register', h(async (req, res) => {
     section: clean(req.body.section), batch: clean(req.body.batch),
     group: clean(req.body.group), sessionTerm: clean(req.body.sessionTerm), sessionYear: clean(req.body.sessionYear),
   });
+  sendVerificationEmail(user).catch(() => {});
   return res.status(201).json({ token: sign({ id: user._id, email: user.email, role: user.role }), user: publicUser(user) });
 }));
 
@@ -462,9 +466,9 @@ app.post('/api/auth/login', h(async (req, res) => {
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const resetAttempts = new Map();
 
-async function sendResetEmail(email, resetUrl) {
+async function sendBrevoEmail(email, subject, htmlContent) {
   if (!BREVO_API_KEY || !BREVO_SENDER_EMAIL) {
-    console.error('Brevo reset email skipped: BREVO_API_KEY or BREVO_SENDER_EMAIL not set');
+    console.error('Brevo email skipped: BREVO_API_KEY or BREVO_SENDER_EMAIL not set');
     return false;
   }
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -473,18 +477,15 @@ async function sendResetEmail(email, resetUrl) {
     body: JSON.stringify({
       sender: { name: 'PUC Cover Page', email: BREVO_SENDER_EMAIL },
       to: [{ email }],
-      subject: 'Reset your PUC Cover Page password',
-      htmlContent:
-        `<p>Someone asked to reset the password for this email on PUC Cover Page.</p>` +
-        `<p><a href="${resetUrl}">Click here to set a new password</a>. The link works for 1 hour.</p>` +
-        `<p>If you did not ask for this, you can ignore this email — your password stays unchanged.</p>`,
+      subject,
+      htmlContent,
     }),
     signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) {
     // Server-side only (Render logs) — never shown to the student, so the
     // forgot-password reply cannot leak account or config details.
-    console.error('Brevo reset email failed:', res.status, (await res.text()).slice(0, 300));
+    console.error('Brevo email failed:', res.status, (await res.text()).slice(0, 300));
   }
   return res.ok;
 }
@@ -546,6 +547,58 @@ app.post('/api/admin/users/:id/reset-password', auth, adminOnly, h(async (req, r
   user.resetTokenExpiry = null;
   await user.save();
   return res.json({ tempPassword, email: user.email });
+}));
+
+async function sendResetEmail(email, resetUrl) {
+  return sendBrevoEmail(
+    email,
+    'Reset your PUC Cover Page password',
+    `<p>Someone asked to reset the password for this email on PUC Cover Page.</p>` +
+      `<p><a href="${resetUrl}">Click here to set a new password</a>. The link works for 1 hour.</p>` +
+      `<p>If you did not ask for this, you can ignore this email — your password stays unchanged.</p>`,
+  );
+}
+
+// Soft email verification: the account works immediately; verifying only
+// adds the "Email verified" badge and makes password reset reliable.
+async function sendVerificationEmail(user) {
+  const token = crypto.randomBytes(32).toString('hex');
+  user.verifyTokenHash = sha256(token);
+  user.verifyTokenExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  await user.save();
+  try {
+    await sendBrevoEmail(
+      user.email,
+      'Verify your email — PUC Cover Page',
+      `<p>Welcome to PUC Cover Page!</p>` +
+        `<p><a href="${SITE_URL}/verify-email?token=${token}">Click here to verify your email</a>. The link works for 24 hours.</p>` +
+        `<p>Your account already works without this — verification just confirms this email is yours.</p>`,
+    );
+  } catch (err) {
+    console.error('Brevo verification email error:', err.message);
+  }
+}
+
+app.post('/api/auth/verify-email', h(async (req, res) => {
+  const token = clean(req.body.token);
+  if (!token) return res.status(400).json({ message: 'This verification link is invalid or has expired. Please request a new one from your profile.' });
+  const user = await User.findOne({ verifyTokenHash: sha256(token) });
+  if (!user || !user.verifyTokenExpiry || user.verifyTokenExpiry.getTime() < Date.now()) {
+    return res.status(400).json({ message: 'This verification link is invalid or has expired. Please request a new one from your profile.' });
+  }
+  user.emailVerified = true;
+  user.verifyTokenHash = '';
+  user.verifyTokenExpiry = null;
+  await user.save();
+  return res.json({ message: 'Email verified. Thank you!' });
+}));
+
+app.post('/api/auth/resend-verification', auth, h(async (req, res) => {
+  const user = await User.findById(req.user.id);
+  if (!user) return res.status(404).json({ message: 'User not found' });
+  if (user.emailVerified) return res.json({ message: 'Your email is already verified.' });
+  await sendVerificationEmail(user);
+  return res.json({ message: 'Verification email sent. Please check your inbox (and spam folder).' });
 }));
 
 app.get('/api/auth/me', auth, h(async (req, res) => {
