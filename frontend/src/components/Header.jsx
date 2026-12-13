@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import LogoLockup from './LogoLockup';
 import NotificationBell from './NotificationBell';
+import InstallApp from './InstallApp';
 
 const linkCls = ({ isActive }) =>
   `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -72,6 +73,7 @@ export default function Header() {
           )}
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <InstallApp />
           <NotificationBell />
           {user ? (
             <>
