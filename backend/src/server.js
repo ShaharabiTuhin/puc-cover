@@ -51,6 +51,7 @@ const User = mongoose.model('User', new mongoose.Schema({
   emailVerified: { type: Boolean, default: false },
   verifyTokenHash: { type: String, default: '' },
   verifyTokenExpiry: { type: Date, default: null },
+  mustChangePassword: { type: Boolean, default: false },
   role: { type: String, default: 'student' },
   studentId: { type: String, default: '' },
   contactNo: { type: String, default: '' },
@@ -173,7 +174,7 @@ app.use(express.json({ limit: '1mb' }));
 
 // ---------- helpers ----------
 const publicUser = (u) => ({
-  id: u.id || u._id, name: u.name, email: u.email, role: u.role, emailVerified: !!u.emailVerified,
+  id: u.id || u._id, name: u.name, email: u.email, role: u.role, emailVerified: !!u.emailVerified, mustChangePassword: !!u.mustChangePassword,
   studentId: u.studentId || '', contactNo: u.contactNo || '', department: u.department || '',
   semester: u.semester || '', section: u.section || '', batch: u.batch || '',
   group: u.group || '', sessionTerm: u.sessionTerm || '', sessionYear: u.sessionYear || '',
@@ -545,8 +546,24 @@ app.post('/api/admin/users/:id/reset-password', auth, adminOnly, h(async (req, r
   user.passwordHash = await bcrypt.hash(tempPassword, 10);
   user.resetTokenHash = '';
   user.resetTokenExpiry = null;
+  // Temporary password only opens the "set a new password" page.
+  user.mustChangePassword = true;
   await user.save();
-  return res.json({ tempPassword, email: user.email });
+  // Email the temporary password to the student automatically.
+  let emailSent = false;
+  try {
+    emailSent = await sendBrevoEmail(
+      user.email,
+      'Your temporary password — PUC Cover Page',
+      `<p>The admin reset your PUC Cover Page password.</p>` +
+        `<p>Your temporary password is: <strong>${tempPassword}</strong></p>` +
+        `<p><a href="${SITE_URL}/login">Sign in here</a> with it — you will be asked to set your own new password right away.</p>` +
+        `<p>If you did not ask for this, please contact the admin.</p>`,
+    );
+  } catch (err) {
+    console.error('Brevo temp password email error:', err.message);
+  }
+  return res.json({ tempPassword, email: user.email, emailSent });
 }));
 
 async function sendResetEmail(email, resetUrl) {
@@ -599,6 +616,21 @@ app.post('/api/auth/resend-verification', auth, h(async (req, res) => {
   if (user.emailVerified) return res.json({ message: 'Your email is already verified.' });
   await sendVerificationEmail(user);
   return res.json({ message: 'Verification email sent. Please check your inbox (and spam folder).' });
+}));
+
+app.post('/api/auth/change-password', auth, h(async (req, res) => {
+  const currentPassword = typeof req.body.currentPassword === 'string' ? req.body.currentPassword : '';
+  const newPassword = typeof req.body.newPassword === 'string' ? req.body.newPassword : '';
+  if (newPassword.length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters' });
+  const user = await User.findById(req.user.id);
+  if (!user) return res.status(404).json({ message: 'User not found' });
+  if (!(await bcrypt.compare(currentPassword, user.passwordHash))) {
+    return res.status(400).json({ message: 'Current password is incorrect' });
+  }
+  user.passwordHash = await bcrypt.hash(newPassword, 10);
+  user.mustChangePassword = false;
+  await user.save();
+  return res.json({ message: 'Password updated.', user: publicUser(user) });
 }));
 
 app.get('/api/auth/me', auth, h(async (req, res) => {

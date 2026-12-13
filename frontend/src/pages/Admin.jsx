@@ -17,6 +17,11 @@ export default function Admin() {
   const [users, setUsers] = useState([]);
   const [requests, setRequests] = useState([]);
   const [teacherQuery, setTeacherQuery] = useState('');
+  const [courseQuery, setCourseQuery] = useState('');
+  const [deptQuery, setDeptQuery] = useState('');
+  const [broadcastQuery, setBroadcastQuery] = useState('');
+  const [userQuery, setUserQuery] = useState('');
+  const [requestQuery, setRequestQuery] = useState('');
   const [teacherForm, setTeacherForm] = useState({ name: '', designation: '', department: 'CSE', email: '' });
   const [editingTeacher, setEditingTeacher] = useState(null);
   const [courseForm, setCourseForm] = useState({ code: '', title: '', department: 'CSE' });
@@ -210,8 +215,21 @@ export default function Admin() {
       {d.name}
     </option>
   ));
-  const shownTeachers = teachers.filter((t) => t.name.toLowerCase().includes(teacherQuery.toLowerCase()));
-  const shownCourses = courses.filter((c) => c.department === courseDept);
+  // Token search: every typed word must appear somewhere in the fields.
+  const matches = (query, fields) => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const hay = fields.filter(Boolean).join(' ').toLowerCase();
+    return words.every((w) => hay.includes(w));
+  };
+  const shownTeachers = teachers.filter((t) => matches(teacherQuery, [t.name, t.designation, t.department, t.email]));
+  const shownCourses = courseQuery.trim()
+    ? courses.filter((c) => matches(courseQuery, [c.code, c.title, c.department]))
+    : courses.filter((c) => c.department === courseDept);
+  const shownDepartments = departments.filter((d) => matches(deptQuery, [d.code, d.name, d.short]));
+  const shownBroadcasts = broadcasts.filter((b) => matches(broadcastQuery, [b.title, b.message, b.type]));
+  const shownUsers = users.filter((u) => matches(userQuery, [u.name, u.email, u.department, u.studentId, u.rollNo, u.contactNo, u.role]));
+  const shownRequests = requests.filter((r) => matches(requestQuery, [r.name, r.email, r.message, r.type, r.status]));
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
@@ -373,7 +391,7 @@ export default function Admin() {
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <input className={inputCls} placeholder="Search teachers…" value={teacherQuery} onChange={(e) => setTeacherQuery(e.target.value)} />
+            <input className={inputCls} placeholder="Search teachers by name, designation, department…" value={teacherQuery} onChange={(e) => setTeacherQuery(e.target.value)} />
             <ul className="mt-3 max-h-[560px] divide-y divide-slate-100 overflow-auto">
               {shownTeachers.map((t) => (
                 <li key={t.id} className="flex items-center gap-3 py-2.5">
@@ -426,9 +444,12 @@ export default function Admin() {
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <select className={inputCls} value={courseDept} onChange={(e) => setCourseDept(e.target.value)}>
-              {deptOptions}
-            </select>
+            <input className={inputCls} placeholder="Search courses by code or title (all departments)…" value={courseQuery} onChange={(e) => setCourseQuery(e.target.value)} />
+            {!courseQuery.trim() && (
+              <select className={`${inputCls} mt-3`} value={courseDept} onChange={(e) => setCourseDept(e.target.value)}>
+                {deptOptions}
+              </select>
+            )}
             <ul className="mt-3 max-h-[560px] divide-y divide-slate-100 overflow-auto">
               {shownCourses.map((c) => (
                 <li key={c.id} className="flex items-center gap-3 py-2">
@@ -446,7 +467,7 @@ export default function Admin() {
                   </button>
                 </li>
               ))}
-              {shownCourses.length === 0 && <li className="py-6 text-center text-sm text-slate-500">No courses seeded for this department yet.</li>}
+              {shownCourses.length === 0 && <li className="py-6 text-center text-sm text-slate-500">No courses match.</li>}
             </ul>
           </div>
         </div>
@@ -465,8 +486,10 @@ export default function Admin() {
               </button>
             </div>
           </div>
-          <ul className="h-fit divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white px-5 shadow-sm">
-            {departments.map((d) => (
+          <div className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <input className={inputCls} placeholder="Search departments by name or code…" value={deptQuery} onChange={(e) => setDeptQuery(e.target.value)} />
+            <ul className="mt-2 divide-y divide-slate-100">
+            {shownDepartments.map((d) => (
               <li key={d.code} className="py-3">
                 <p className="text-sm font-semibold text-slate-800">
                   {d.name} <span className="ml-1 rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-bold text-ustc-deep">{d.code}</span>
@@ -474,7 +497,9 @@ export default function Admin() {
                 <p className="text-xs text-slate-500">{d.short}</p>
               </li>
             ))}
-          </ul>
+            {shownDepartments.length === 0 && <li className="py-6 text-center text-sm text-slate-500">No departments match.</li>}
+            </ul>
+          </div>
         </div>
       )}
 
@@ -509,7 +534,10 @@ export default function Admin() {
             </div>
           </div>
           <ul className="h-fit space-y-3">
-            {broadcasts.map((b) => (
+            <li className="list-none">
+              <input className={inputCls} placeholder="Search broadcasts by title or message…" value={broadcastQuery} onChange={(e) => setBroadcastQuery(e.target.value)} />
+            </li>
+            {shownBroadcasts.map((b) => (
               <li key={b.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-semibold text-slate-800">{b.title}</p>
@@ -540,13 +568,15 @@ export default function Admin() {
                 </div>
               </li>
             ))}
-            {broadcasts.length === 0 && <li className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">No broadcasts yet.</li>}
+            {shownBroadcasts.length === 0 && <li className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">No broadcasts match.</li>}
           </ul>
         </div>
       )}
 
       {tab === 'Users' && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="mt-6">
+          <input className={`${inputCls} mb-3 max-w-md`} placeholder="Search users by name, email, department, ID…" value={userQuery} onChange={(e) => setUserQuery(e.target.value)} />
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
               <tr>
@@ -559,7 +589,7 @@ export default function Admin() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {users.map((u) => (
+              {shownUsers.map((u) => (
                 <tr key={u.id}>
                   <td className="px-4 py-2.5 font-medium">{u.name}</td>
                   <td className="px-4 py-2.5 text-slate-600">{u.email}</td>
@@ -588,21 +618,23 @@ export default function Admin() {
                   </td>
                 </tr>
               ))}
-              {users.length === 0 && (
+              {shownUsers.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
-                    No registered students yet.
+                    No users match.
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
+        </div>
       )}
 
       {tab === 'Requests' && (
         <ul className="mt-6 space-y-3">
-          {requests.map((request) => (
+          <input className={`${inputCls} max-w-md`} placeholder="Search requests by name, email, type, status…" value={requestQuery} onChange={(e) => setRequestQuery(e.target.value)} />
+          {shownRequests.map((request) => (
             <li key={request.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -658,7 +690,7 @@ export default function Admin() {
               </div>
             </li>
           ))}
-          {requests.length === 0 && (
+          {shownRequests.length === 0 && (
             <li className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
               No suggestions or update requests yet.
             </li>

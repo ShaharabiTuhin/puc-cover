@@ -8,6 +8,7 @@ import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
+import SetNewPassword from './pages/SetNewPassword';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
 import History from './pages/History';
@@ -46,6 +47,7 @@ export default function App() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
+              <Route path="/set-new-password" element={<SetNewPassword />} />
               <Route
                 path="/profile"
                 element={

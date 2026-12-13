@@ -22,7 +22,7 @@ Free cover page generator for students of **Premier University (PUC), Chattogram
 - Student requests move through pending → reviewing → solved in the admin panel
 - AI features (Google Gemini): "Teacher not listed?" search verifies a teacher on puc.ac.bd and adds them (or sends the admin a request), admin "AI data update" refreshes teacher/course lists, and broadcasts can be drafted with AI — AI only adds/updates, never deletes
 - Share-with-class link (course/teacher details only, never personal info), logo watermark on/off, preview zoom, Fill sample / Clear form, FAQ
-- Forgot password: email reset link (Brevo) plus admin manual reset from the Users tab; soft email verification on signup (account works immediately, verified accounts show an "Email verified ✓" badge); university email recommended, not mandatory
+- Forgot password: email reset link (Brevo) plus admin manual reset from the Users tab (temporary password is emailed to the student automatically and only opens the set-new-password page); soft email verification on signup (account works immediately, verified accounts show an "Email verified ✓" badge); university email recommended, not mandatory
 - Login brute-force guard: 10 failed attempts per IP + email in 15 minutes
 - Admin duplicate check: finds similar teachers/courses in a department — keep both, remove one, or remove all
 - Every cover carries a small credit line with the address of the site it was made on

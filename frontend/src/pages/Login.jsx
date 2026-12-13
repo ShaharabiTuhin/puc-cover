@@ -22,7 +22,7 @@ export default function Login() {
     try {
       const res = await apiPost('/api/auth/login', { email, password });
       loginWith(res.token, res.user);
-      navigate(res.user.role === 'admin' ? '/admin' : '/create');
+      navigate(res.user.mustChangePassword ? '/set-new-password' : res.user.role === 'admin' ? '/admin' : '/create');
     } catch (err) {
       setError(err.message);
     } finally {
