@@ -28,6 +28,9 @@ export default function Admin() {
   const [aiBusyKind, setAiBusyKind] = useState('');
   const [aiResult, setAiResult] = useState('');
   const [aiNoteBusy, setAiNoteBusy] = useState(false);
+  const [dupKind, setDupKind] = useState('');
+  const [dupGroups, setDupGroups] = useState(null);
+  const [dupBusy, setDupBusy] = useState(false);
 
   const loadAll = () => {
     apiGet('/api/admin/stats').then(setStats).catch(() => {});
@@ -129,6 +132,60 @@ export default function Admin() {
     }
   };
 
+// Duplicate check: the server groups likely duplicates (same department,
+  // similar name/code). Nothing is removed until the admin chooses.
+  const checkDuplicates = async (kind) => {
+    setDupBusy(true);
+    setDupKind(kind);
+    setDupGroups(null);
+    try {
+      const r = await apiPost('/api/admin/duplicates', { kind });
+      setDupGroups(r.groups);
+      if (!r.groups.length) flash(`No duplicate ${kind} found.`);
+    } catch (e) {
+      flash(e.message);
+    } finally {
+      setDupBusy(false);
+    }
+  };
+
+  const removeDuplicateEntry = async (groupIdx, entry) => {
+    const label = dupKind === 'teachers' ? entry.name : `${entry.code} — ${entry.title}`;
+    if (!window.confirm(`Remove "${label}" (${entry.department})? This cannot be undone.`)) return;
+    try {
+      await apiDelete(`/api/admin/${dupKind}/${entry.id}`);
+      setDupGroups((gs) =>
+        gs
+          .map((g, i) => (i === groupIdx ? { ...g, entries: g.entries.filter((e) => e.id !== entry.id) } : g))
+          .filter((g) => g.entries.length > 1),
+      );
+      loadAll();
+      flash('Removed.');
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const removeDuplicateGroup = async (groupIdx) => {
+    const group = dupGroups[groupIdx];
+    if (!window.confirm(`Remove ALL ${group.entries.length} entries in this group? This cannot be undone.`)) return;
+    try {
+      for (const entry of group.entries) {
+        // eslint-disable-next-line no-await-in-loop
+        await apiDelete(`/api/admin/${dupKind}/${entry.id}`);
+      }
+      setDupGroups((gs) => gs.filter((_, i) => i !== groupIdx));
+      loadAll();
+      flash('Group removed.');
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const keepDuplicateGroup = (groupIdx) => {
+    setDupGroups((gs) => gs.filter((_, i) => i !== groupIdx));
+  };
+
   const setRequestStatus = async (id, status) => {
     try {
       const updated = await apiPut(`/api/admin/requests/${id}`, { status });
@@ -200,6 +257,78 @@ export default function Admin() {
               </button>
             </div>
             {aiResult && <p className="mt-3 rounded-lg bg-sky-50 px-3 py-2 text-sm font-medium text-ustc-deep">{aiResult}</p>}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-ustc-navy">Duplicate check</h3>
+            <p className="mt-1 text-xs text-slate-500">
+              Finds likely duplicates in the same department (similar teacher names, or course code/title) — for example entries added twice by AI refresh with a name variation. Nothing is removed until you choose: keep both, remove one, or remove all.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button className={btnCls} disabled={dupBusy} onClick={() => checkDuplicates('teachers')}>
+                {dupBusy && dupKind === 'teachers' ? 'Checking…' : 'Check duplicate teachers'}
+              </button>
+              <button className={btnCls} disabled={dupBusy} onClick={() => checkDuplicates('courses')}>
+                {dupBusy && dupKind === 'courses' ? 'Checking…' : 'Check duplicate courses'}
+              </button>
+            </div>
+            {dupGroups && dupGroups.length === 0 && (
+              <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-ustc-deep">
+                No duplicate {dupKind} found. Everything looks clean.
+              </p>
+            )}
+            {dupGroups && dupGroups.length > 0 && (
+              <div className="mt-4 space-y-4">
+                <p className="text-sm font-semibold text-ustc-navy">
+                  {dupGroups.length} possible duplicate group{dupGroups.length > 1 ? 's' : ''} ({dupKind})
+                </p>
+                {dupGroups.map((group, gi) => (
+                  <div key={gi} className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-bold tracking-wide text-amber-700 uppercase">
+                        {group.department} · {group.entries.length} similar entries
+                      </p>
+                      <div className="flex gap-2">
+                        <button className={ghostCls} onClick={() => keepDuplicateGroup(gi)}>
+                          Keep both
+                        </button>
+                        <button
+                          className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                          onClick={() => removeDuplicateGroup(gi)}
+                        >
+                          Remove all
+                        </button>
+                      </div>
+                    </div>
+                    <ul className="mt-3 divide-y divide-amber-100">
+                      {group.entries.map((entry) => (
+                        <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                          <span className="text-sm text-slate-700">
+                            {dupKind === 'teachers' ? (
+                              <>
+                                <strong>{entry.name}</strong>
+                                {entry.designation ? ` — ${entry.designation}` : ''}
+                                {entry.email ? ` · ${entry.email}` : ''}
+                              </>
+                            ) : (
+                              <>
+                                <strong>{entry.code}</strong> — {entry.title}
+                              </>
+                            )}
+                          </span>
+                          <button
+                            className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                            onClick={() => removeDuplicateEntry(gi, entry)}
+                          >
+                            Remove this one
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </>
       )}

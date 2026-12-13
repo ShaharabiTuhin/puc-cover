@@ -806,6 +806,97 @@ app.post('/api/admin/ai/refresh', auth, adminOnly, h(async (req, res) => {
   return res.json({ kind, department, added, updated, unchanged, total });
 }));
 
+// ---------- duplicate check ----------
+// Finds likely duplicate teachers/courses (same department, similar name or
+// code/title — e.g. added twice by AI refresh with a name variation).
+// Read-only: it only reports groups; the admin decides what to remove.
+const DUP_TITLES = new Set(['dr', 'prof', 'professor', 'mr', 'mrs', 'ms', 'miss', 'eng', 'engr', 'md', 'mohammad', 'mohammed', 'muhammad', 'mst', 'sri', 'shri']);
+const dupTokens = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w && !DUP_TITLES.has(w));
+const dupNorm = (s) => dupTokens(s).join(' ');
+const dupCodeNorm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+function dupJaccard(a, b) {
+  const A = new Set(a);
+  const B = new Set(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  A.forEach((w) => { if (B.has(w)) inter += 1; });
+  return inter / (A.size + B.size - inter);
+}
+
+function dupLevenshtein(a, b) {
+  const m = a.length;
+  const n = b.length;
+  if (!m || !n) return Math.max(m, n);
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i += 1) {
+    const cur = [i];
+    for (let j = 1; j <= n; j += 1) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+function dupSimilarTeachers(a, b) {
+  const na = dupNorm(a.name);
+  const nb = dupNorm(b.name);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const ta = dupTokens(a.name);
+  const tb = dupTokens(b.name);
+  if (dupJaccard(ta, tb) >= 0.75) return true;
+  const setA = new Set(ta);
+  const setB = new Set(tb);
+  const subset = (x, y) => x.size >= 2 && [...x].every((w) => y.has(w));
+  if (subset(setA, setB) || subset(setB, setA)) return true;
+  const dist = dupLevenshtein(na, nb);
+  return 1 - dist / Math.max(na.length, nb.length) >= 0.85;
+}
+
+function dupSimilarCourses(a, b) {
+  if (dupCodeNorm(a.code) && dupCodeNorm(a.code) === dupCodeNorm(b.code)) return true;
+  const ta = dupTokens(a.title);
+  const tb = dupTokens(b.title);
+  return ta.length >= 2 && tb.length >= 2 && dupJaccard(ta, tb) >= 0.8;
+}
+
+function dupGroups(items, similar) {
+  const parent = items.map((_, i) => i);
+  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+  for (let i = 0; i < items.length; i += 1) {
+    for (let j = i + 1; j < items.length; j += 1) {
+      if (items[i].department !== items[j].department) continue;
+      if (similar(items[i], items[j])) parent[find(i)] = find(j);
+    }
+  }
+  const byRoot = new Map();
+  items.forEach((item, i) => {
+    const root = find(i);
+    if (!byRoot.has(root)) byRoot.set(root, []);
+    byRoot.get(root).push(item);
+  });
+  return [...byRoot.values()].filter((g) => g.length > 1);
+}
+
+app.post('/api/admin/duplicates', auth, adminOnly, h(async (req, res) => {
+  const kind = clean(req.body.kind);
+  if (!['teachers', 'courses'].includes(kind)) {
+    return res.status(400).json({ message: 'Kind must be teachers or courses' });
+  }
+  const items = kind === 'teachers' ? await Teacher.find().lean() : await Course.find().lean();
+  const groups = dupGroups(items, kind === 'teachers' ? dupSimilarTeachers : dupSimilarCourses)
+    .map((entries) => ({ department: entries[0].department, entries: entries.map(out) }))
+    .sort((a, b) => b.entries.length - a.entries.length);
+  return res.json({ kind, groupCount: groups.length, groups });
+}));
+
 app.post('/api/admin/ai/notification', auth, adminOnly, h(async (req, res) => {
   const note = clean(req.body.note);
   if (!note) return res.status(400).json({ message: 'Write a rough note first, then generate.' });
