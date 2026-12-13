@@ -84,13 +84,14 @@ Architecture, FDT, Mathematics and Public Health publish no course list on the o
 | `ADMIN_EMAIL` | Admin login email |
 | `ADMIN_PASSWORD` | Admin login password (strong) |
 | `GEMINI_API_KEY` | Optional — Google Gemini key for the AI features |
-| `GEMINI_MODEL` | Optional — default `gemini-2.0-flash` |
+| `GEMINI_MODEL` | Optional — default `gemini-3.5-flash-lite` |
+| `EXA_API_KEY` | Optional — Exa key (exa.ai) for AI official-site search |
 
 Admin login works only with these values. Never commit `.env`.
 
 **Turn on the AI features (optional):**
-1. Get a free key from Google AI Studio
-2. On Render: service → Environment → add `GEMINI_API_KEY` (locally: put it in `backend/.env`)
+1. Get a free Gemini key from Google AI Studio and a free Exa key from exa.ai
+2. On Render: service → Environment → add `GEMINI_API_KEY` and `EXA_API_KEY` (locally: put them in `backend/.env`)
 3. Restart/redeploy the backend — without the key, AI buttons just reply "AI is not configured yet"
 
 ---
