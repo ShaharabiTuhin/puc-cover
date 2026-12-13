@@ -5,6 +5,8 @@ import BroadcastBanner from './components/BroadcastBanner';
 import Landing from './pages/Landing';
 import Create from './pages/Create';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
 import History from './pages/History';
@@ -40,6 +42,8 @@ export default function App() {
               <Route path="/create" element={<Create />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route
                 path="/profile"
                 element={

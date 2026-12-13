@@ -49,7 +49,12 @@ export default function Login() {
             {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-        <p className="mt-5 text-center text-sm text-slate-600">
+        <p className="mt-4 text-center text-sm">
+          <Link to="/forgot-password" className="font-semibold text-ustc-deep underline">
+            Forgot password?
+          </Link>
+        </p>
+        <p className="mt-3 text-center text-sm text-slate-600">
           New here?{' '}
           <Link to="/register" className="font-semibold text-ustc-deep underline">
             Create an account

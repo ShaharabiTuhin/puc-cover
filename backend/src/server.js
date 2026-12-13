@@ -28,6 +28,11 @@ const MONGODB_URI = process.env.MONGODB_URI || '';
 // writing). The key comes only from the environment — never from code.
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+// Password-reset email via Brevo (free tier). Without these the email step
+// is skipped and the admin can reset a password manually from the panel.
+const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
+const BREVO_SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL || '';
+const SITE_URL = (process.env.SITE_URL || 'https://puc-cover.vercel.app').replace(/\/$/, '');
 const UNIV_NAME = 'Premier University, Chattogram';
 const UNIV_DOMAIN = 'puc.ac.bd';
 
@@ -41,6 +46,8 @@ const User = mongoose.model('User', new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, lowercase: true },
   passwordHash: { type: String, required: true },
+  resetTokenHash: { type: String, default: '' },
+  resetTokenExpiry: { type: Date, default: null },
   role: { type: String, default: 'student' },
   studentId: { type: String, default: '' },
   contactNo: { type: String, default: '' },
@@ -394,22 +401,142 @@ app.post('/api/auth/register', h(async (req, res) => {
   return res.status(201).json({ token: sign({ id: user._id, email: user.email, role: user.role }), user: publicUser(user) });
 }));
 
+// Login brute-force guard: 10 failed attempts per IP+email in 15 minutes,
+// then further tries are refused until the window passes. Successful login
+// clears the counter. In-memory is fine for a single free-tier instance.
+const loginAttempts = new Map();
+const LOGIN_MAX_FAILS = 10;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const loginKey = (req, email) => `${req.ip || 'unknown'}|${email}`;
+function loginBlocked(req, email) {
+  const rec = loginAttempts.get(loginKey(req, email));
+  if (!rec) return false;
+  if (Date.now() - rec.firstAt > LOGIN_WINDOW_MS) {
+    loginAttempts.delete(loginKey(req, email));
+    return false;
+  }
+  return rec.count >= LOGIN_MAX_FAILS;
+}
+function loginFailed(req, email) {
+  const key = loginKey(req, email);
+  const rec = loginAttempts.get(key);
+  if (!rec || Date.now() - rec.firstAt > LOGIN_WINDOW_MS) {
+    loginAttempts.set(key, { count: 1, firstAt: Date.now() });
+  } else {
+    rec.count += 1;
+  }
+}
+function loginSucceeded(req, email) {
+  loginAttempts.delete(loginKey(req, email));
+}
+
 app.post('/api/auth/login', h(async (req, res) => {
   const email = clean(req.body.email).toLowerCase();
   const password = typeof req.body.password === 'string' ? req.body.password : '';
 
+  if (loginBlocked(req, email)) {
+    return res.status(429).json({ message: 'Too many failed login attempts. Please wait 15 minutes and try again.' });
+  }
+  const fail = (message) => {
+    loginFailed(req, email);
+    return res.status(401).json({ message });
+  };
+
   // Admin login comes only from backend/.env — never hard-coded.
   if (ADMIN_EMAIL && ADMIN_PASSWORD && email === ADMIN_EMAIL) {
-    if (password !== ADMIN_PASSWORD) return res.status(401).json({ message: 'Wrong password' });
+    if (password !== ADMIN_PASSWORD) return fail('Wrong password');
     const adminUser = { id: 'admin', name: 'PUC Cover Admin', email: ADMIN_EMAIL, role: 'admin' };
+    loginSucceeded(req, email);
     return res.json({ token: sign(adminUser), user: { ...adminUser, studentId: '', contactNo: '', department: '', semester: '', section: '', batch: '', group: '', sessionTerm: '', sessionYear: '' } });
   }
 
   const user = await User.findOne({ email });
-  if (!user) return res.status(401).json({ message: 'No account found with this email' });
+  if (!user) return fail('No account found with this email');
   const ok = await bcrypt.compare(password, user.passwordHash);
-  if (!ok) return res.status(401).json({ message: 'Wrong password' });
+  if (!ok) return fail('Wrong password');
+  loginSucceeded(req, email);
   return res.json({ token: sign({ id: user._id, email: user.email, role: user.role }), user: publicUser(user) });
+}));
+
+// ---------- forgot / reset password ----------
+const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
+const resetAttempts = new Map();
+
+async function sendResetEmail(email, resetUrl) {
+  if (!BREVO_API_KEY || !BREVO_SENDER_EMAIL) return false;
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'PUC Cover Page', email: BREVO_SENDER_EMAIL },
+      to: [{ email }],
+      subject: 'Reset your PUC Cover Page password',
+      htmlContent:
+        `<p>Someone asked to reset the password for this email on PUC Cover Page.</p>` +
+        `<p><a href="${resetUrl}">Click here to set a new password</a>. The link works for 1 hour.</p>` +
+        `<p>If you did not ask for this, you can ignore this email — your password stays unchanged.</p>`,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  return res.ok;
+}
+
+app.post('/api/auth/forgot-password', h(async (req, res) => {
+  const email = clean(req.body.email).toLowerCase();
+  // Same reply whether or not the account exists, so this cannot be used
+  // to check which emails are registered.
+  const reply = { message: 'If an account exists with this email, a password reset link has been sent. Please check your inbox (and spam folder).' };
+  if (!email) return res.json(reply);
+  const key = `${req.ip || 'unknown'}|${email}`;
+  const now = Date.now();
+  const hits = (resetAttempts.get(key) || []).filter((ts) => now - ts < 60 * 60 * 1000);
+  if (hits.length >= 5) return res.json(reply);
+  hits.push(now);
+  resetAttempts.set(key, hits);
+  const user = await User.findOne({ email });
+  if (user) {
+    const token = crypto.randomBytes(32).toString('hex');
+    user.resetTokenHash = sha256(token);
+    user.resetTokenExpiry = new Date(now + 60 * 60 * 1000);
+    await user.save();
+    try {
+      await sendResetEmail(email, `${SITE_URL}/reset-password?token=${token}`);
+    } catch {
+      // Email failed (service down / not configured) — the admin manual
+      // reset in the panel is the fallback. Never leak this to the caller.
+    }
+  }
+  return res.json(reply);
+}));
+
+app.post('/api/auth/reset-password', h(async (req, res) => {
+  const token = clean(req.body.token);
+  const password = typeof req.body.password === 'string' ? req.body.password : '';
+  if (password.length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters' });
+  if (!token) return res.status(400).json({ message: 'This reset link is invalid or has expired. Please request a new one.' });
+  const user = await User.findOne({ resetTokenHash: sha256(token) });
+  if (!user || !user.resetTokenExpiry || user.resetTokenExpiry.getTime() < Date.now()) {
+    return res.status(400).json({ message: 'This reset link is invalid or has expired. Please request a new one.' });
+  }
+  user.passwordHash = await bcrypt.hash(password, 10);
+  user.resetTokenHash = '';
+  user.resetTokenExpiry = null;
+  await user.save();
+  return res.json({ message: 'Password updated. You can now sign in with your new password.' });
+}));
+
+// Admin fallback: set a temporary password for a student who cannot use the
+// email link. Returned once — the admin passes it to the student, who
+// should change it after signing in.
+app.post('/api/admin/users/:id/reset-password', auth, adminOnly, h(async (req, res) => {
+  const user = await User.findById(req.params.id);
+  if (!user) return res.status(404).json({ message: 'User not found' });
+  const tempPassword = crypto.randomBytes(6).toString('base64url');
+  user.passwordHash = await bcrypt.hash(tempPassword, 10);
+  user.resetTokenHash = '';
+  user.resetTokenExpiry = null;
+  await user.save();
+  return res.json({ tempPassword, email: user.email });
 }));
 
 app.get('/api/auth/me', auth, h(async (req, res) => {
