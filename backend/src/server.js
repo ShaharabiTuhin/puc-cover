@@ -463,7 +463,10 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const resetAttempts = new Map();
 
 async function sendResetEmail(email, resetUrl) {
-  if (!BREVO_API_KEY || !BREVO_SENDER_EMAIL) return false;
+  if (!BREVO_API_KEY || !BREVO_SENDER_EMAIL) {
+    console.error('Brevo reset email skipped: BREVO_API_KEY or BREVO_SENDER_EMAIL not set');
+    return false;
+  }
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
@@ -478,6 +481,11 @@ async function sendResetEmail(email, resetUrl) {
     }),
     signal: AbortSignal.timeout(15000),
   });
+  if (!res.ok) {
+    // Server-side only (Render logs) — never shown to the student, so the
+    // forgot-password reply cannot leak account or config details.
+    console.error('Brevo reset email failed:', res.status, (await res.text()).slice(0, 300));
+  }
   return res.ok;
 }
 
@@ -501,7 +509,8 @@ app.post('/api/auth/forgot-password', h(async (req, res) => {
     await user.save();
     try {
       await sendResetEmail(email, `${SITE_URL}/reset-password?token=${token}`);
-    } catch {
+    } catch (err) {
+      console.error('Brevo reset email error:', err.message);
       // Email failed (service down / not configured) — the admin manual
       // reset in the panel is the fallback. Never leak this to the caller.
     }
