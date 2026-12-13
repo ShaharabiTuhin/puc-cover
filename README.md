@@ -18,6 +18,9 @@ Free cover page generator for students of **Premier University (PUC), Chattogram
 - Attach an assignment PDF and download one merged PDF (max 20 MB)
 - Guest mode, saved covers, drafts, history, profile auto-fill
 - Admin panel: teachers, courses, broadcasts, student requests, users, stats
+- Notification bell in the header — new broadcasts show as notifications with an unread count
+- Student requests move through pending → reviewing → solved in the admin panel
+- AI features (Google Gemini): "Teacher not listed?" search verifies a teacher on puc.ac.bd and adds them (or sends the admin a request), admin "AI data update" refreshes teacher/course lists, and broadcasts can be drafted with AI — AI only adds/updates, never deletes
 - Hosted on both Netlify and Vercel — the header shows both addresses
 
 ## Data
@@ -80,8 +83,15 @@ Architecture, FDT, Mathematics and Public Health publish no course list on the o
 | `JWT_SECRET` | Token secret — generate: `openssl rand -hex 32` |
 | `ADMIN_EMAIL` | Admin login email |
 | `ADMIN_PASSWORD` | Admin login password (strong) |
+| `GEMINI_API_KEY` | Optional — Google Gemini key for the AI features |
+| `GEMINI_MODEL` | Optional — default `gemini-2.0-flash` |
 
 Admin login works only with these values. Never commit `.env`.
+
+**Turn on the AI features (optional):**
+1. Get a free key from Google AI Studio
+2. On Render: service → Environment → add `GEMINI_API_KEY` (locally: put it in `backend/.env`)
+3. Restart/redeploy the backend — without the key, AI buttons just reply "AI is not configured yet"
 
 ---
 
@@ -90,7 +100,7 @@ Admin login works only with these values. Never commit `.env`.
 **Backend (Render)**
 1. New Web Service from this repo → Root Directory: `backend`
 2. Build: `npm install` · Start: `npm start`
-3. Add the 5 env variables above → Deploy
+3. Add the env variables above (`GEMINI_API_KEY` optional) → Deploy
 
 **Frontend (Netlify)**
 1. Import the repo → Base directory: `frontend`
@@ -126,8 +136,11 @@ New entries in the JSON are also added automatically on every backend restart; t
 | `POST /auth/register` · `/auth/login` | Account |
 | `GET/PUT /auth/me` · `/auth/profile` | Profile |
 | `GET/POST /covers` · `DELETE /covers/:id` | Saved covers |
-| `POST /requests` | Student suggestion / request |
+| `POST /requests` | Student suggestion / request (incl. add-teacher / add-course) |
+| `POST /ai/find-teacher` | AI teacher search (guest OK, rate-limited) |
 | `GET/POST/PUT/DELETE /admin/*` | Admin: stats, users, teachers, courses, departments, requests, broadcasts |
+| `PUT /admin/requests/:id` | Set request status: pending / reviewing / solved |
+| `POST /admin/ai/refresh` · `/admin/ai/notification` | AI data refresh · AI broadcast draft |
 
 ## Notes
 

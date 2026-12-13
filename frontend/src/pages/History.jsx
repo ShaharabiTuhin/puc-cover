@@ -7,6 +7,7 @@ const TYPE_LABEL = {
   'lab-report': 'Lab Report Cover',
   'lab-index': 'Lab Index',
   'group-project': 'Group Project Cover',
+  proposal: 'Proposal Cover',
 };
 
 export default function History() {
@@ -53,7 +54,7 @@ export default function History() {
             </div>
             <h3 className="mt-3 font-display text-lg font-bold text-ustc-navy">
               {c.data.courseCode ? `${c.data.courseCode} — ` : ''}
-              {c.data.courseTitle || c.data.title || 'Untitled cover'}
+              {c.data.courseTitle || c.data.title || c.data.proposalTitle || 'Untitled cover'}
             </h3>
             <p className="mt-1 text-sm text-slate-600">
               {c.data.teacherName ? `To: ${c.data.teacherName} · ` : ''}

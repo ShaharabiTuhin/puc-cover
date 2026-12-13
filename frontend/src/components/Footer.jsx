@@ -24,7 +24,7 @@ export default function Footer() {
           </span>
           <p className="mt-3 text-sm leading-relaxed">
             A cover page generator for the students of Premier University, Chattogram —
-            assignment covers, lab reports, lab index pages and group project covers, ready to print.
+            assignment covers, lab reports, lab index pages, group project and proposal covers, ready to print.
           </p>
         </div>
         <div className="text-sm">
@@ -70,7 +70,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} PUC Cover Page. Developed by Gazi Shaharabi Anwar Tuhin.</p>
-          <p className="text-sky-50/60">This is a student project and is not officially affiliated with Premier University.</p>
+          <p className="text-sky-50/60">This is a student tool and is not officially affiliated with Premier University. Faculty &amp; course data: puc.ac.bd</p>
         </div>
       </div>
     </footer>

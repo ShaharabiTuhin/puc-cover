@@ -42,6 +42,8 @@ export default function Requests() {
             <select id="request-type" className={inputCls} value={form.type} onChange={(e) => set('type', e.target.value)}>
               <option value="suggestion">Suggestion</option>
               <option value="update">Update request</option>
+              <option value="teacher-add">Request to add a teacher</option>
+              <option value="course-add">Request to add a course</option>
             </select>
           </div>
           <div>

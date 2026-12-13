@@ -154,7 +154,7 @@ function RemarksBox() {
           <td style={crit}>
             Result
             <br />
-            Analysis(5)
+            Analysis (5)
           </td>
           <td style={crit}>
             Content &amp;
@@ -199,9 +199,9 @@ function SubmittedByTable({ data }) {
         </tr>
         <tr>
           <td colSpan={4} style={{ ...val, lineHeight: 1.5 }}>
-            CONTACT NO : {data.contactNo || ''}
+            Contact No : <span style={{ textDecoration: 'none', color: 'inherit' }}>{data.contactNo || ''}</span>
             <br />
-            Email : {data.email || ''}
+            Email : <span style={{ textDecoration: 'none', color: 'inherit' }}>{data.email || ''}</span>
           </td>
         </tr>
         <tr>
@@ -229,7 +229,7 @@ function SubmittedByTable({ data }) {
   );
 }
 
-export default function CoverPreview({ data, deptName, deptShort }) {
+export default function CoverPreview({ data, deptName, deptShort, showWatermark = true }) {
   // Fit-to-one-page: the sheet is exactly A4. Tall content (many lab-index
   // rows or group members) is measured after every render and, only when too
   // tall, scaled down just enough to fit — frame, crest and page size never
@@ -268,7 +268,8 @@ export default function CoverPreview({ data, deptName, deptShort }) {
     return () => window.removeEventListener('load', measure);
   }, [data]);
 
-  const title = TITLES[data.type] || 'ASSIGNMENT';
+  const isProposal = data.type === 'proposal';
+  const title = isProposal ? (data.heading || 'Project Proposal').toUpperCase() : TITLES[data.type] || 'ASSIGNMENT';
   const isReport = data.type === 'lab-report';
   const isStd = data.type === 'assignment' || data.type === 'lab-report';
   const deptOf = deptName ? `Dept. of ${deptName}` : '';
@@ -320,7 +321,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
     <div className="cover-sheet" id="cover-sheet">
       <div className="cover-frame-outer" />
       <div className="cover-frame-inner" />
-      <img className="cover-watermark" src="/puc-logo.png" alt="" />
+      {showWatermark && <img className="cover-watermark" src="/puc-logo.png" alt="" />}
       {/* Faint credit line in the page footer, below the frame — printed
           covers carry the site's name without disturbing the format. It is
           a real link; the PDF export adds a clickable annotation over it
@@ -371,17 +372,32 @@ export default function CoverPreview({ data, deptName, deptShort }) {
             </div>
             <div style={{ borderTop: `2.2pt solid ${BLUE}`, marginTop: '4mm' }} />
 
-            {/* Department line — centred, as required */}
-            <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', fontSize: '16pt', letterSpacing: '0.3pt', margin: isIndex ? '5mm 0 0' : '6mm 0 0' }}>
-              {titleCase(`Department of ${deptName || ''}`)}
-            </p>
+            {/* Department line — centred, as required. Hidden entirely when
+                no department name is known, so an empty cover never shows a
+                bare "Department of" with nothing after it. */}
+            {deptName ? (
+              <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', fontSize: '16pt', letterSpacing: '0.3pt', margin: isIndex ? '5mm 0 0' : '6mm 0 0' }}>
+                {titleCase(`Department of ${deptName}`)}
+              </p>
+            ) : null}
 
             {/* Document title */}
             <h2 style={{ textAlign: 'center', fontSize: isIndex ? '24pt' : '27pt', fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '5pt', margin: isIndex ? '6mm 0 6mm' : '8mm 0 7mm', letterSpacing: '0.5pt' }}>
               {title}
             </h2>
 
-            {data.type === 'lab-index' ? (
+            {isProposal ? (
+              <>
+                {data.proposalTitle && (
+                  <p style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '16pt', lineHeight: 1.45, margin: '2mm 8mm 0' }}>
+                    {data.proposalTitle}
+                  </p>
+                )}
+                {(data.courseCode || data.courseTitle) && (
+                  <div style={{ fontSize: '14pt', marginTop: '8mm' }}>{courseLines}</div>
+                )}
+              </>
+            ) : data.type === 'lab-index' ? (
               <>
                 <div style={{ fontSize: '13pt' }}>{courseLines}</div>
                 <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '6mm', fontSize: tableFont }}>
@@ -407,8 +423,8 @@ export default function CoverPreview({ data, deptName, deptShort }) {
                     ))}
                     {(data.experiments || []).length === 0 && (
                       <tr>
-                        <td colSpan={6} style={{ border: '1px solid #333', padding: cellPad, color: '#777' }}>
-                          Add experiments from the form…
+                        <td colSpan={6} style={{ border: '1px solid #333', padding: cellPad }}>
+                          {' '}
                         </td>
                       </tr>
                     )}
@@ -443,8 +459,8 @@ export default function CoverPreview({ data, deptName, deptShort }) {
                     ))}
                     {(data.members || []).length === 0 && (
                       <tr>
-                        <td colSpan={4} style={{ border: '1px solid #333', padding: '1.6mm 2mm', color: '#777' }}>
-                          Add group members from the form…
+                        <td colSpan={4} style={{ border: '1px solid #333', padding: '1.6mm 2mm' }}>
+                          {' '}
                         </td>
                       </tr>
                     )}
@@ -453,14 +469,20 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               </>
             ) : (
               <>
-                {/* Assignment / Lab Report: full-width course lines, then the dates row */}
+                {/* Assignment / Lab Report: full-width course lines, then the
+                    dates row. Assignments carry only the submission date;
+                    lab reports keep performance / due / submission. */}
                 <div style={{ fontSize: '14pt' }}>{courseLines}</div>
                 <DatesRow
-                  items={[
-                    { label: 'PERFORMANCE DATE', value: formatDateBD(data.performanceDate) },
-                    { label: 'DUE DATE', value: formatDateBD(data.dueDate) },
-                    { label: 'SUBMISSION DATE', value: formatDateBD(data.submissionDate) },
-                  ]}
+                  items={
+                    data.type === 'assignment'
+                      ? [{ label: 'SUBMISSION DATE', value: formatDateBD(data.submissionDate) }]
+                      : [
+                          { label: 'PERFORMANCE DATE', value: formatDateBD(data.performanceDate) },
+                          { label: 'DUE DATE', value: formatDateBD(data.dueDate) },
+                          { label: 'SUBMISSION DATE', value: formatDateBD(data.submissionDate) },
+                        ]
+                  }
                 />
               </>
             )}
@@ -474,6 +496,21 @@ export default function CoverPreview({ data, deptName, deptShort }) {
                 through the frame. Absolute positioning renders the same
                 in both. On Lab Index / Group Project covers the section
                 simply follows the table in the normal flow. */}
+            {isProposal ? (
+              <div style={{ marginTop: '13mm' }}>
+                <p style={{ fontWeight: 'bold', textDecoration: 'underline', textUnderlineOffset: '3pt', margin: '0 0 3.4mm', letterSpacing: '1.5pt', fontSize: '14pt' }}>SUBMITTED BY</p>
+                {(data.team || []).map((m, i) => (
+                  <p key={i} style={{ margin: '0 0 1.6mm', fontSize: '13.5pt', lineHeight: 1.45 }}>
+                    <span style={{ fontWeight: 'bold' }}>{m.name || ''}</span>
+                    {m.id ? ` — ${m.id}` : ''}
+                  </p>
+                ))}
+                <div style={{ marginTop: '10mm' }}>{submittedTo}</div>
+                {data.submissionDate && (
+                  <DatesRow items={[{ label: 'SUBMISSION DATE', value: formatDateBD(data.submissionDate) }]} />
+                )}
+              </div>
+            ) : (
             <div
               style={{
                 display: 'flex',
@@ -486,12 +523,13 @@ export default function CoverPreview({ data, deptName, deptShort }) {
             >
               <div style={{ flex: 1, minWidth: 0 }}>
                 {submittedTo}
-                <RemarksBox />
+                {isStd && <RemarksBox />}
               </div>
               <div style={{ flexShrink: 0 }}>
                 <SubmittedByTable data={data} />
               </div>
             </div>
+            )}
           </div>
         </div>
       </div>

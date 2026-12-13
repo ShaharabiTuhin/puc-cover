@@ -7,18 +7,28 @@ const DOC_TYPES = [
   { type: 'lab-report', title: 'Lab Report Cover', text: 'The real Premier lab format: report number and title, performance and due dates, and the remarks table.' },
   { type: 'lab-index', title: 'Lab Index Page', text: 'A full index table of experiments with dates and page numbers, ready for your lab file.' },
   { type: 'group-project', title: 'Group Project Cover', text: 'For team work — project title plus a full table of group members with ID and section.' },
+  { type: 'proposal', title: 'Proposal Cover', text: 'Project, thesis or research proposal — heading, proposal title and your team members with IDs.' },
+];
+
+const FAQS = [
+  { q: 'Is it really free?', a: 'Yes — completely free for Premier University students. Create, download and merge as many covers as you need.' },
+  { q: 'Do I need to create an account?', a: 'No. Guest mode works fully — fill in the form, watch the live A4 preview and download. An account only saves your covers and drafts and auto-fills your details on every cover.' },
+  { q: 'Can I merge my assignment PDF with the cover?', a: 'Yes. Attach your assignment PDF in the builder and download one combined file — cover first, then your assignment. The file is merged in your browser and is never stored anywhere.' },
+  { q: "What if my course or teacher isn't listed?", a: "Just type the name manually — nothing is locked. You can also use the 'Teacher not listed?' AI search in the builder, or send a request from the Suggestions page and the admin will verify and add it." },
+  { q: 'Will the cover print correctly on A4?', a: 'Yes. The cover is generated at exact A4 size (210 × 297 mm) in the real Premier University format. Print the downloaded PDF at 100% scale for a perfect fit.' },
+  { q: 'Where does the teacher/course data come from?', a: 'From the Premier University official website (puc.ac.bd). The lists are kept up to date by the admin, with AI verification against the official site — additions and corrections only, nothing is deleted.' },
 ];
 
 const STEPS = [
-  { n: '1', title: 'Pick a document type', text: 'Assignment, lab report, lab index or group project — all in the real Premier University format.' },
+  { n: '1', title: 'Pick a document type', text: 'Assignment, lab report, lab index, group project or proposal — all in the real Premier University format.' },
   { n: '2', title: 'Fill in your details', text: 'Choose your department and the course and teacher lists suggest themselves. Your name, ID and contact stay saved in your profile.' },
   { n: '3', title: 'Download & print', text: 'One click gives you a print-ready A4 PDF or JPG — or merge the cover with your assignment PDF into a single file.' },
 ];
 
 const GALLERY = [
-  { src: '/campus-courtyard.jpg', label: 'The campus courtyard' },
-  { src: '/campus-building-blue.jpg', label: 'Academic building' },
-  { src: '/campus-building-main.jpg', label: 'Main campus, GEC Circle' },
+  { src: '/campus-courtyard.jpg', label: 'GEC Campus' },
+  { src: '/campus-building-blue.jpg', label: 'Wasa Campus' },
+  { src: '/campus-building-main.jpg', label: 'Hazari Lane, Kotwali Campus' },
 ];
 
 // Frosted-glass panel used across the page.
@@ -94,8 +104,8 @@ export default function Landing() {
       <section className="relative overflow-hidden bg-gradient-to-b from-ustc-navy via-[#122a5e] to-ustc-navy">
         <div className="mx-auto max-w-7xl px-4 py-14">
           <h2 className="font-display text-3xl font-bold text-white">What can you make?</h2>
-          <p className="mt-2 text-sky-100/75">Four document types — every one follows the real Premier University cover format.</p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-2 text-sky-100/75">Five document types — every one follows the real Premier University cover format.</p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {DOC_TYPES.map((d) => (
               <Link
                 key={d.type}
@@ -159,6 +169,24 @@ export default function Landing() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-4 py-14">
+        <h2 className="font-display text-3xl font-bold text-ustc-navy">Frequently asked questions</h2>
+        <div className="mt-8 space-y-3">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+              <summary className="cursor-pointer list-none font-display text-base font-bold text-ustc-navy marker:hidden [&::-webkit-details-marker]:hidden">
+                <span className="flex items-center justify-between gap-3">
+                  {f.q}
+                  <span className="text-ustc-deep transition group-open:rotate-45">+</span>
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </main>
