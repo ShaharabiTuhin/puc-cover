@@ -419,412 +419,436 @@
  ],
  "EEE": [
   {
-   "code": "EEE 101",
-   "title": "Electrical Circuits I"
+   "code": "ACC 1501",
+   "title": "Financial and Managerial Accounting"
   },
   {
-   "code": "EEE 102",
-   "title": "Electrical Circuits I Laboratory"
+   "code": "BAN 1101",
+   "title": "Functional Bengali Language (প্রায়োগিক বাংলা ভাষা)"
   },
   {
-   "code": "EEE 103",
-   "title": "Electrical Circuits II"
+   "code": "ECO 1101",
+   "title": "Engineering Economics"
   },
   {
-   "code": "EEE 104",
-   "title": "Electrical Circuits II Laboratory"
+   "code": "ENG 1101",
+   "title": "General English"
   },
   {
-   "code": "MAT 103",
-   "title": "Mathematics I"
+   "code": "ENG 1102",
+   "title": "Communicative English"
   },
   {
-   "code": "EEE 1107",
-   "title": "Physics"
+   "code": "ENG 4101",
+   "title": "Technical and Professional Writing"
   },
   {
-   "code": "CHE 101",
+   "code": "HUM 3101",
+   "title": "Society, Professional Ethics and Environmental Protection"
+  },
+  {
+   "code": "MGT 3301",
+   "title": "Project Management and Entrepreneurship"
+  },
+  {
+   "code": "SSC 1101",
+   "title": "Bangladesh Studies"
+  },
+  {
+   "code": "BIO 2101",
+   "title": "Biology for Engineers"
+  },
+  {
+   "code": "CHE 1101",
    "title": "Chemistry"
   },
   {
-   "code": "CHE 102",
+   "code": "CHE 1102",
    "title": "Chemistry Laboratory"
   },
   {
-   "code": "EEE 2103",
-   "title": "Signals & Linear Systems"
+   "code": "MAT 1203",
+   "title": "Differential and Integral Calculus"
   },
   {
-   "code": "EEE 2104",
-   "title": "Signals & Linear Systems Lab"
+   "code": "MAT 1205",
+   "title": "Coordinate Geometry and Vector Analysis"
   },
   {
-   "code": "EEE 221",
+   "code": "MAT 2301",
+   "title": "Differential Equation and Special Function"
+  },
+  {
+   "code": "MAT 2209",
+   "title": "Complex Analysis, Matrices and Linear Algebra"
+  },
+  {
+   "code": "MAT 2304",
+   "title": "Numerical Methods Laboratory"
+  },
+  {
+   "code": "PHY 1103",
+   "title": "Introduction to Classical and Modern Physics"
+  },
+  {
+   "code": "PHY 1104",
+   "title": "Physics Laboratory"
+  },
+  {
+   "code": "STA 2107",
+   "title": "Statistics and Probability"
+  },
+  {
+   "code": "CE 2102",
+   "title": "Civil Engineering Drawing"
+  },
+  {
+   "code": "CSE 1202",
+   "title": "Introduction to Computer Engineering"
+  },
+  {
+   "code": "CSE 1204",
+   "title": "Basic Computer Programming"
+  },
+  {
+   "code": "ME 1104",
+   "title": "Mechanical Engineering Drawing"
+  },
+  {
+   "code": "ME 1101",
+   "title": "Basic Mechanical Engineering"
+  },
+  {
+   "code": "EEE 1111",
+   "title": "Electrical Circuit I"
+  },
+  {
+   "code": "EEE 1112",
+   "title": "Electrical Circuit I Laboratory"
+  },
+  {
+   "code": "EEE 1113",
+   "title": "Electrical Circuit II"
+  },
+  {
+   "code": "EEE 1114",
+   "title": "Electrical Circuit II Laboratory"
+  },
+  {
+   "code": "EEE 1211",
+   "title": "Electronics I"
+  },
+  {
+   "code": "EEE 1220",
+   "title": "Circuit Simulation Laboratory"
+  },
+  {
+   "code": "EEE 2211",
+   "title": "Semiconductor Physics and Device"
+  },
+  {
+   "code": "EEE 2213",
+   "title": "Electronics II"
+  },
+  {
+   "code": "EEE 2214",
+   "title": "Electronics Laboratory"
+  },
+  {
+   "code": "EEE 2311",
    "title": "Electrical Machines I"
   },
   {
-   "code": "EEE 222",
+   "code": "EEE 2312",
    "title": "Electrical Machines I Laboratory"
   },
   {
-   "code": "EEE 223",
+   "code": "EEE 2313",
    "title": "Electrical Machines II"
   },
   {
-   "code": "EEE 224",
+   "code": "EEE 2314",
    "title": "Electrical Machines II Laboratory"
   },
   {
-   "code": "EEE 405",
-   "title": "Microprocessor & Interfacing"
+   "code": "EEE 2411",
+   "title": "Electromagnetic Field and Waves"
   },
   {
-   "code": "EEE 406",
-   "title": "Microprocessor & Interfacing Lab"
+   "code": "EEE 2413",
+   "title": "Signals and Systems"
   },
   {
-   "code": "EEE 2207",
-   "title": "Mathematics IV"
-  },
-  {
-   "code": "EEE 315",
-   "title": "Power System Analysis"
-  },
-  {
-   "code": "EEE 316",
-   "title": "Power System Analysis Laboratory"
-  },
-  {
-   "code": "EEE 3103",
-   "title": "Power Electronics"
-  },
-  {
-   "code": "EEE 3104",
-   "title": "Power Electronics Lab"
-  },
-  {
-   "code": "EEE 3105",
-   "title": "Communication Theory"
-  },
-  {
-   "code": "EEE 3106",
-   "title": "Communication Theory Lab"
-  },
-  {
-   "code": "EEE 373",
-   "title": "Control Systems"
-  },
-  {
-   "code": "EEE 374",
-   "title": "Control Systems Laboratory"
-  },
-  {
-   "code": "EEE 477",
-   "title": "Digital Signal Processing"
-  },
-  {
-   "code": "EEE 478",
-   "title": "Digital Signal Processing Laboratory"
-  },
-  {
-   "code": "EEE 241",
-   "title": "Electromagnetic Fields and Waves"
-  },
-  {
-   "code": "EEE 313",
+   "code": "EEE 3113",
    "title": "Measurement and Instrumentation"
   },
   {
-   "code": "EEE 314",
+   "code": "EEE 3114",
    "title": "Measurement and Instrumentation Laboratory"
   },
   {
-   "code": "EEE 451",
-   "title": "Power Plant Engineering"
+   "code": "EEE 3211",
+   "title": "Digital Electronics"
   },
   {
-   "code": "EEE 471",
-   "title": "Renewable Energy"
+   "code": "EEE 3212",
+   "title": "Digital Electronics Laboratory"
   },
   {
-   "code": "EEE 443",
-   "title": "VLSI Design"
+   "code": "EEE 3213",
+   "title": "Science of Materials"
   },
   {
-   "code": "EEE 444",
-   "title": "VLSI Design Laboratory"
+   "code": "EEE 3215",
+   "title": "Microprocessors and Interfacing"
+  },
+  {
+   "code": "EEE 3216",
+   "title": "Microprocessors and Interfacing Laboratory"
+  },
+  {
+   "code": "EEE 3220",
+   "title": "Electronic Shop Practice"
+  },
+  {
+   "code": "EEE 3311",
+   "title": "Transmission and Distribution of Electrical Power"
+  },
+  {
+   "code": "EEE 3313",
+   "title": "Power System analysis"
+  },
+  {
+   "code": "EEE 3314",
+   "title": "Power System analysis Laboratory"
+  },
+  {
+   "code": "EEE 3315",
+   "title": "Switchgear and Protection"
+  },
+  {
+   "code": "EEE 3316",
+   "title": "Switchgear and Protection Laboratory"
+  },
+  {
+   "code": "EEE 3320",
+   "title": "Electrical and Electronic Engineering Service Design"
+  },
+  {
+   "code": "EEE 3330",
+   "title": "Electrical Machine Design"
+  },
+  {
+   "code": "EEE 3411",
+   "title": "Communication Engineering"
+  },
+  {
+   "code": "EEE 3412",
+   "title": "Communication Engineering Laboratory"
+  },
+  {
+   "code": "EEE 3512",
+   "title": "Object Oriented Programming for Electrical Engineers"
+  },
+  {
+   "code": "EEE 4311",
+   "title": "Control Systems"
+  },
+  {
+   "code": "EEE 4312",
+   "title": "Control Systems Laboratory"
+  },
+  {
+   "code": "EEE 4411",
+   "title": "Digital Signal Processing"
+  },
+  {
+   "code": "EEE 4412",
+   "title": "Digital Signal Processing Laboratory"
+  },
+  {
+   "code": "EEE 3900",
+   "title": "Design Project"
+  },
+  {
+   "code": "EEE 4910",
+   "title": "Industrial Attachment"
   },
   {
    "code": "EEE 4900",
    "title": "Capstone Project"
   },
   {
-   "code": "EEE 4208",
-   "title": "Internship"
+   "code": "EEE 4313",
+   "title": "Power System Reliability"
   },
   {
-   "code": "EEE 461",
-   "title": "High Voltage Engineering"
-  },
-  {
-   "code": "EEE 465",
-   "title": "Digital Communication"
-  },
-  {
-   "code": "EEE 409",
-   "title": "Biomedical Engineering"
-  },
-  {
-   "code": "CSE 110",
-   "title": "Introduction to Computer Systems (Laboratory)"
-  },
-  {
-   "code": "MAT 105",
-   "title": "Engineering Mathematics I"
-  },
-  {
-   "code": "PHY 101",
-   "title": "Engineering Physics I"
-  },
-  {
-   "code": "ME 102",
-   "title": "Mechanical Engineering Drawing & CAD (Laboratory)"
-  },
-  {
-   "code": "ENG 101",
-   "title": "General English"
-  },
-  {
-   "code": "EEE 106",
-   "title": "Electrical Circuit Simulation Laboratory"
-  },
-  {
-   "code": "PHY 103",
-   "title": "Engineering Physics II"
-  },
-  {
-   "code": "PHY 104",
-   "title": "Engineering Physics II Laboratory"
-  },
-  {
-   "code": "ACC 101",
-   "title": "Basic Accounting"
-  },
-  {
-   "code": "MAT 107",
-   "title": "Engineering Mathematics II"
-  },
-  {
-   "code": "ME 201",
-   "title": "Basic Mechanical Engineering"
-  },
-  {
-   "code": "ENG 103",
-   "title": "Developing English Skills"
-  },
-  {
-   "code": "EEE 211",
-   "title": "Electronics I"
-  },
-  {
-   "code": "EEE 212",
-   "title": "Electronics I Laboratory"
-  },
-  {
-   "code": "EEE 201",
-   "title": "Signals & Systems"
-  },
-  {
-   "code": "EEE 202",
-   "title": "Signals & Systems Laboratory"
-  },
-  {
-   "code": "CE 102",
-   "title": "Civil Engineering Drawing Laboratory"
-  },
-  {
-   "code": "MAT 201",
-   "title": "Engineering Mathematics III"
-  },
-  {
-   "code": "ECO 201",
-   "title": "Basic Economics"
-  },
-  {
-   "code": "EEE 213",
-   "title": "Electronics II"
-  },
-  {
-   "code": "EEE 214",
-   "title": "Electronics II Laboratory"
-  },
-  {
-   "code": "MAT 203",
-   "title": "Engineering Mathematics IV"
-  },
-  {
-   "code": "CSE 301",
-   "title": "Computational Methods for Engineering Problems"
-  },
-  {
-   "code": "CSE 302",
-   "title": "Computational Methods for Engineering Problems Laboratory"
-  },
-  {
-   "code": "EEE 302",
-   "title": "Electronic Appliances Laboratory"
-  },
-  {
-   "code": "EEE 351",
-   "title": "Transmission & Distribution of Electric Power"
-  },
-  {
-   "code": "EEE 311",
-   "title": "Digital Electronics"
-  },
-  {
-   "code": "EEE 312",
-   "title": "Digital Electronics Laboratory"
-  },
-  {
-   "code": "EEE 309",
-   "title": "Communications Engineering"
-  },
-  {
-   "code": "EEE 310",
-   "title": "Communications Engineering Laboratory"
-  },
-  {
-   "code": "EEE 322",
-   "title": "Electrical Machine Design Laboratory"
-  },
-  {
-   "code": "MGT 203",
-   "title": "Industrial and Business Management"
-  },
-  {
-   "code": "MGT 251",
-   "title": "Organizational Behavior"
-  },
-  {
-   "code": "EEE 371",
-   "title": "Microprocessor & Microcontroller"
-  },
-  {
-   "code": "EEE 372",
-   "title": "Microprocessor & Microcontroller Laboratory"
-  },
-  {
-   "code": "EEE 333",
-   "title": "Switchgear and Protection"
-  },
-  {
-   "code": "EEE 334",
-   "title": "Switchgear and Protection Laboratory"
-  },
-  {
-   "code": "EEE 356",
-   "title": "Electrical and Electronic Engineering Services"
-  },
-  {
-   "code": "EEE 411",
-   "title": "Semiconductor Physics & Devices"
-  },
-  {
-   "code": "ENG 401",
-   "title": "Technical Writing & Presentation"
-  },
-  {
-   "code": "EEE 400",
-   "title": "Project/Thesis"
-  },
-  {
-   "code": "EEE 431",
-   "title": "Computer Aided Power System Analysis"
-  },
-  {
-   "code": "EEE 432",
-   "title": "Computer Aided Power System Analysis Laboratory"
-  },
-  {
-   "code": "EEE 441",
-   "title": "Industrial Power Electronics"
-  },
-  {
-   "code": "EEE 442",
-   "title": "Industrial Power Electronics Laboratory"
-  },
-  {
-   "code": "EEE 462",
-   "title": "High Voltage Engineering Laboratory"
-  },
-  {
-   "code": "EEE 481",
+   "code": "EEE 4315",
    "title": "Power System Operation and Control"
   },
   {
-   "code": "EEE 433",
-   "title": "Processing and Fabrication Technology"
+   "code": "EEE 4317",
+   "title": "Nuclear Power Engineering"
   },
   {
-   "code": "EEE 403",
-   "title": "Microwave and Antenna Engineering"
+   "code": "EEE 4319",
+   "title": "Microgrid and Smart Grid"
   },
   {
-   "code": "EEE 453",
+   "code": "EEE 4321",
+   "title": "Power Electronics"
+  },
+  {
+   "code": "EEE 4322",
+   "title": "Power Electronics Laboratory"
+  },
+  {
+   "code": "EEE 4323",
+   "title": "Power Plant Engineering"
+  },
+  {
+   "code": "EEE 4325",
+   "title": "Renewable Energy"
+  },
+  {
+   "code": "EEE 4327",
+   "title": "High Voltage Engineering"
+  },
+  {
+   "code": "EEE 4329",
+   "title": "FACTS Devices"
+  },
+  {
+   "code": "EEE 4330",
+   "title": "FACTS Devices Laboratory"
+  },
+  {
+   "code": "EEE 4211",
+   "title": "Analog Integrated Circuit"
+  },
+  {
+   "code": "EEE 4213",
+   "title": "Optoelectronics"
+  },
+  {
+   "code": "EEE 4215",
+   "title": "Introduction to Nanotechnology"
+  },
+  {
+   "code": "EEE 4217",
+   "title": "RF Microelectronics"
+  },
+  {
+   "code": "EEE 4219",
+   "title": "VLSI Design"
+  },
+  {
+   "code": "EEE 4220",
+   "title": "VLSI Design Laboratory"
+  },
+  {
+   "code": "EEE 4221",
    "title": "Biomedical Instrumentation"
   },
   {
-   "code": "EEE 485",
-   "title": "Analog Integrated Circuit Design"
+   "code": "EEE 4223",
+   "title": "HDL for Digital System Design"
   },
   {
-   "code": "EEE 463",
-   "title": "VHDL"
+   "code": "EEE 4224",
+   "title": "HDL Laboratory"
   },
   {
-   "code": "EEE 464",
-   "title": "VHDL Laboratory"
+   "code": "EEE 4225",
+   "title": "Embedded System Design"
   },
   {
-   "code": "EEE 473",
-   "title": "Optoelectronics and Optical Fiber Communication"
+   "code": "EEE 4226",
+   "title": "Embedded System Design Laboratory"
   },
   {
-   "code": "EEE 474",
-   "title": "Optoelectronics and Optical Fiber Communication Laboratory"
+   "code": "EEE 4227",
+   "title": "Introduction to Robotics"
   },
   {
-   "code": "EEE 483",
-   "title": "Microwave Devices, Amplifiers and Sources"
+   "code": "EEE 4413",
+   "title": "Random Signal Processing"
   },
   {
-   "code": "EEE 467",
-   "title": "Radio Electronics"
+   "code": "EEE 4415",
+   "title": "Digital Image Processing"
   },
   {
-   "code": "EEE 435",
-   "title": "Cellular Mobile Communication"
+   "code": "EEE 4416",
+   "title": "Digital Image Processing Laboratory"
   },
   {
-   "code": "EEE 466",
-   "title": "Digital Communication Laboratory"
+   "code": "EEE 4417",
+   "title": "Cyber Security and IoT"
   },
   {
-   "code": "EEE 419",
-   "title": "Random Process for communication"
+   "code": "EEE 4418",
+   "title": "Cyber Security and IoT Laboratory"
   },
   {
-   "code": "EEE 420",
-   "title": "Random Process for communication Laboratory"
+   "code": "EEE 4419",
+   "title": "Information and Coding Theory"
   },
   {
-   "code": "EEE 468",
-   "title": "Radio Electronics Laboratory"
+   "code": "EEE 4421",
+   "title": "Cellular Mobile and Satellite Communication"
   },
   {
-   "code": "EEE 455",
-   "title": "Satellite Communication"
+   "code": "EEE 4423",
+   "title": "Microwave and Antenna Engineering"
+  },
+  {
+   "code": "EEE 4425",
+   "title": "Optical Fiber Communication"
+  },
+  {
+   "code": "EEE 4427",
+   "title": "Data Communication"
+  },
+  {
+   "code": "EEE 4428",
+   "title": "Data Communication Laboratory"
+  },
+  {
+   "code": "EEE 4429",
+   "title": "Wireless Communication"
+  },
+  {
+   "code": "CSE 1413",
+   "title": "Data Structure"
+  },
+  {
+   "code": "CSE 4311",
+   "title": "Machine Learning"
+  },
+  {
+   "code": "CSE 4312",
+   "title": "Machine Learning Laboratory"
+  },
+  {
+   "code": "CSE 3317",
+   "title": "Artificial Intelligence"
+  },
+  {
+   "code": "CSE 3737",
+   "title": "Computer Organization and Architecture"
+  },
+  {
+   "code": "CSE 3567",
+   "title": "Computer Network"
+  },
+  {
+   "code": "CSE 3568",
+   "title": "Computer Network Laboratory"
+  },
+  {
+   "code": "CSE 4371",
+   "title": "Artificial Neural Network and Fuzzy Systems"
   }
  ],
  "ECO": [

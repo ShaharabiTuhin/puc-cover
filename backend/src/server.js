@@ -137,6 +137,9 @@ const out = (doc) => {
 // database is ever removed or overwritten — so data updates deploy with a
 // plain restart, while teachers/courses added through the admin panel
 // survive redeploys. Departments are only seeded on first run.
+// Exception: EEE courses are exact-synced (see below) because the EEE list
+// was fully replaced from the official EEE handbook on 28 Dec 2026 and the
+// old EEE courses must disappear from the live database too.
 async function seedIfEmpty() {
   const teacherRows = readJson('teachers.json');
   const existingTeachers = await Teacher.find({}, 'department name').lean();
@@ -153,13 +156,33 @@ async function seedIfEmpty() {
   for (const [department, list] of Object.entries(byDept)) {
     for (const c of list) rows.push({ department, code: c.code, title: c.title });
   }
-  const existingCourses = await Course.find({}, 'department code').lean();
+  const existingCourses = await Course.find({}, 'department code title').lean();
   const courseKey = (c) => `${c.department}|${(c.code || '').trim().toUpperCase()}`;
   const knownCourses = new Set(existingCourses.map(courseKey));
   const newCourses = rows.filter((c) => !knownCourses.has(courseKey(c)));
   if (newCourses.length) {
     await Course.insertMany(newCourses);
     console.log(`Added ${newCourses.length} courses from data/courses.json`);
+  }
+
+  // EEE exact sync: delete EEE courses that are no longer in courses.json
+  // and refresh titles of the ones that remain, so the live EEE list matches
+  // the handbook exactly. Other departments keep insert-only behaviour.
+  const eeeRows = rows.filter((c) => c.department === 'EEE');
+  const eeeByCode = new Map(eeeRows.map((c) => [(c.code || '').trim().toUpperCase(), c]));
+  const staleEee = existingCourses.filter(
+    (c) => c.department === 'EEE' && !eeeByCode.has((c.code || '').trim().toUpperCase())
+  );
+  if (staleEee.length) {
+    await Course.deleteMany({ _id: { $in: staleEee.map((c) => c._id) } });
+    console.log(`Removed ${staleEee.length} old EEE courses not in data/courses.json`);
+  }
+  for (const c of existingCourses) {
+    if (c.department !== 'EEE') continue;
+    const wanted = eeeByCode.get((c.code || '').trim().toUpperCase());
+    if (wanted && wanted.title !== c.title) {
+      await Course.updateOne({ _id: c._id }, { $set: { title: wanted.title } });
+    }
   }
 
   if ((await Department.countDocuments()) === 0) {
