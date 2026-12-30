@@ -81,10 +81,15 @@ const blank = {
 
 function SuggestInput({ label, value, onChange, onPick, items, getLabel, placeholder }) {
   const [open, setOpen] = useState(false);
+  // Debounce suggestion filtering (120ms) so fast typing does not
+  // re-filter the full teacher/course list on every keystroke; the
+  // input itself stays instant and free-text entry is unchanged.
+  const [debouncedValue, setDebouncedValue] = useState(value);
+  useEffect(() => { const id = setTimeout(() => setDebouncedValue(value), 120); return () => clearTimeout(id); }, [value]);
   const matches = useMemo(() => {
     // Token matching: every word typed must appear somewhere in the label,
     // so "rahman cse" or "3412 eee" still find the right entry.
-    const tokens = (value || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const tokens = (debouncedValue || '').toLowerCase().split(/\s+/).filter(Boolean);
     if (!tokens.length) return items.slice(0, 8);
     return items
       .filter((it) => {
@@ -92,13 +97,13 @@ function SuggestInput({ label, value, onChange, onPick, items, getLabel, placeho
         return tokens.every((tok) => labelText.includes(tok));
       })
       .slice(0, 8);
-  }, [value, items, getLabel]);
+  }, [debouncedValue, items, getLabel]);
 
   return (
     <div className="relative">
       <label className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase">{label}</label>
       <input
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25"
+        className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-8 pl-3 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25"
         value={value}
         placeholder={placeholder}
         onChange={(e) => {
@@ -108,8 +113,13 @@ function SuggestInput({ label, value, onChange, onPick, items, getLabel, placeho
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
+      {value && (
+        <button type="button" aria-label="Clear" className="input-clear absolute top-7 right-2 rounded-full px-1 text-slate-400 hover:text-red-500" onPointerDown={(e) => { e.preventDefault(); onChange(''); }}>
+          ✕
+        </button>
+      )}
       {open && (matches.length > 0 || (value || '').trim()) && (
-        <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-slate-200 bg-white shadow-xl">
+        <ul className="micro-pop absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-slate-200 bg-white shadow-xl">
           {matches.map((it, i) => (
             <li key={i}>
               <button
@@ -131,7 +141,7 @@ function SuggestInput({ label, value, onChange, onPick, items, getLabel, placeho
           ))}
           {matches.length === 0 && (
             <li>
-              <span className="block w-full cursor-not-allowed px-3 py-2 text-left text-sm text-slate-400">No matches found</span>
+              <span className="block w-full cursor-not-allowed px-3 py-2 text-left text-sm text-slate-400">No matches found — you can type it manually</span>
             </li>
           )}
         </ul>
@@ -260,6 +270,7 @@ export default function Create() {
       }
       countDownload();
       setNote('Download started. Check your downloads folder.');
+      showToast('✓ Download started');
     } catch (e) {
       setNote(e.message || 'Export failed. Please try again.');
     } finally {
@@ -272,6 +283,7 @@ export default function Create() {
     try {
       await apiPost('/api/covers', { type: data.type, status, data });
       setNote(status === 'draft' ? 'Draft saved to your account.' : 'Cover saved to your history.');
+      showToast(status === 'draft' ? '✓ Draft saved' : '✓ Cover saved');
     } catch (e) {
       setNote(e.message);
     } finally {
@@ -465,7 +477,7 @@ export default function Create() {
           <button
             key={t.key}
             onClick={() => set('type', t.key)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+            className={`tab-glide toggle-squash rounded-full px-4 py-2 text-sm font-semibold ${
               data.type === t.key ? 'bg-ustc-green text-white shadow' : 'border border-slate-300 bg-white text-slate-700 hover:border-ustc-green hover:text-ustc-deep'
             }`}
           >
@@ -585,7 +597,7 @@ export default function Create() {
                       onClick={aiFindTeacher}
                       className="rounded-lg bg-ustc-green px-3 py-2 text-xs font-bold text-white transition hover:bg-ustc-deep disabled:opacity-50"
                     >
-                      {teacherBusy === 'ai' ? 'AI is searching…' : 'AI search & add'}
+                      {teacherBusy === 'ai' ? <><span className="micro-spinner" aria-hidden="true" />AI is searching…</> : 'AI search & add'}
                     </button>
                     <button
                       type="button"
@@ -795,10 +807,10 @@ export default function Create() {
           <div className="mt-5 space-y-2 border-t border-slate-100 pt-4">
             <div className="grid grid-cols-2 gap-2">
               <button disabled={!!busy} onClick={() => runExport('pdf')} className="rounded-lg bg-ustc-green px-4 py-2.5 text-sm font-bold text-white transition hover:bg-ustc-deep disabled:opacity-50">
-                {busy === 'pdf' ? 'Preparing…' : 'Download PDF'}
+                {busy === 'pdf' ? <><span className="micro-spinner" aria-hidden="true" />Preparing…</> : 'Download PDF'}
               </button>
               <button disabled={!!busy} onClick={() => runExport('jpg')} className="rounded-lg bg-ustc-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-ustc-navy-2 disabled:opacity-50">
-                {busy === 'jpg' ? 'Preparing…' : 'Download JPG'}
+                {busy === 'jpg' ? <><span className="micro-spinner" aria-hidden="true" />Preparing…</> : 'Download JPG'}
               </button>
             </div>
             <div className="rounded-lg bg-ustc-cream p-3">
@@ -856,7 +868,7 @@ export default function Create() {
                 )}
               </div>
               <button disabled={!!busy} onClick={() => runExport('merge')} className="mt-2 w-full rounded-lg border-2 border-ustc-deep px-4 py-2 text-sm font-bold text-ustc-deep transition hover:bg-ustc-deep hover:text-white disabled:opacity-50">
-                {busy === 'merge' ? 'Merging…' : 'Download Cover + Assignment PDF'}
+                {busy === 'merge' ? <><span className="micro-spinner" aria-hidden="true" />Merging…</> : 'Download Cover + Assignment PDF'}
               </button>
             </div>
             {data.type !== 'lab-index' && (
@@ -893,10 +905,10 @@ export default function Create() {
               <div className="flex items-center gap-1.5">
                 <span className="text-xs font-semibold text-slate-600">Logo watermark</span>
                 <div className="flex overflow-hidden rounded-lg border border-slate-300 text-xs font-semibold">
-                  <button type="button" onClick={() => setShowWatermark(true)} className={`px-2.5 py-1 ${showWatermark ? 'bg-ustc-green text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}>
+                  <button type="button" onClick={() => setShowWatermark(true)} className={`toggle-squash tab-glide px-2.5 py-1 ${showWatermark ? 'bg-ustc-green text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}>
                     On
                   </button>
-                  <button type="button" onClick={() => setShowWatermark(false)} className={`px-2.5 py-1 ${!showWatermark ? 'bg-ustc-green text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}>
+                  <button type="button" onClick={() => setShowWatermark(false)} className={`toggle-squash tab-glide px-2.5 py-1 ${!showWatermark ? 'bg-ustc-green text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}`}>
                     Off
                   </button>
                 </div>
@@ -927,7 +939,7 @@ export default function Create() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-2xl">
+        <div className="toast-pop fixed bottom-6 left-1/2 z-50 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-2xl">
           {toast}
         </div>
       )}

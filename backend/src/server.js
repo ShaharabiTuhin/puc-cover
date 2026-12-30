@@ -2,8 +2,9 @@
 // Express + MongoDB (Mongoose). All user data lives in MongoDB Atlas, so
 // redeploying or restarting this server (e.g. on Render) never wipes users,
 // saved covers or requests — unlike the old data/db.json file store.
-// Seed data (teachers / courses / departments) still lives in data/*.json and
-// is imported into MongoDB automatically on the first run only.
+// Seed data (teachers / courses / departments) still lives in data/*.json:
+// teachers/courses add-only sync on every boot (EEE courses exact-sync),
+// departments seed only when empty. See seedIfEmpty() below.
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
@@ -20,7 +21,11 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const PORT = process.env.PORT || 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-me';
+// No hard-coded fallback secret: if JWT_SECRET is missing, use a random
+// per-boot secret (logins reset on restart) instead of a known string
+// anyone could use to forge an admin token. Set JWT_SECRET in production.
+const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+if (!process.env.JWT_SECRET) console.warn('WARNING: JWT_SECRET is not set — using a temporary random secret; all logins will reset on restart.');
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || '').toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const MONGODB_URI = process.env.MONGODB_URI || '';
@@ -192,8 +197,36 @@ async function seedIfEmpty() {
 }
 
 const app = express();
-app.use(cors());
+// Render sits behind one proxy hop; trust it so req.ip is the real client
+// IP (login/AI rate limits) instead of the proxy's. Never trust a raw
+// x-forwarded-for header from the client — it is spoofable.
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+// CORS allowlist: only this project's own frontends (+ local dev). Extra
+// origins can be added via CORS_ORIGINS (comma-separated) without a code change.
+const ALLOWED_ORIGINS = new Set([
+  'https://puc-cover.vercel.app', 'https://puc-cover.netlify.app',
+  'http://localhost:5173', 'http://127.0.0.1:5173',
+  ...(process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean),
+]);
+app.use(cors({
+  origin(origin, callback) {
+    // Non-browser clients send no Origin; browser calls must be allowlisted.
+    if (!origin || ALLOWED_ORIGINS.has(origin)) return callback(null, true);
+    return callback(new Error('Origin not allowed by CORS'));
+  },
+}));
 app.use(express.json({ limit: '1mb' }));
+// Basic security headers for API responses (no extra dependency needed).
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  if (req.path.startsWith('/api/auth') || req.path.startsWith('/api/admin')) {
+    res.setHeader('Cache-Control', 'no-store');
+  }
+  next();
+});
 
 // ---------- helpers ----------
 const publicUser = (u) => ({
@@ -204,19 +237,37 @@ const publicUser = (u) => ({
 });
 
 function sign(user) {
-  return jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d', algorithm: 'HS256' });
 }
 
-function auth(req, res, next) {
+// Authentication + fresh authorization: the token proves identity, but the
+// role is re-read from the database on every request, so a demoted/deleted
+// account loses access immediately instead of when the 7-day token expires.
+// A temporary (admin-reset) password may only reach change-password/me.
+async function auth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : '';
   if (!token) return res.status(401).json({ message: 'Login required' });
+  let payload;
   try {
-    const payload = jwt.verify(token, JWT_SECRET);
-    req.user = payload;
-    return next();
+    payload = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
   } catch {
     return res.status(401).json({ message: 'Session expired, please log in again' });
+  }
+  try {
+    if (payload.id === 'admin' && payload.role === 'admin') {
+      req.user = { id: 'admin', email: payload.email, role: 'admin' };
+      return next();
+    }
+    const user = await User.findById(payload.id).select('email role mustChangePassword').lean();
+    if (!user) return res.status(401).json({ message: 'Session expired, please log in again' });
+    if (user.mustChangePassword && !['/api/auth/change-password', '/api/auth/me'].includes(req.path)) {
+      return res.status(403).json({ message: 'Please set a new password first' });
+    }
+    req.user = { id: user._id, email: user.email, role: user.role };
+    return next();
+  } catch (err) {
+    return next(err);
   }
 }
 
@@ -243,10 +294,10 @@ async function geminiGenerate(prompt) {
   let data;
   try {
     const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
         body: JSON.stringify(body),
         signal: controller.signal,
       },
@@ -352,8 +403,8 @@ async function optionalUser(req) {
   const token = header.startsWith('Bearer ') ? header.slice(7) : '';
   if (!token) return null;
   try {
-    const payload = jwt.verify(token, JWT_SECRET);
-    if (payload.role === 'admin') return { id: 'admin', name: 'PUC Cover Admin', email: payload.email || '' };
+    const payload = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
+    if (payload.id === 'admin' && payload.role === 'admin') return { id: 'admin', name: 'PUC Cover Admin', email: payload.email || '' };
     const user = await User.findById(payload.id).lean();
     if (!user) return null;
     return { id: user._id, name: user.name, email: user.email };
@@ -413,7 +464,7 @@ app.post('/api/auth/register', h(async (req, res) => {
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   if (name.length < 2) return res.status(400).json({ message: 'Please enter your full name' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Please enter a valid email address' });
-  if (password.length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters' });
+  if (password.length < 8 || password.length > 128) return res.status(400).json({ message: 'Password must be 8 to 128 characters' });
   if (await User.findOne({ email })) return res.status(409).json({ message: 'An account with this email already exists' });
 
   const user = await User.create({
@@ -472,16 +523,19 @@ app.post('/api/auth/login', h(async (req, res) => {
 
   // Admin login comes only from backend/.env — never hard-coded.
   if (ADMIN_EMAIL && ADMIN_PASSWORD && email === ADMIN_EMAIL) {
-    if (password !== ADMIN_PASSWORD) return fail('Wrong password');
+    const given = crypto.createHash('sha256').update(password).digest();
+    const expected = crypto.createHash('sha256').update(ADMIN_PASSWORD).digest();
+    if (!crypto.timingSafeEqual(given, expected)) return fail('Invalid email or password');
     const adminUser = { id: 'admin', name: 'PUC Cover Admin', email: ADMIN_EMAIL, role: 'admin' };
     loginSucceeded(req, email);
     return res.json({ token: sign(adminUser), user: { ...adminUser, studentId: '', contactNo: '', department: '', semester: '', section: '', batch: '', group: '', sessionTerm: '', sessionYear: '' } });
   }
 
   const user = await User.findOne({ email });
-  if (!user) return fail('No account found with this email');
+  // Generic message: never reveal whether the email is registered.
+  if (!user) return fail('Invalid email or password');
   const ok = await bcrypt.compare(password, user.passwordHash);
-  if (!ok) return fail('Wrong password');
+  if (!ok) return fail('Invalid email or password');
   loginSucceeded(req, email);
   return res.json({ token: sign({ id: user._id, email: user.email, role: user.role }), user: publicUser(user) });
 }));
@@ -546,7 +600,7 @@ app.post('/api/auth/forgot-password', h(async (req, res) => {
 app.post('/api/auth/reset-password', h(async (req, res) => {
   const token = clean(req.body.token);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
-  if (password.length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters' });
+  if (password.length < 8 || password.length > 128) return res.status(400).json({ message: 'Password must be 8 to 128 characters' });
   if (!token) return res.status(400).json({ message: 'This reset link is invalid or has expired. Please request a new one.' });
   const user = await User.findOne({ resetTokenHash: sha256(token) });
   if (!user || !user.resetTokenExpiry || user.resetTokenExpiry.getTime() < Date.now()) {
@@ -644,7 +698,7 @@ app.post('/api/auth/resend-verification', auth, h(async (req, res) => {
 app.post('/api/auth/change-password', auth, h(async (req, res) => {
   const currentPassword = typeof req.body.currentPassword === 'string' ? req.body.currentPassword : '';
   const newPassword = typeof req.body.newPassword === 'string' ? req.body.newPassword : '';
-  if (newPassword.length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters' });
+  if (newPassword.length < 8 || newPassword.length > 128) return res.status(400).json({ message: 'Password must be 8 to 128 characters' });
   const user = await User.findById(req.user.id);
   if (!user) return res.status(404).json({ message: 'User not found' });
   if (!(await bcrypt.compare(currentPassword, user.passwordHash))) {
@@ -677,11 +731,22 @@ app.put('/api/auth/profile', auth, h(async (req, res) => {
 
 // ---------- covers (saved work) ----------
 app.post('/api/covers', auth, h(async (req, res) => {
+  const type = clean(req.body.type) || 'assignment';
+  if (!['assignment', 'lab-report', 'lab-index', 'group-project', 'proposal'].includes(type)) {
+    return res.status(400).json({ message: 'Invalid cover type' });
+  }
+  const data = req.body.data;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return res.status(400).json({ message: 'Cover data must be an object' });
+  }
+  if (JSON.stringify(data).length > 65536) {
+    return res.status(400).json({ message: 'Cover data is too large' });
+  }
   const cover = await Cover.create({
     userId: req.user.id,
-    type: clean(req.body.type) || 'assignment',
+    type,
     status: req.body.status === 'draft' ? 'draft' : 'completed',
-    data: typeof req.body.data === 'object' && req.body.data ? req.body.data : {},
+    data,
   });
   return res.status(201).json(out(cover.toObject()));
 }));
@@ -868,7 +933,7 @@ app.put('/api/admin/users/:id/role', auth, adminOnly, h(async (req, res) => {
 // In-memory rate limit for the public AI endpoint: 10 requests/hour/IP.
 const aiRateLimit = new Map();
 function aiRateLimited(req) {
-  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || 'unknown';
+  const ip = req.ip || 'unknown';
   const now = Date.now();
   const hits = (aiRateLimit.get(ip) || []).filter((t) => now - t < 60 * 60 * 1000);
   if (hits.length >= 10) return true;
@@ -880,7 +945,7 @@ function aiRateLimited(req) {
 app.post('/api/ai/find-teacher', h(async (req, res) => {
   const name = clean(req.body.name);
   const department = clean(req.body.department);
-  if (name.length < 3 || !department) {
+  if (name.length < 3 || name.length > 100 || !department || department.length > 50) {
     return res.status(400).json({ message: 'Teacher name (at least 3 characters) and department are required' });
   }
   if (aiRateLimited(req)) {
@@ -1167,8 +1232,15 @@ app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  if (err && err.message === 'Origin not allowed by CORS') {
+    return res.status(403).json({ message: 'Origin not allowed' });
+  }
+  // Body-parser errors (bad JSON / oversized body) are client errors.
+  if (err && (err.type === 'entity.parse.failed' || err.type === 'entity.too.large')) {
+    return res.status(400).json({ message: 'Invalid request body' });
+  }
   console.error(err);
-  res.status(500).json({ message: 'Server error, please try again' });
+  return res.status(500).json({ message: 'Server error, please try again' });
 });
 
 // ---------- start ----------

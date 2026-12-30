@@ -57,8 +57,8 @@ export default function Register() {
             <input type="email" required className={inputCls} value={form.email} onChange={(e) => set('email', e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Password (min 6 characters)</label>
-            <PasswordInput required minLength={6} className={inputCls} value={form.password} onChange={(e) => set('password', e.target.value)} />
+            <label className={labelCls}>Password (min 8 characters)</label>
+            <PasswordInput required minLength={8} className={inputCls} value={form.password} onChange={(e) => set('password', e.target.value)} />
           </div>
           <div>
             <label className={labelCls}>Student ID</label>
@@ -117,7 +117,7 @@ export default function Register() {
           </div>
           {error && <p className="col-span-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
           <button disabled={busy} className="col-span-2 rounded-lg bg-ustc-green py-2.5 font-bold text-white transition hover:bg-ustc-deep disabled:opacity-50">
-            {busy ? 'Creating…' : 'Create account'}
+            {busy ? <><span className="micro-spinner" aria-hidden="true" />Creating…</> : 'Create account'}
           </button>
         </form>
         <p className="mt-5 text-center text-sm text-slate-600">

@@ -190,6 +190,9 @@ export async function downloadCoverJPG(element, filename) {
 export async function downloadMergedPDF(element, filename, assignmentFile) {
   if (!assignmentFile) throw new Error('Please choose your assignment PDF first');
   if (assignmentFile.size > 20 * 1024 * 1024) throw new Error('Assignment PDF must be 20 MB or smaller');
+  // Verify the file really is a PDF (magic bytes), not just named .pdf.
+  const head = new Uint8Array(await assignmentFile.slice(0, 5).arrayBuffer());
+  if (String.fromCharCode(...head) !== '%PDF-') throw new Error('Please attach a real PDF file');
 
   const canvas = await renderCanvas(element);
   const coverPdf = pdfFromCanvas(canvas);

@@ -45,9 +45,9 @@ export default function Login() {
             <label className={labelCls}>Password</label>
             <PasswordInput required className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
           </div>
-          {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
+          {error && <p className="micro-shake rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
           <button disabled={busy} className="w-full rounded-lg bg-ustc-green py-2.5 font-bold text-white transition hover:bg-ustc-deep disabled:opacity-50">
-            {busy ? 'Signing in…' : 'Sign in'}
+            {busy ? <><span className="micro-spinner" aria-hidden="true" />Signing in…</> : 'Sign in'}
           </button>
         </form>
         <p className="mt-4 text-center text-sm">

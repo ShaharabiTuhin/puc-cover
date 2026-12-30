@@ -85,3 +85,26 @@ body {
   overflow: hidden;
   padding: 18px 6px 26px;
 }
+
+/* ---- Reel bundle 2026-12-30: micro-interactions (UI chrome only,
+   never the A4 cover sheet / export) ---- */
+@keyframes micro-pop{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes micro-shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
+@keyframes skeleton-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes micro-spin{to{transform:rotate(360deg)}}
+@keyframes toast-pop{from{opacity:0;transform:translate(-50%,8px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.micro-pop{animation:micro-pop .22s cubic-bezier(.2,.9,.3,1.2) both}
+.micro-shake{animation:micro-shake .4s ease both}
+.toast-pop{animation:toast-pop .25s cubic-bezier(.2,.9,.3,1.25) both}
+.tab-glide{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.toggle-squash:active{transform:scale(.92)}
+.card-stagger{animation:micro-pop .35s ease both;animation-delay:calc(var(--stagger,0)*60ms)}
+.skeleton{border-radius:.75rem;background:linear-gradient(100deg,#e2e8f0 40%,#f1f5f9 50%,#e2e8f0 60%);background-size:200% 100%;animation:skeleton-shimmer 1.4s linear infinite}
+.micro-spinner{display:inline-block;width:.9em;height:.9em;margin-right:.45em;vertical-align:-.12em;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:micro-spin .7s linear infinite}
+.input-clear{transition:opacity .18s ease,transform .18s ease}
+.input-clear:active{transform:scale(.85)}
+@media (prefers-reduced-motion: reduce){
+  .micro-pop,.micro-shake,.toast-pop,.card-stagger,.skeleton,.micro-spinner{animation:none!important}
+  .tab-glide,.input-clear{transition:none!important}
+  html{scroll-behavior:auto}
+}

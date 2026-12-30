@@ -110,7 +110,7 @@ export default function Landing() {
               <Link
                 key={d.type}
                 to={`/create?type=${d.type}`}
-                className="group rounded-3xl border border-white/20 bg-white/10 p-5 shadow-lg backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/15 hover:shadow-2xl"
+                className="card-stagger group rounded-3xl border border-white/20 bg-white/10 p-5 shadow-lg backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/15 hover:shadow-2xl"
               >
                 <div className="mb-3 flex h-24 items-start justify-between rounded-2xl border border-white/15 bg-white/10 p-3">
                   <img src="/puc-logo.png" alt="" className="h-16 w-auto rounded-lg bg-white/90 p-0.5" />
@@ -132,7 +132,7 @@ export default function Landing() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {GALLERY.map((g) => (
             <figure key={g.src} className="group relative overflow-hidden rounded-3xl shadow-md ring-1 ring-slate-900/10">
-              <img src={g.src} alt={g.label} className="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
+              <img src={g.src} alt={g.label} loading="lazy" decoding="async" width="800" height="224" className="aspect-[25/7] h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
               <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/30 bg-slate-950/35 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md">
                 {g.label}
               </figcaption>

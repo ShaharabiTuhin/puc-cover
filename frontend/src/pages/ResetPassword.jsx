@@ -48,16 +48,16 @@ export default function ResetPassword() {
         <form onSubmit={submit} className="mt-6 space-y-4">
           <div>
             <label className={labelCls}>New password</label>
-            <PasswordInput required minLength={6} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" />
+            <PasswordInput required minLength={8} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" />
           </div>
           <div>
             <label className={labelCls}>Confirm new password</label>
-            <PasswordInput required minLength={6} className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" />
+            <PasswordInput required minLength={8} className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" />
           </div>
-          {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
+          {error && <p className="micro-shake rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
           {message && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-ustc-deep">{message}</p>}
           <button disabled={busy || !token} className="w-full rounded-lg bg-ustc-green py-2.5 font-bold text-white transition hover:bg-ustc-deep disabled:opacity-50">
-            {busy ? 'Updating…' : 'Update password'}
+            {busy ? <><span className="micro-spinner" aria-hidden="true" />Updating…</> : 'Update password'}
           </button>
         </form>
         <p className="mt-5 text-center text-sm text-slate-600">

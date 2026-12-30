@@ -38,7 +38,7 @@ export default function ForgotPassword() {
           </div>
           {message && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-ustc-deep">{message}</p>}
           <button disabled={busy} className="w-full rounded-lg bg-ustc-green py-2.5 font-bold text-white transition hover:bg-ustc-deep disabled:opacity-50">
-            {busy ? 'Sending…' : 'Send reset link'}
+            {busy ? <><span className="micro-spinner" aria-hidden="true" />Sending…</> : 'Send reset link'}
           </button>
         </form>
         <p className="mt-5 text-center text-sm text-slate-600">

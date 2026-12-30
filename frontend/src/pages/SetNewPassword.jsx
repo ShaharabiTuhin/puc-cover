@@ -51,16 +51,16 @@ export default function SetNewPassword() {
             <PasswordInput required className={inputCls} value={current} onChange={(e) => setCurrent(e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>New password (min 6 characters)</label>
-            <PasswordInput required minLength={6} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <label className={labelCls}>New password (min 8 characters)</label>
+            <PasswordInput required minLength={8} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           <div>
             <label className={labelCls}>Confirm new password</label>
-            <PasswordInput required minLength={6} className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+            <PasswordInput required minLength={8} className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </div>
-          {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
+          {error && <p className="micro-shake rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
           <button disabled={busy} className="w-full rounded-lg bg-ustc-green px-4 py-2.5 text-sm font-bold text-white hover:bg-ustc-deep disabled:opacity-60">
-            {busy ? 'Saving…' : 'Set new password'}
+            {busy ? <><span className="micro-spinner" aria-hidden="true" />Saving…</> : 'Set new password'}
           </button>
         </form>
       </div>

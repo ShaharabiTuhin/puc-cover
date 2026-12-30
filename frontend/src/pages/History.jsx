@@ -36,16 +36,16 @@ export default function History() {
         </Link>
       </div>
 
-      {covers === null && <p className="text-slate-500">Loading…</p>}
+      {covers === null && (<div className="grid gap-4 sm:grid-cols-2" aria-label="Loading your covers">{[0,1,2,3].map((i)=>(<div key={i} className="rounded-2xl border border-slate-200 bg-white p-5"><div className="skeleton h-5 w-32" /><div className="skeleton mt-4 h-6 w-3/4" /><div className="skeleton mt-2 h-4 w-1/2" /><div className="skeleton mt-5 h-9 w-36" /></div>))}</div>)}
       {covers?.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
-          Nothing saved yet. Build your first cover and press <strong>Save cover</strong>.
+          Nothing saved yet. Build your first cover and press <strong>Save cover</strong>.<span className="mt-4 block"><Link to="/create" className="toggle-squash inline-block rounded-lg bg-ustc-green px-4 py-2 text-sm font-bold text-white hover:bg-ustc-deep">Create a cover</Link></span>
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {(covers || []).map((c) => (
-          <article key={c.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        {(covers || []).map((c, i) => (
+          <article key={c.id} style={{ '--stagger': Math.min(i, 8) }} className="card-stagger rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-ustc-deep">{TYPE_LABEL[c.type] || c.type}</span>
               <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${c.status === 'draft' ? 'bg-amber-50 text-amber-700' : 'bg-sky-50 text-sky-700'}`}>

@@ -1,0 +1,16 @@
+# Dependencies / build output
+node_modules/
+frontend/dist/
+dist/
+
+# Secrets — never commit real env files (.env.example is safe)
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Local / OS / logs
+.DS_Store
+*.log
+data/db.json
+backend/data/db.json
